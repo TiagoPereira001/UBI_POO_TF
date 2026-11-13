@@ -39,7 +39,7 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Este relatório acompanha o arranque da aplicação da oficina Repara Santos, tema 8. Nesta versão só existem três classes simples e um programa principal que cria um cliente, uma peça e uma reparação. Ainda não há herança, interface, menu, nem gravação em ficheiro. O documento será atualizado à medida que o programa crescer.
+Este relatório acompanha o arranque da aplicação da oficina Repara Santos, tema 8. Nesta versão existem três classes simples e um menu de texto para adicionar e listar clientes, peças e reparações. Ainda não há herança, interface, nem gravação em ficheiro. O documento será atualizado à medida que o programa crescer.
 
 \section{Introdução}
 
@@ -55,16 +55,17 @@ Há quatro ficheiros em \texttt{src/}, sem pacotes.
     \item \texttt{Cliente}: nome e telefone.
     \item \texttt{Peca}: nome, preço e quantidade em stock. O método \texttt{baixar} só reduz o stock se a quantidade chegar.
     \item \texttt{Reparacao}: descrição do aparelho, nome do cliente e um estado em texto. Começa em \texttt{recebida}.
-    \item \texttt{Main}: cria um exemplo e imprime, para se ver que os objetos nascem.
+    \item \texttt{Main}: menu de texto. Guarda os objetos em três \texttt{ArrayList} e deixa adicionar, listar, mudar o estado de uma reparação e baixar stock.
 \end{itemize}
 
-O cliente, dentro da reparação, é só o nome. Ainda não há ligação entre objetos para além disso.
+O cliente, dentro da reparação, continua a ser só o nome. Os dados desaparecem quando o programa fecha.
 
-\begin{lstlisting}[caption={Criação dos objetos em Main}]
-Cliente cliente = new Cliente("Ana Santos", "912345678");
-Peca peca = new Peca("Ecra telemovel", 35.0, 4);
-Reparacao reparacao = new Reparacao(
-    "Samsung A12, ecra partido", cliente.getNome());
+\begin{lstlisting}[caption={Opções do menu em Main}]
+System.out.println("1. Adicionar cliente");
+System.out.println("2. Listar clientes");
+System.out.println("3. Adicionar peça");
+System.out.println("5. Adicionar reparação");
+System.out.println("0. Sair");
 \end{lstlisting}
 
 \section{Como correr}
@@ -78,11 +79,17 @@ java -cp out Main
 
 \section{O que fica para depois}
 
-Herança, classe abstrata, interface, sobrecarga e sobreposição. Menu de texto. Gravação com \texttt{ObjectOutputStream}. Testes JUnit, JavaDoc e o ficheiro jar. O diagrama de classes entra quando as classes estiverem estáveis. A interface gráfica é opcional no enunciado e não está prevista nesta fase.
+\begin{itemize}
+    \item Herança, classe abstrata, interface, sobrecarga e sobreposição.
+    \item Gravação com \texttt{ObjectOutputStream}.
+    \item Testes JUnit, JavaDoc e o ficheiro jar.
+    \item Diagrama de classes, quando as classes estiverem estáveis.
+    \item Interface gráfica, que o enunciado deixa como opcional.
+\end{itemize}
 
 \section{Conclusão}
 
-O programa, por agora, só mostra que as primeiras classes da oficina existem e que se consegue criar objetos e mudar o stock e o estado. O resto do enunciado constrói-se em cima disto.
+O programa já permite, pelo menu, criar clientes, peças e reparações e alterar o estado e o stock. O resto do enunciado constrói-se em cima disto.
 
 \begin{thebibliography}{9}
 \bibitem{schildt} Herbert Schildt, \emph{Java: A Beginner's Guide}, 6.\textsuperscript{a}~edição, McGraw-Hill, 2014.
