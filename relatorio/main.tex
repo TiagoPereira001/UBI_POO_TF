@@ -1,0 +1,92 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black}
+
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    breaklines=true,
+    frame=single,
+    tabsize=4
+}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{1.2em}
+
+\begin{document}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.28\textwidth]{Anexos/UBI_LOGO.jpg}
+\end{figure}
+
+\title{Relatório do Trabalho Prático\\Gestão de Oficina de Manutenção}
+\author{Tiago Pereira\\Tiago Bolota}
+\date{Programação Orientada a Objetos\\Informática Web\\Universidade da Beira Interior\\2026/2027}
+
+\maketitle
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+
+Este relatório acompanha o arranque da aplicação da oficina Repara Santos, tema 8. Nesta versão só existem três classes simples e um programa principal que cria um cliente, uma peça e uma reparação. Ainda não há herança, interface, menu, nem gravação em ficheiro. O documento será atualizado à medida que o programa crescer.
+
+\section{Introdução}
+
+O trabalho pede uma aplicação de consola para a oficina Repara Santos. O cliente entrega um aparelho para reparação, a oficina controla peças e técnicos e calcula custos. O grupo é formado por Tiago Pereira e Tiago Bolota. Os números de aluno entram na capa quando estiverem confirmados.
+
+Esta primeira versão não tenta cumprir já o enunciado inteiro. Serve para fixar as classes iniciais, com atributos privados, construtor e métodos, como nas primeiras aulas.
+
+\section{O que está feito}
+
+Há quatro ficheiros em \texttt{src/}, sem pacotes.
+
+\begin{itemize}
+    \item \texttt{Cliente}: nome e telefone.
+    \item \texttt{Peca}: nome, preço e quantidade em stock. O método \texttt{baixar} só reduz o stock se a quantidade chegar.
+    \item \texttt{Reparacao}: descrição do aparelho, nome do cliente e um estado em texto. Começa em \texttt{recebida}.
+    \item \texttt{Main}: cria um exemplo e imprime, para se ver que os objetos nascem.
+\end{itemize}
+
+O cliente, dentro da reparação, é só o nome. Ainda não há ligação entre objetos para além disso.
+
+\begin{lstlisting}[caption={Criação dos objetos em Main}]
+Cliente cliente = new Cliente("Ana Santos", "912345678");
+Peca peca = new Peca("Ecra telemovel", 35.0, 4);
+Reparacao reparacao = new Reparacao(
+    "Samsung A12, ecra partido", cliente.getNome());
+\end{lstlisting}
+
+\section{Como correr}
+
+Na pasta do projeto, com JDK 17:
+
+\begin{verbatim}
+javac -encoding UTF-8 -d out src/*.java
+java -cp out Main
+\end{verbatim}
+
+\section{O que fica para depois}
+
+Herança, classe abstrata, interface, sobrecarga e sobreposição. Menu de texto. Gravação com \texttt{ObjectOutputStream}. Testes JUnit, JavaDoc e o ficheiro jar. O diagrama de classes entra quando as classes estiverem estáveis. A interface gráfica é opcional no enunciado e não está prevista nesta fase.
+
+\section{Conclusão}
+
+O programa, por agora, só mostra que as primeiras classes da oficina existem e que se consegue criar objetos e mudar o stock e o estado. O resto do enunciado constrói-se em cima disto.
+
+\begin{thebibliography}{9}
+\bibitem{schildt} Herbert Schildt, \emph{Java: A Beginner's Guide}, 6.\textsuperscript{a}~edição, McGraw-Hill, 2014.
+\bibitem{enunciado} Paul Crocker, \emph{Trabalho Prático 2026/2027}, Programação Orientada a Objetos, Universidade da Beira Interior.
+\end{thebibliography}
+
+\end{document}
