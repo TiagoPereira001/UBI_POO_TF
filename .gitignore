@@ -1,0 +1,25 @@
+# notas da defesa, ficam so no computador
+guia para a defesa.md
+
+# compilacao
+out/
+doc/
+*.class
+ReparaSantos.jar
+
+# dados gravados pela aplicacao
+dados/
+
+# latex
+relatorio/*.aux
+relatorio/*.log
+relatorio/*.out
+relatorio/*.toc
+relatorio/*.fls
+relatorio/*.fdb_latexmk
+relatorio/*.synctex.gz
+
+# ide e sistema
+.idea/
+*.iml
+.DS_Store
