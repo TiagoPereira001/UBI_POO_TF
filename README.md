@@ -4,7 +4,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Pereira e Tiago Bolota.
 
-Isto é só o arranque. Três classes e um `main` que cria um cliente, uma peça e uma reparação e imprime. Ainda não há menu, herança, ficheiros, testes nem jar.
+Isto é o arranque. Três classes e um menu no terminal para adicionar e listar clientes, peças e reparações. Ainda não há herança, ficheiros, testes nem jar.
 
 ## Correr
 
@@ -25,7 +25,7 @@ java -cp out Main
 - `src/Cliente.java` — nome e telefone
 - `src/Peca.java` — nome, preço e stock, com um `baixar`
 - `src/Reparacao.java` — aparelho, nome do cliente e um estado em texto
-- `src/Main.java` — cria um de cada e imprime
+- `src/Main.java` — menu para adicionar, listar, mudar o estado e baixar stock
 
 O resto do enunciado (herança, interface, serialização, JUnit, jar, relatório mais completo) entra depois, aos poucos.
 
