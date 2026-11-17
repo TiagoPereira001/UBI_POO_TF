@@ -27,9 +27,9 @@ A lista completa, incluindo parar e limpar, está em `COMANDOS.md`.
 ## Ficheiros
 
 - `src/Cliente.java` — nome, telemóvel numérico de 9 dígitos, NIF e morada
-- `src/Peca.java` — nome, preço e stock. `baixar` não deixa o stock negativo. `setPreco` recusa preço zero ou negativo
+- `src/Peca.java` — nome, preço e stock. `baixar` não deixa o stock negativo. `aumentar` soma ao stock. `setPreco` recusa preço zero ou negativo
 - `src/Reparacao.java` — aparelho, nome do cliente e um estado da lista
-- `src/Main.java` — menu, verificações do que se escreve, e a gravação
+- `src/Main.java` — menu, verificações do que se escreve, e a gravação. Entrada errada reabre a pergunta e escreve "Tenta outra vez."
 
 O enunciado ainda pede, e ainda não está no código: herança, classe abstrata, interface, sobrecarga, sobreposição, JavaDoc, JUnit e jar. Do tema 8 faltam o tipo de aparelho, a data de entrega, a autorização da reparação, os técnicos, os custos e os pedidos a fornecedores. A interface gráfica é opcional.
 

@@ -65,11 +65,14 @@ Na opção 7, depois do número da reparação, os estados são:
 6  entregue
 ```
 
+Se a resposta não servir, a mesma pergunta abre outra vez e o programa escreve "Tenta outra vez." Não volta ao menu.
+
 Na opção 8, depois do número da peça:
 
 ```text
 1  baixar stock
-2  mudar preço
+2  aumentar stock
+3  mudar preço
 ```
 
 ## Limpar

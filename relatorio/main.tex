@@ -56,7 +56,7 @@
 
 % Título e autores
 \title{Relatório do Trabalho Prático - Gestão de Oficina de Manutenção}
-\author{Tiago Pereira\\Tiago Bolota}
+\author{Tiago Bolota 54254\\Tiago Pereira - 55019}
 \date{\today}
 
 \maketitle
@@ -166,7 +166,7 @@ Não usamos pacotes. Pusemos tudo em \texttt{src/}.
 \begin{itemize}[leftmargin=15pt]
     \item \textbf{\texttt{src/Main.java}}: temos três \texttt{ArrayList}. Lemos ao arrancar e gravamos quando os dados mudam.
     \item \textbf{\texttt{src/Cliente.java}}: guardamos nome, telemóvel (\texttt{long} de 9 dígitos), NIF e morada.
-    \item \textbf{\texttt{src/Peca.java}}: guardamos nome, preço e quantidade. Em \texttt{baixar} não deixamos o stock negativo.
+    \item \textbf{\texttt{src/Peca.java}}: guardamos nome, preço e quantidade. Em \texttt{baixar} não deixamos o stock negativo. Em \texttt{aumentar} somamos ao stock.
     \item \textbf{\texttt{src/Reparacao.java}}: guardamos aparelho, nome do cliente e estado. Começamos o estado em \texttt{recebida}.
 \end{itemize}
 
@@ -184,15 +184,15 @@ Ainda não documentámos o código com JavaDoc. Deixámos nos ficheiros comentá
 \begin{itemize}
     \item Adicionamos e listamos clientes.
     \item Só aceitamos um nome com letras, espaços e hífen.
-    \item Guardamos o telemóvel como um número de 9 dígitos. Se a entrada não servir, voltamos a abrir a pergunta e não fechamos o registo.
-    \item Exigimos um NIF de 9 dígitos. Não deixamos a morada vazia.
+    \item Guardamos o telemóvel como um número de 9 dígitos e o NIF com 9 dígitos. Não deixamos a morada vazia.
+    \item Se o nome, o telemóvel, o NIF ou a morada não servirem, voltamos a abrir a mesma pergunta e escrevemos «Tenta outra vez.»
 \end{itemize}
 
 \subsection{Gestão de Peças}
 \begin{itemize}
     \item Adicionamos e listamos peças, com preço e stock.
-    \item Na mesma peça, baixamos o stock ou mudamos o preço.
-    \item Se a quantidade a baixar deixar o stock negativo, não alteramos a quantidade. Só aceitamos um preço novo maior que zero.
+    \item Na mesma peça, baixamos o stock, aumentamos o stock ou mudamos o preço.
+    \item Se a quantidade a baixar deixar o stock negativo, não alteramos a quantidade. Para aumentar, a quantidade tem de ser maior que zero. O preço novo também.
 \end{itemize}
 
 \subsection{Gestão de Reparações}
@@ -211,7 +211,7 @@ Ainda não documentámos o código com JavaDoc. Deixámos nos ficheiros comentá
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.58\textwidth,keepaspectratio]{Anexos/captura_cliente.png}
+    \includegraphics[width=0.48\textwidth,keepaspectratio]{Anexos/captura_cliente.png}
     \caption{Nome que recusámos e telemóvel que voltámos a pedir}
 \end{figure}
 
@@ -239,16 +239,19 @@ Nesta fase o desenho seria curto: \texttt{Main} tem três listas, e \texttt{Clie
 
 \section{Implementação de Funcionalidades}
 
-\subsection{Telemóvel}
-\begin{lstlisting}[caption={Como perguntamos o telemóvel em Main.java}]
+\subsection{Validação da entrada}
+\begin{lstlisting}[caption={Como voltamos a perguntar em Main.java}]
+private static void outraVez(String motivo) {
+    System.out.println(motivo + " Tenta outra vez.");
+}
+
 private static long lerTelemovel() {
     while (true) {
         String texto = lerTexto("Telemóvel: ");
         if (digitosCertos(texto, 9) && texto.charAt(0) != '0') {
             return Long.parseLong(texto);
         }
-        System.out.println(
-            "O telemóvel só pode ter 9 números. Tenta outra vez.");
+        outraVez("O telemóvel só pode ter 9 números.");
     }
 }
 \end{lstlisting}
@@ -280,17 +283,17 @@ private static void gravarUm(String caminho, Object lista) {
 Deixámos os atributos privados. Só mudamos o stock, o preço e o estado nos métodos que também recusam o valor inválido. Verificamos o nome do cliente antes de criar o objeto.
 
 \subsection{Validação de Dados de Entrada}
-Exigimos 9 dígitos no telemóvel e no NIF. Guardamos o telemóvel como \texttt{long}, não como texto. Se a entrada tiver letras ou outro tamanho, voltamos a abrir a mesma pergunta.
+Exigimos 9 dígitos no telemóvel e no NIF. Guardamos o telemóvel como \texttt{long}, não como texto. Se a entrada não servir, em qualquer campo, voltamos a abrir a mesma pergunta e escrevemos «Tenta outra vez.»
 
 \subsection{Gestão de Stock}
-Em \texttt{baixar} devolvemos falso e não mexemos na quantidade quando a conta ficaria negativa. No menu escrevemos o aviso e o stock atual.
+Em \texttt{baixar} devolvemos falso e não mexemos na quantidade quando a conta ficaria negativa. Em \texttt{aumentar} somamos a quantidade pedida. No menu escrevemos o aviso e voltamos a perguntar.
 
 \subsection{Persistência}
 Demos um ficheiro a cada lista. O número que mostramos no ecrã é a posição na lista mais um, não um identificador que guardamos no objeto.
 
 \section{Conclusão}
 
-Nesta primeira fase ficamos no terminal. Já conseguimos criar clientes, peças e reparações, escolher o estado, baixar stock sem o deixar negativo e voltar a ler os dados. Deixamos para as secções seguintes deste mesmo relatório a interface gráfica e o que o enunciado ainda nos exige: herança, interface, sobrecarga, sobreposição, JavaDoc, testes e jar, além dos prazos, técnicos, custos e fornecedores do tema 8.
+Nesta primeira fase ficamos no terminal. Já conseguimos criar clientes, peças e reparações, escolher o estado, baixar ou aumentar o stock sem o deixar negativo e voltar a ler os dados. Deixamos para as secções seguintes deste mesmo relatório a interface gráfica e o que o enunciado ainda nos exige: herança, interface, sobrecarga, sobreposição, JavaDoc, testes e jar, além dos prazos, técnicos, custos e fornecedores do tema 8.
 
 \section{Referências Bibliográficas}
 

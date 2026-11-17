@@ -59,28 +59,16 @@ public class Main {
                 sair = true;
                 System.out.println("Até à próxima.");
             } else {
-                System.out.println("Opção desconhecida.");
+                outraVez("Opção desconhecida.");
             }
         }
     }
 
     private static void adicionarCliente() {
-        String nome = lerTexto("Nome: ");
-        if (!nomeValido(nome)) {
-            System.out.println("O nome só pode ter letras, espaços e hífen.");
-            return;
-        }
+        String nome = lerNome("Nome: ");
         long telefone = lerTelemovel();
-        String nif = lerTexto("NIF: ");
-        if (!digitosCertos(nif, 9)) {
-            System.out.println("O NIF tem de ter 9 dígitos.");
-            return;
-        }
-        String morada = lerTexto("Morada: ");
-        if (morada.equals("")) {
-            System.out.println("A morada não pode ficar vazia.");
-            return;
-        }
+        String nif = lerNif();
+        String morada = lerObrigatorio("Morada: ", "A morada não pode ficar vazia.");
         clientes.add(new Cliente(nome, telefone, nif, morada));
         System.out.println("Cliente adicionado.");
         gravar();
@@ -97,13 +85,9 @@ public class Main {
     }
 
     private static void adicionarPeca() {
-        String nome = lerTexto("Nome da peça: ");
-        double preco = lerDouble("Preço: ");
-        int quantidade = lerInteiro("Stock: ");
-        if (nome.equals("") || preco <= 0 || quantidade < 0) {
-            System.out.println("Dados da peça inválidos.");
-            return;
-        }
+        String nome = lerObrigatorio("Nome da peça: ", "O nome não pode ficar vazio.");
+        double preco = lerPreco("Preço: ");
+        int quantidade = lerStock("Stock: ");
         pecas.add(new Peca(nome, preco, quantidade));
         System.out.println("Peça adicionada.");
         gravar();
@@ -120,12 +104,8 @@ public class Main {
     }
 
     private static void adicionarReparacao() {
-        String aparelho = lerTexto("Aparelho e avaria: ");
-        String nomeCliente = lerTexto("Nome do cliente: ");
-        if (aparelho.equals("") || !nomeValido(nomeCliente)) {
-            System.out.println("Aparelho vazio ou nome de cliente inválido.");
-            return;
-        }
+        String aparelho = lerObrigatorio("Aparelho e avaria: ", "O aparelho não pode ficar vazio.");
+        String nomeCliente = lerNome("Nome do cliente: ");
         reparacoes.add(new Reparacao(aparelho, nomeCliente));
         System.out.println("Reparação adicionada, estado recebida.");
         gravar();
@@ -146,63 +126,67 @@ public class Main {
         if (reparacoes.isEmpty()) {
             return;
         }
-        int numero = lerInteiro("Número da reparação: ");
-        if (numero < 1 || numero > reparacoes.size()) {
-            System.out.println("Esse número não existe.");
-            return;
-        }
+        int numero = lerIndice("Número da reparação: ", reparacoes.size(), "Esse número não existe.");
         System.out.println("Estados:");
         for (int i = 0; i < Reparacao.ESTADOS.length; i++) {
             System.out.println((i + 1) + ". " + Reparacao.ESTADOS[i]);
         }
-        int escolha = lerInteiro("Novo estado: ");
-        if (escolha < 1 || escolha > Reparacao.ESTADOS.length) {
-            System.out.println("Esse estado não existe.");
-            return;
-        }
+        int escolha = lerIndice("Novo estado: ", Reparacao.ESTADOS.length, "Esse estado não existe.");
         reparacoes.get(numero - 1).setEstado(Reparacao.ESTADOS[escolha - 1]);
         System.out.println(reparacoes.get(numero - 1));
         gravar();
     }
 
-    // MENU: na mesma peca da para baixar stock ou mudar o preco
+    // MENU: na mesma peca da para baixar stock, aumentar stock ou mudar o preco
     private static void stockEPreco() {
         listarPecas();
         if (pecas.isEmpty()) {
             return;
         }
-        int numero = lerInteiro("Número da peça: ");
-        if (numero < 1 || numero > pecas.size()) {
-            System.out.println("Esse número não existe.");
-            return;
-        }
+        int numero = lerIndice("Número da peça: ", pecas.size(), "Esse número não existe.");
         Peca peca = pecas.get(numero - 1);
         System.out.println(peca);
         System.out.println("1. Baixar stock");
-        System.out.println("2. Mudar preço");
-        int opcao = lerInteiro("Opção: ");
-        if (opcao == 1) {
-            int qtd = lerInteiro("Quantidade a baixar: ");
-            if (qtd <= 0) {
-                System.out.println("A quantidade tem de ser maior que zero.");
+        System.out.println("2. Aumentar stock");
+        System.out.println("3. Mudar preço");
+        while (true) {
+            int opcao = lerInteiro("Opção: ");
+            if (opcao == 1) {
+                while (true) {
+                    int qtd = lerInteiro("Quantidade a baixar: ");
+                    if (qtd <= 0) {
+                        outraVez("A quantidade tem de ser maior que zero.");
+                        continue;
+                    }
+                    if (!peca.baixar(qtd)) {
+                        outraVez("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
+                        continue;
+                    }
+                    break;
+                }
+                System.out.println(peca);
+                gravar();
                 return;
             }
-            if (!peca.baixar(qtd)) {
-                System.out.println("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
+            if (opcao == 2) {
+                while (true) {
+                    int qtd = lerInteiro("Quantidade a aumentar: ");
+                    if (peca.aumentar(qtd)) {
+                        break;
+                    }
+                    outraVez("A quantidade tem de ser maior que zero.");
+                }
+                System.out.println(peca);
+                gravar();
                 return;
             }
-            System.out.println(peca);
-            gravar();
-        } else if (opcao == 2) {
-            double preco = lerDouble("Novo preço: ");
-            if (!peca.setPreco(preco)) {
-                System.out.println("O preço tem de ser maior que zero.");
+            if (opcao == 3) {
+                peca.setPreco(lerPreco("Novo preço: "));
+                System.out.println(peca);
+                gravar();
                 return;
             }
-            System.out.println(peca);
-            gravar();
-        } else {
-            System.out.println("Opção desconhecida.");
+            outraVez("Opção desconhecida.");
         }
     }
 
@@ -277,6 +261,71 @@ public class Main {
         return true;
     }
 
+    // entrada errada: diz o motivo e abre a mesma pergunta
+    private static void outraVez(String motivo) {
+        System.out.println(motivo + " Tenta outra vez.");
+    }
+
+    private static String lerNome(String prompt) {
+        while (true) {
+            String nome = lerTexto(prompt);
+            if (nomeValido(nome)) {
+                return nome;
+            }
+            outraVez("O nome só pode ter letras, espaços e hífen.");
+        }
+    }
+
+    private static String lerNif() {
+        while (true) {
+            String nif = lerTexto("NIF: ");
+            if (digitosCertos(nif, 9)) {
+                return nif;
+            }
+            outraVez("O NIF tem de ter 9 dígitos.");
+        }
+    }
+
+    private static String lerObrigatorio(String prompt, String motivo) {
+        while (true) {
+            String texto = lerTexto(prompt);
+            if (!texto.equals("")) {
+                return texto;
+            }
+            outraVez(motivo);
+        }
+    }
+
+    private static double lerPreco(String prompt) {
+        while (true) {
+            double preco = lerDouble(prompt);
+            if (preco > 0) {
+                return preco;
+            }
+            outraVez("O preço tem de ser maior que zero.");
+        }
+    }
+
+    private static int lerStock(String prompt) {
+        while (true) {
+            int qtd = lerInteiro(prompt);
+            if (qtd >= 0) {
+                return qtd;
+            }
+            outraVez("O stock não pode ser negativo.");
+        }
+    }
+
+    private static int lerIndice(String prompt, int tamanho, String motivo) {
+        while (true) {
+            int numero = lerInteiro(prompt);
+            if (numero >= 1 && numero <= tamanho) {
+                return numero;
+            }
+            outraVez(motivo);
+        }
+    }
+
     // so numeros, 9 digitos. se falhar, a pergunta abre outra vez
     private static long lerTelemovel() {
         while (true) {
@@ -284,7 +333,7 @@ public class Main {
             if (digitosCertos(texto, 9) && texto.charAt(0) != '0') {
                 return Long.parseLong(texto);
             }
-            System.out.println("O telemóvel só pode ter 9 números. Tenta outra vez.");
+            outraVez("O telemóvel só pode ter 9 números.");
         }
     }
 
@@ -298,7 +347,7 @@ public class Main {
             try {
                 return Integer.parseInt(lerTexto(prompt));
             } catch (NumberFormatException e) {
-                System.out.println("Tem de ser um número inteiro.");
+                outraVez("Tem de ser um número inteiro.");
             }
         }
     }
@@ -309,7 +358,7 @@ public class Main {
             try {
                 return Double.parseDouble(texto);
             } catch (NumberFormatException e) {
-                System.out.println("Tem de ser um número.");
+                outraVez("Tem de ser um número.");
             }
         }
     }

@@ -1,7 +1,7 @@
 import java.io.Serializable;
 
 // FICHEIRO: Peca.java
-// peca do stock. preco e quantidade. baixar nao deixa o stock negativo.
+// peca do stock. preco e quantidade. baixar nao deixa o stock negativo. aumentar soma.
 
 public class Peca implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -43,6 +43,15 @@ public class Peca implements Serializable {
             return false;
         }
         quantidade = quantidade - qtd;
+        return true;
+    }
+
+    // soma pecas ao stock. quantidade a somar tem de ser maior que zero
+    public boolean aumentar(int qtd) {
+        if (qtd <= 0) {
+            return false;
+        }
+        quantidade = quantidade + qtd;
         return true;
     }
 
