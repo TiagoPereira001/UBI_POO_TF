@@ -31,7 +31,7 @@ A lista completa, incluindo parar e limpar, está em `COMANDOS.md`.
 - `src/Reparacao.java` — aparelho, nome do cliente e um estado da lista
 - `src/Main.java` — menu, verificações do que se escreve, e a gravação
 
-O resto do enunciado (herança, interface própria, JUnit, jar, relatório mais completo) entra depois, aos poucos.
+O enunciado ainda pede, e ainda não está no código: herança, classe abstrata, interface, sobrecarga, sobreposição, JavaDoc, JUnit e jar. Do tema 8 faltam o tipo de aparelho, a data de entrega, a autorização da reparação, os técnicos, os custos e os pedidos a fornecedores. A interface gráfica é opcional.
 
 ## Commits
 
@@ -39,4 +39,4 @@ Sem emojis: `tipo: descrição curta`. Por exemplo `feat: adicionar classe clien
 
 ## Relatório
 
-LaTeX em `relatorio/main.tex`. O pdf e o zip de exemplo do ano passado não se alteram.
+LaTeX em `relatorio/main.tex`, com as secções do relatório de exemplo. O pdf, o tex e o zip de exemplo do ano passado não se alteram.
