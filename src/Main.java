@@ -4,6 +4,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -106,8 +108,9 @@ public class Main {
     private static void adicionarReparacao() {
         String aparelho = lerObrigatorio("Aparelho e avaria: ", "O aparelho não pode ficar vazio.");
         String nomeCliente = lerNome("Nome do cliente: ");
-        reparacoes.add(new Reparacao(aparelho, nomeCliente));
-        System.out.println("Reparação adicionada, estado recebida.");
+        String dataLimite = lerDataLimite();
+        reparacoes.add(new Reparacao(aparelho, nomeCliente, dataLimite));
+        System.out.println("Reparação adicionada, estado recebida, data limite " + dataLimite + ".");
         gravar();
     }
 
@@ -323,6 +326,23 @@ public class Main {
                 return numero;
             }
             outraVez(motivo);
+        }
+    }
+
+    // aaaa-mm-dd, hoje ou depois. se falhar, a pergunta abre outra vez
+    private static String lerDataLimite() {
+        while (true) {
+            String texto = lerTexto("Precisa até quando? (data limite, aaaa-mm-dd): ");
+            try {
+                LocalDate data = LocalDate.parse(texto);
+                if (data.isBefore(LocalDate.now())) {
+                    outraVez("A data limite já passou.");
+                    continue;
+                }
+                return texto;
+            } catch (DateTimeParseException e) {
+                outraVez("A data limite é aaaa-mm-dd.");
+            }
         }
     }
 

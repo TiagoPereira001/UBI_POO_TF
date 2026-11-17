@@ -54,6 +54,8 @@ No menu, a opção `0` grava os três ficheiros e escreve "Até à próxima."
 0  sair
 ```
 
+Na opção 5, depois do aparelho e do nome, a pergunta é `Precisa até quando? (data limite, aaaa-mm-dd)`. A data tem de ser hoje ou depois. Se não servir, a pergunta abre outra vez.
+
 Na opção 7, depois do número da reparação, os estados são:
 
 ```text

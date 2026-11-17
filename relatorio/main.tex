@@ -165,7 +165,7 @@ Não usamos pacotes. Pusemos tudo em \texttt{src/}.
     \item \textbf{\texttt{src/Main.java}}: temos três \texttt{ArrayList}. Lemos ao arrancar e gravamos quando os dados mudam.
     \item \textbf{\texttt{src/Cliente.java}}: guardamos nome, telemóvel (\texttt{long} de 9 dígitos), NIF e morada.
     \item \textbf{\texttt{src/Peca.java}}: guardamos nome, preço e quantidade. Em \texttt{baixar} não deixamos o stock negativo. Em \texttt{aumentar} somamos ao stock.
-    \item \textbf{\texttt{src/Reparacao.java}}: guardamos aparelho, nome do cliente e estado. Começamos o estado em \texttt{recebida}.
+    \item \textbf{\texttt{src/Reparacao.java}}: guardamos aparelho, nome do cliente, estado e data limite. Começamos o estado em \texttt{recebida}.
 \end{itemize}
 
 \section{Testes e Documentação}
@@ -195,7 +195,7 @@ Ainda não documentámos o código com JavaDoc. Deixámos nos ficheiros comentá
 
 \subsection{Gestão de Reparações}
 \begin{itemize}
-    \item Registamos o aparelho e o nome do cliente. O estado inicial é \texttt{recebida}.
+    \item Registamos o aparelho, o nome do cliente e a data limite. A pergunta é «Precisa até quando?». O estado inicial é \texttt{recebida}.
     \item Mudamos o estado para um de seis: recebida, em diagnóstico, à espera de peça, em reparação, pronta, entregue.
     \item Guardamos o nome do cliente, não o objeto \texttt{Cliente}.
 \end{itemize}
