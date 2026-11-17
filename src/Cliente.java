@@ -1,24 +1,40 @@
+import java.io.Serializable;
+
 // FICHEIRO: Cliente.java
-// classe simples, so com os dados do cliente. ainda sem heranca.
+// nome, telemovel, nif e morada. a verificacao do que se escreve esta no Main.
 
-public class Cliente {
+public class Cliente implements Serializable {
+    private static final long serialVersionUID = 2L;
+
     private String nome;
-    private String telefone;
+    private long telefone;
+    private String nif;
+    private String morada;
 
-    public Cliente(String nome, String telefone) {
+    public Cliente(String nome, long telefone, String nif, String morada) {
         this.nome = nome;
         this.telefone = telefone;
+        this.nif = nif;
+        this.morada = morada;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public String getTelefone() {
+    public long getTelefone() {
         return telefone;
     }
 
+    public String getNif() {
+        return nif;
+    }
+
+    public String getMorada() {
+        return morada;
+    }
+
     public String toString() {
-        return nome + ", tel " + telefone;
+        return nome + ", tel " + telefone + ", nif " + nif + ", " + morada;
     }
 }

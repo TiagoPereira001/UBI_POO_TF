@@ -1,7 +1,11 @@
-// FICHEIRO: Peca.java
-// peca do stock. preco e quantidade. ainda sem excecoes.
+import java.io.Serializable;
 
-public class Peca {
+// FICHEIRO: Peca.java
+// peca do stock. preco e quantidade. baixar nao deixa o stock negativo.
+
+public class Peca implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nome;
     private double preco;
     private int quantidade;
@@ -24,7 +28,16 @@ public class Peca {
         return quantidade;
     }
 
-    // tira pecas do stock. se nao chegar, nao mexe e devolve false
+    // preco novo tem de ser maior que zero
+    public boolean setPreco(double preco) {
+        if (preco <= 0) {
+            return false;
+        }
+        this.preco = preco;
+        return true;
+    }
+
+    // tira pecas do stock. se a conta der negativa, nao mexe e devolve false
     public boolean baixar(int qtd) {
         if (qtd <= 0 || qtd > quantidade) {
             return false;

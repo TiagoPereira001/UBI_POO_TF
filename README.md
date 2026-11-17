@@ -4,7 +4,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Pereira e Tiago Bolota.
 
-Isto é o arranque. Três classes e um menu no terminal para adicionar e listar clientes, peças e reparações. Ainda não há herança, ficheiros, testes nem jar.
+Menu no terminal para clientes, peças e reparações. Os dados gravam em ficheiro com `ObjectOutputStream`. Ainda não há herança, testes nem jar.
 
 ## Correr
 
@@ -20,14 +20,18 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 ```
 
+Ao arrancar, o programa lê `dados/clientes.dat`, `dados/pecas.dat` e `dados/reparacoes.dat`. Se ainda não existirem, as listas começam vazias. Grava outra vez quando se adiciona ou altera alguma coisa, e também ao sair com a opção 0. A pasta `dados/` não vai para o git.
+
+A lista completa, incluindo parar e limpar, está em `COMANDOS.md`.
+
 ## Ficheiros
 
-- `src/Cliente.java` — nome e telefone
-- `src/Peca.java` — nome, preço e stock, com um `baixar`
-- `src/Reparacao.java` — aparelho, nome do cliente e um estado em texto
-- `src/Main.java` — menu para adicionar, listar, mudar o estado e baixar stock
+- `src/Cliente.java` — nome, telemóvel numérico de 9 dígitos, NIF e morada
+- `src/Peca.java` — nome, preço e stock. `baixar` não deixa o stock negativo. `setPreco` recusa preço zero ou negativo
+- `src/Reparacao.java` — aparelho, nome do cliente e um estado da lista
+- `src/Main.java` — menu, verificações do que se escreve, e a gravação
 
-O resto do enunciado (herança, interface, serialização, JUnit, jar, relatório mais completo) entra depois, aos poucos.
+O resto do enunciado (herança, interface própria, JUnit, jar, relatório mais completo) entra depois, aos poucos.
 
 ## Commits
 

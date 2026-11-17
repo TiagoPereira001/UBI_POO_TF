@@ -39,32 +39,31 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Este relatório acompanha o arranque da aplicação da oficina Repara Santos, tema 8. Nesta versão existem três classes simples e um menu de texto para adicionar e listar clientes, peças e reparações. Ainda não há herança, interface, nem gravação em ficheiro. O documento será atualizado à medida que o programa crescer.
+Este relatório acompanha a aplicação da oficina Repara Santos, tema 8. Há três classes de dados e um menu de texto. O cliente tem nome, telemóvel, NIF e morada. As peças têm stock e preço. As reparações mudam de estado por uma lista fixa. Os objetos gravam-se em ficheiro com \texttt{ObjectOutputStream}. Ainda não há herança. O documento será atualizado à medida que o programa crescer.
 
 \section{Introdução}
 
 O trabalho pede uma aplicação de consola para a oficina Repara Santos. O cliente entrega um aparelho para reparação, a oficina controla peças e técnicos e calcula custos. O grupo é formado por Tiago Pereira e Tiago Bolota. Os números de aluno entram na capa quando estiverem confirmados.
 
-Esta primeira versão não tenta cumprir já o enunciado inteiro. Serve para fixar as classes iniciais, com atributos privados, construtor e métodos, como nas primeiras aulas.
+Esta versão ainda não cumpre o enunciado inteiro. Fixa as classes iniciais e a persistência pedida, com \texttt{File} e \texttt{ObjectStreams}, sem base de dados.
 
 \section{O que está feito}
 
 Há quatro ficheiros em \texttt{src/}, sem pacotes.
 
 \begin{itemize}
-    \item \texttt{Cliente}: nome e telefone.
-    \item \texttt{Peca}: nome, preço e quantidade em stock. O método \texttt{baixar} só reduz o stock se a quantidade chegar.
-    \item \texttt{Reparacao}: descrição do aparelho, nome do cliente e um estado em texto. Começa em \texttt{recebida}.
-    \item \texttt{Main}: menu de texto. Guarda os objetos em três \texttt{ArrayList} e deixa adicionar, listar, mudar o estado de uma reparação e baixar stock.
+    \item \texttt{Cliente}: nome, telemóvel, NIF e morada. O nome só aceita letras, espaços e hífen. O telemóvel é um número de 9 dígitos. Se a entrada tiver letras ou outro tamanho, a pergunta abre outra vez e o registo não fecha. O NIF tem de ter 9 dígitos.
+    \item \texttt{Peca}: nome, preço e quantidade. \texttt{baixar} não deixa o stock ficar negativo. \texttt{setPreco} recusa um preço menor ou igual a zero.
+    \item \texttt{Reparacao}: aparelho, nome do cliente e estado. O estado começa em \texttt{recebida} e só muda para um valor da lista \texttt{ESTADOS}.
+    \item \texttt{Main}: menu de texto, as três listas e a gravação. A opção de stock deixa baixar quantidade ou mudar o preço. A opção de estado mostra os estados possíveis.
 \end{itemize}
 
-O cliente, dentro da reparação, continua a ser só o nome. Os dados desaparecem quando o programa fecha.
+O cliente, dentro da reparação, continua a ser só o nome. As três listas implementam a gravação porque \texttt{Cliente}, \texttt{Peca} e \texttt{Reparacao} são \texttt{Serializable}. Cada lista vai para o seu ficheiro em \texttt{dados/}: \texttt{clientes.dat}, \texttt{pecas.dat} e \texttt{reparacoes.dat}. O programa lê estes ficheiros ao arrancar e volta a escrevê-los quando os dados mudam e quando se sai.
 
 \begin{lstlisting}[caption={Opções do menu em Main}]
 System.out.println("1. Adicionar cliente");
-System.out.println("2. Listar clientes");
-System.out.println("3. Adicionar peça");
-System.out.println("5. Adicionar reparação");
+System.out.println("7. Mudar estado de uma reparação");
+System.out.println("8. Stock e preço de uma peça");
 System.out.println("0. Sair");
 \end{lstlisting}
 
@@ -77,11 +76,12 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 \end{verbatim}
 
+Para sair, escolhe-se a opção 0 no menu. Isso grava outra vez e termina. Fechar com Ctrl+C mata o processo sem essa última gravação. O que já tinha sido escrito depois de cada alteração mantém-se.
+
 \section{O que fica para depois}
 
 \begin{itemize}
-    \item Herança, classe abstrata, interface, sobrecarga e sobreposição.
-    \item Gravação com \texttt{ObjectOutputStream}.
+    \item Herança, classe abstrata, interface própria, sobrecarga e sobreposição.
     \item Testes JUnit, JavaDoc e o ficheiro jar.
     \item Diagrama de classes, quando as classes estiverem estáveis.
     \item Interface gráfica, que o enunciado deixa como opcional.
@@ -89,7 +89,7 @@ java -cp out Main
 
 \section{Conclusão}
 
-O programa já permite, pelo menu, criar clientes, peças e reparações e alterar o estado e o stock. O resto do enunciado constrói-se em cima disto.
+O programa já cria clientes, peças e reparações, muda o estado dentro de uma lista fechada, baixa stock sem o deixar negativo e altera o preço. Os objetos ficam em ficheiro entre execuções. O resto do enunciado constrói-se em cima disto.
 
 \begin{thebibliography}{9}
 \bibitem{schildt} Herbert Schildt, \emph{Java: A Beginner's Guide}, 6.\textsuperscript{a}~edição, McGraw-Hill, 2014.

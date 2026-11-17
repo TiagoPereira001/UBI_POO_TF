@@ -1,7 +1,20 @@
-// FICHEIRO: Reparacao.java
-// uma reparacao, por agora so texto. o cliente entra como nome, nao como objeto.
+import java.io.Serializable;
 
-public class Reparacao {
+// FICHEIRO: Reparacao.java
+// o cliente entra como nome, nao como objeto. o estado so pode ser um da lista.
+
+public class Reparacao implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    public static final String[] ESTADOS = {
+        "recebida",
+        "em diagnóstico",
+        "à espera de peça",
+        "em reparação",
+        "pronta",
+        "entregue"
+    };
+
     private String aparelho;
     private String nomeCliente;
     private String estado;
@@ -9,7 +22,7 @@ public class Reparacao {
     public Reparacao(String aparelho, String nomeCliente) {
         this.aparelho = aparelho;
         this.nomeCliente = nomeCliente;
-        this.estado = "recebida";
+        this.estado = ESTADOS[0];
     }
 
     public String getAparelho() {
@@ -24,8 +37,14 @@ public class Reparacao {
         return estado;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public boolean setEstado(String estado) {
+        for (int i = 0; i < ESTADOS.length; i++) {
+            if (ESTADOS[i].equals(estado)) {
+                this.estado = estado;
+                return true;
+            }
+        }
+        return false;
     }
 
     public String toString() {
