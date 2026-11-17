@@ -2,7 +2,7 @@
 
 Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, oficina de manutenção.
 
-Tiago Pereira e Tiago Bolota.
+Tiago Bolota (54254) e Tiago Pereira (55019).
 
 Menu no terminal para clientes, peças e reparações. Os dados gravam em ficheiro com `ObjectOutputStream`. Ainda não há herança, testes nem jar.
 
