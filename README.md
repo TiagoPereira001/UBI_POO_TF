@@ -8,15 +8,23 @@ Menu no terminal para clientes, peças e reparações. Os dados gravam em fichei
 
 ## Correr
 
-Na pasta do projeto. JDK 17. Neste Mac, se o `java` não aparecer:
+Na pasta do projeto. JDK 17. O Tiago Pereira usa macOS. O Tiago Bolota usa Windows.
 
-```bash
-export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
-```
+No Mac, se o `java` não aparecer: `export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"`.
+
+No Mac:
 
 ```bash
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
+java -cp out Main
+```
+
+No Windows, no PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force -Path out | Out-Null
+javac -encoding UTF-8 -d out src\*.java
 java -cp out Main
 ```
 
@@ -28,7 +36,7 @@ A lista completa, incluindo parar e limpar, está em `COMANDOS.md`.
 
 - `src/Cliente.java` — nome, telemóvel numérico de 9 dígitos, NIF e morada
 - `src/Peca.java` — nome, preço e stock. `baixar` não deixa o stock negativo. `aumentar` soma ao stock. `setPreco` recusa preço zero ou negativo
-- `src/Reparacao.java` — aparelho, nome do cliente, estado e data limite (`aaaa-mm-dd`)
+- `src/Reparacao.java` — aparelho, nome do cliente, estado e data limite (`dd-mm-aaaa`)
 - `src/Main.java` — menu, verificações do que se escreve, e a gravação. Entrada errada reabre a pergunta e escreve "Tenta outra vez."
 
 O enunciado ainda pede, e ainda não está no código: herança, classe abstrata, interface, sobrecarga, sobreposição, JavaDoc, JUnit e jar. Do tema 8 faltam o tipo de aparelho, a autorização da reparação, os técnicos, os custos e os pedidos a fornecedores. A data limite já se pergunta no menu. A interface gráfica é opcional.

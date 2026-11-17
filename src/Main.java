@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -329,19 +331,24 @@ public class Main {
         }
     }
 
-    // aaaa-mm-dd, hoje ou depois. se falhar, a pergunta abre outra vez
+    // dia-mes-ano, hoje ou depois. se falhar, a pergunta abre outra vez
     private static String lerDataLimite() {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
         while (true) {
-            String texto = lerTexto("Precisa até quando? (data limite, aaaa-mm-dd): ");
+            String texto = lerTexto("Precisa até quando? (data limite, dd-mm-aaaa): ");
+            if (!texto.matches("\\d{2}-\\d{2}-\\d{4}")) {
+                outraVez("A data limite é dd-mm-aaaa.");
+                continue;
+            }
             try {
-                LocalDate data = LocalDate.parse(texto);
+                LocalDate data = LocalDate.parse(texto, formato);
                 if (data.isBefore(LocalDate.now())) {
                     outraVez("A data limite já passou.");
                     continue;
                 }
                 return texto;
             } catch (DateTimeParseException e) {
-                outraVez("A data limite é aaaa-mm-dd.");
+                outraVez("A data limite é dd-mm-aaaa.");
             }
         }
     }

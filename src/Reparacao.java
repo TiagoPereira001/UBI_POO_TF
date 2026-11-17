@@ -2,7 +2,7 @@ import java.io.Serializable;
 
 // FICHEIRO: Reparacao.java
 // o cliente entra como nome, nao como objeto. o estado so pode ser um da lista.
-// data limite e o dia ate quando o cliente precisa do aparelho, aaaa-mm-dd.
+// data limite no formato portugues, dia-mes-ano.
 
 public class Reparacao implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -57,7 +57,11 @@ public class Reparacao implements Serializable {
     public String toString() {
         String texto = aparelho + " de " + nomeCliente + " [" + estado + "]";
         if (dataLimite != null) {
-            texto = texto + ", data limite " + dataLimite;
+            String data = dataLimite;
+            if (data.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                data = data.substring(8) + "-" + data.substring(5, 7) + "-" + data.substring(0, 4);
+            }
+            texto = texto + ", data limite " + data;
         }
         return texto;
     }

@@ -4,29 +4,46 @@ Tudo isto corre na pasta do projeto. O programa é um menu no terminal. Não fic
 
 ## Java
 
-Neste Mac, se o `java` não aparecer:
-
-```bash
-export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
-```
+O Tiago Pereira usa macOS. O Tiago Bolota usa Windows. Os dois precisam de JDK 17. Confirmar com:
 
 ```bash
 java -version
 javac -version
 ```
 
+No Mac, se o `java` não aparecer:
+
+```bash
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+```
+
+No Windows, se o `java` não aparecer, o JDK 17 tem de estar instalado e o terminal aberto outra vez depois da instalação.
+
 ## Compilar
 
 Depois de mudar algum `.java`, compilar outra vez antes de iniciar.
+
+No Mac, no Terminal:
 
 ```bash
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 ```
 
+No Windows, no PowerShell, na pasta do projeto:
+
+```powershell
+New-Item -ItemType Directory -Force -Path out | Out-Null
+javac -encoding UTF-8 -d out src\*.java
+```
+
+No Windows, na linha de comandos clássica, os mesmos passos são `if not exist out mkdir out` e `javac -encoding UTF-8 -d out src\*.java`.
+
 Os `.class` ficam em `out/`. Essa pasta não vai para o git.
 
 ## Iniciar
+
+No Mac e no Windows:
 
 ```bash
 java -cp out Main
@@ -54,7 +71,7 @@ No menu, a opção `0` grava os três ficheiros e escreve "Até à próxima."
 0  sair
 ```
 
-Na opção 5, depois do aparelho e do nome, a pergunta é `Precisa até quando? (data limite, aaaa-mm-dd)`. A data tem de ser hoje ou depois. Se não servir, a pergunta abre outra vez.
+Na opção 5, depois do aparelho e do nome, a pergunta é `Precisa até quando? (data limite, dd-mm-aaaa)`. A data é dia-mês-ano, hoje ou depois. Se não servir, a pergunta abre outra vez.
 
 Na opção 7, depois do número da reparação, os estados são:
 
@@ -81,15 +98,19 @@ Na opção 8, depois do número da peça:
 
 Apagar só a compilação. Os dados ficam.
 
+No Mac:
+
 ```bash
 rm -rf out
 ```
 
-Apagar os dados gravados. Da próxima vez o menu abre vazio.
+No Windows, no PowerShell:
 
-```bash
-rm -rf dados
+```powershell
+Remove-Item -Recurse -Force out
 ```
+
+Apagar os dados gravados. Da próxima vez o menu abre vazio. No Mac é `rm -rf dados`. No PowerShell é `Remove-Item -Recurse -Force dados`.
 
 ## Relatório
 

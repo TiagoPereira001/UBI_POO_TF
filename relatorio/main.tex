@@ -104,8 +104,8 @@ Estamos a desenvolver o projeto com os seguintes objetivos:
 
 \subsection{Ambiente de Desenvolvimento}
 \begin{itemize}
-    \item \textbf{Sistema Operativo}: trabalhamos em macOS 27.2.1.
-    \item \textbf{Shell}: usamos o \texttt{zsh} para compilar e executar.
+    \item \textbf{Sistema Operativo}: o Tiago Pereira trabalha em macOS 27.2.1. O Tiago Bolota trabalha em Windows.
+    \item \textbf{Shell}: no Mac usamos o \texttt{zsh}. No Windows usamos o PowerShell.
     \item \textbf{Editor}: editamos no Cursor.
     \item \textbf{Controlo de Versões}: usamos Git.
 \end{itemize}
@@ -131,17 +131,18 @@ Estamos a desenvolver o projeto com os seguintes objetivos:
 \subsection{Requisitos Prévios}
 \begin{itemize}
     \item \textbf{Java Development Kit (JDK) 17 ou compatível}: precisamos dele para compilar e executar.
-    \item \textbf{Acesso à linha de comandos}: usamos o Terminal, na pasta do projeto.
+    \item \textbf{Acesso à linha de comandos}: Terminal no Mac e PowerShell no Windows, na pasta do projeto.
 \end{itemize}
 
 \subsection{Compilação e Execução}
 \begin{enumerate}
-    \item Na raiz do projeto, compilamos e executamos:
+    \item Na raiz do projeto, no Mac:
 \begin{verbatim}
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 \end{verbatim}
+    No Windows, no PowerShell, a pasta cria-se com \texttt{New-Item} e a compilação usa \texttt{src\textbackslash *.java}. O \texttt{java -cp out Main} é igual. Os comandos estão em \texttt{COMANDOS.md}.
     \item No nosso menu, a opção 0 grava e termina. Se fecharmos com Ctrl+C, o processo morre sem essa última gravação.
 \end{enumerate}
 
@@ -195,7 +196,7 @@ Ainda não documentámos o código com JavaDoc. Deixámos nos ficheiros comentá
 
 \subsection{Gestão de Reparações}
 \begin{itemize}
-    \item Registamos o aparelho, o nome do cliente e a data limite. A pergunta é «Precisa até quando?». O estado inicial é \texttt{recebida}.
+    \item Registamos o aparelho, o nome do cliente e a data limite em dia-mês-ano. A pergunta é «Precisa até quando?». O estado inicial é \texttt{recebida}.
     \item Mudamos o estado para um de seis: recebida, em diagnóstico, à espera de peça, em reparação, pronta, entregue.
     \item Guardamos o nome do cliente, não o objeto \texttt{Cliente}.
 \end{itemize}
