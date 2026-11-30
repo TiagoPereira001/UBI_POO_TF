@@ -27,17 +27,20 @@ import javax.swing.border.EmptyBorder;
 
 // FICHEIRO: Janela.java
 // MENU: os separadores seguem a ordem do menu principal.
+// POO: HERANCA (extends JFrame)
 
 /**
  * Janela da oficina Repara Santos.
  * Organizamos as operações pelos mesmos grupos do menu: clientes,
- * reparações, técnicos e peças e fornecedores. Usamos as listas e as
- * verificações de {@link Main}. Fechar a janela não fecha o menu.
+ * reparações, técnicos, peças e fornecedores e estatísticas. Usamos as
+ * listas e as verificações de {@link Main}. Fechar a janela não fecha o menu.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
  * @version 2.0
  * @since 2026-11-30
+ * @see Main
+ * @see Reparacao
  */
 public class Janela extends JFrame {
     /** Versão da classe gravada em ficheiro. */
@@ -56,6 +59,8 @@ public class Janela extends JFrame {
     private final JTextArea listaPecas = criarLista();
     /** Lista de pedidos a fornecedores. */
     private final JTextArea listaPedidos = criarLista();
+    /** Texto das estatísticas (§1 + tema 8). */
+    private final JTextArea listaEstatisticas = criarLista();
 
     /** Nome do cliente a adicionar. */
     private final JTextField nomeCliente = new JTextField();
@@ -141,7 +146,7 @@ public class Janela extends JFrame {
     /** Peça cujo stock aumenta ao receber o pedido. */
     private final JComboBox<Peca> pecaDoPedido = new JComboBox<Peca>();
 
-    /** Monta a janela com quatro separadores pela ordem do menu. */
+    /** Monta a janela com cinco separadores pela ordem do menu. */
     @SuppressWarnings("this-escape")
     public Janela() {
         super("Repara Santos");
@@ -150,6 +155,7 @@ public class Janela extends JFrame {
         separadores.addTab("Reparações", painelReparacoes());
         separadores.addTab("Técnicos", painelTecnicos());
         separadores.addTab("Peças e fornecedores", painelPecasEFornecedores());
+        separadores.addTab("Estatísticas", painelEstatisticas());
         separadores.addChangeListener(e -> atualizarListas());
         setContentPane(separadores);
         setPreferredSize(new Dimension(1240, 690));
@@ -358,6 +364,18 @@ public class Janela extends JFrame {
         divisao.setBorder(null);
         JPanel painel = painelBase();
         painel.add(divisao, BorderLayout.CENTER);
+        return painel;
+    }
+
+    /**
+     * Monta o separador de estatísticas (secção 1 do enunciado + tema 8).
+     *
+     * @return painel de estatísticas
+     */
+    private JPanel painelEstatisticas() {
+        JPanel painel = painelBase();
+        painel.add(painelComponente("Estatísticas", new JScrollPane(listaEstatisticas)), BorderLayout.CENTER);
+        painel.add(botao("Atualizar estatísticas", e -> atualizarEstatisticas()), BorderLayout.SOUTH);
         return painel;
     }
 
@@ -946,6 +964,13 @@ public class Janela extends JFrame {
         atualizarReparacoes();
         atualizarTecnicos();
         atualizarPecasEPedidos();
+        atualizarEstatisticas();
+    }
+
+    /** Atualiza o texto das estatísticas. */
+    private void atualizarEstatisticas() {
+        listaEstatisticas.setText(Main.textoEstatisticas());
+        listaEstatisticas.setCaretPosition(0);
     }
 
     /** Atualiza a lista de clientes e a caixa de escolha nas reparações. */

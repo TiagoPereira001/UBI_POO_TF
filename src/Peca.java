@@ -2,6 +2,7 @@ import java.io.Serializable;
 
 // FICHEIRO: Peca.java
 
+// POO: SERIALIZACAO (implements Serializable)
 /**
  * Peça do stock da oficina.
  * O preço e a quantidade só mudam nos métodos desta classe.
@@ -10,6 +11,8 @@ import java.io.Serializable;
  * @author Tiago Pereira
  * @version 1.0
  * @since 2026-11-23
+ * @see PedidoPeca
+ * @see Custeavel
  */
 public class Peca implements Serializable {
     /** Versão da classe gravada em ficheiro. */
@@ -28,6 +31,7 @@ public class Peca implements Serializable {
      * @param nome nome da peça
      * @param preco preço maior que zero
      * @param quantidade stock inicial maior que zero
+     * @see PedidoPeca
      */
     public Peca(String nome, double preco, int quantidade) {
         this.nome = nome;
@@ -104,6 +108,7 @@ public class Peca implements Serializable {
         return true;
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve a peça numa linha.
      *

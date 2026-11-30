@@ -2,6 +2,7 @@ import java.io.Serializable;
 
 // FICHEIRO: Pessoa.java
 
+// POO: CLASSE ABSTRATA
 /**
  * Pessoa da oficina, com nome e telemóvel.
  * {@link Cliente} e {@link Tecnico} estendem esta classe e definem {@link #getTipo()}.
@@ -10,6 +11,8 @@ import java.io.Serializable;
  * @author Tiago Pereira
  * @version 1.0
  * @since 2026-11-30
+ * @see Cliente
+ * @see Tecnico
  */
 public abstract class Pessoa implements Serializable {
     /** Versão da classe gravada em ficheiro. */
@@ -25,6 +28,8 @@ public abstract class Pessoa implements Serializable {
      *
      * @param nome nome da pessoa
      * @param telefone telemóvel de 9 dígitos
+     * @see Cliente
+     * @see Tecnico
      */
     public Pessoa(String nome, long telefone) {
         this.nome = nome;
@@ -49,6 +54,7 @@ public abstract class Pessoa implements Serializable {
         return telefone;
     }
 
+    // POO: METODO ABSTRATO
     /**
      * Devolve o tipo da pessoa (Cliente ou Técnico).
      *
@@ -56,6 +62,7 @@ public abstract class Pessoa implements Serializable {
      */
     public abstract String getTipo();
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve a pessoa numa linha.
      *

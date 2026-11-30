@@ -1,0 +1,127 @@
+@startuml diagrama_classes
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+  FontName Arial
+}
+skinparam stereotypeFontSize 11
+title Repara Santos: diagrama de classes
+
+abstract class Pessoa {
+  - nome: String
+  - telefone: long
+  + Pessoa(nome, telefone)
+  + getNome(): String
+  + {abstract} getTipo(): String
+  + toString(): String
+}
+
+class Cliente {
+  - nif: String
+  - morada: String
+  + Cliente(nome, telefone, nif, morada)
+  + Cliente(outro: Cliente)
+  + getTipo(): String
+  + toString(): String
+}
+
+class Tecnico {
+  - especialidade: String
+  - precoHora: double
+  + Tecnico(nome, telefone, especialidade, precoHora)
+  + getEspecialidade(): String
+  + getPrecoHora(): double
+  + getTipo(): String
+  + toString(): String
+}
+
+interface Custeavel {
+  + custo(): double
+  + custoEmEuros(): String {default}
+}
+
+class Peca {
+  - nome: String
+  - preco: double
+  - quantidade: int
+  + baixar(qtd: int): boolean
+  + aumentar(qtd: int): boolean
+  + setPreco(preco: double): boolean
+  + getQuantidade(): int
+}
+
+class Reparacao {
+  - aparelho: String
+  - tipoAparelho: String
+  - nomeCliente: String
+  - estado: String
+  - dataLimite: String
+  - orcamento: double
+  - autorizada: boolean
+  - nomeTecnico: String
+  - precoHora: double
+  - horas: double
+  - custoMaterial: double
+  + Reparacao(aparelho, [tipo,] cliente, data)
+  + definirOrcamento(v): void
+  + autorizar(dias): boolean
+  + usarPeca(p): boolean
+  + usarPeca(p, qtd): boolean
+  + custo(): double
+}
+
+class PedidoPeca {
+  - nomePeca: String
+  - fornecedor: String
+  - quantidade: int
+  - precoUnitario: double
+  + receber(p: Peca): boolean
+  + custo(): double
+  + toString(): String
+}
+
+class Main {
+  {static} - clientes: ArrayList
+  {static} - tecnicos: ArrayList
+  {static} - pecas: ArrayList
+  {static} - reparacoes: ArrayList
+  {static} - pedidos: ArrayList
+  {static} + main(args): void
+  {static} + mostrar(p: Pessoa): void
+  {static} + textoEstatisticas(): String
+  {static} + gravar(): void
+}
+
+class Janela {
+  - separadores: JTabbedPane
+  {static} + abrir(): void
+  - atualizarListas(): void
+}
+
+Pessoa <|-- Cliente
+Pessoa <|-- Tecnico
+Custeavel <|.. Reparacao
+Custeavel <|.. PedidoPeca
+
+Cliente "1" <-- "0..*" Reparacao : nomeCliente
+Tecnico "0..1" <-- "0..*" Reparacao : técnico atribuído
+Peca "1" <-- "0..*" Reparacao : peças usadas
+Peca <-- PedidoPeca : receber aumenta stock
+
+Main o-- Cliente
+Main o-- Tecnico
+Main o-- Peca
+Main o-- Reparacao
+Main o-- PedidoPeca
+Janela ..> Main : usa as mesmas listas
+Janela --|> javax.swing.JFrame
+
+note bottom of Main
+  CLI opções 0--14
+  (13 estatísticas, 14 Janela)
+end note
+
+@enduml

@@ -67,7 +67,7 @@ No Mac (separador de classpath `:`):
 ```bash
 mkdir -p out_test
 javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test test/*.java
-java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
+java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
 ```
 
 No Windows, no PowerShell (separador de classpath `;`):
@@ -75,7 +75,7 @@ No Windows, no PowerShell (separador de classpath `;`):
 ```powershell
 New-Item -ItemType Directory -Force -Path out_test | Out-Null
 javac --release 17 -encoding UTF-8 -cp "out;lib\junit-4.13.1.jar" -d out_test test\*.java
-java -cp "out;out_test;lib\junit-4.13.1.jar;lib\hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
+java -cp "out;out_test;lib\junit-4.13.1.jar;lib\hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
 ```
 
 ## Parar
@@ -84,7 +84,7 @@ No menu, a opção `0` grava os cinco ficheiros, fecha a janela Swing (se estive
 
 `Ctrl+C` mata o processo. O que já tinha sido gravado depois de cada alteração fica no disco. A gravação do sair não chega a correr.
 
-## Menu (opções 0 a 13, por grupos)
+## Menu (opções 0 a 14, por grupos)
 
 ```text
 Clientes:
@@ -107,7 +107,11 @@ Peças e fornecedores:
   11  stock e preço de uma peça
   12  pedidos a fornecedores (novo pedido, listar, receber pedido)
 
-13  abrir janela Swing
+Estatísticas:
+  13  peças usadas, volume clientes, faturação, estados
+
+Outros:
+  14  abrir janela Swing
 0   sair
 ```
 
@@ -148,6 +152,27 @@ javadoc -encoding UTF-8 -private -d doc src\*.java
 ```
 
 Abrir `doc/index.html`.
+
+## Diagrama de classes (PlantUML)
+
+Fonte: `relatorio/imagens/diagrama_classes.puml`.
+
+**No IntelliJ (PlantUML4idea)** — o que o relatório descreve:
+
+1. Plugins → instalar **PlantUML integration** (PlantUML4idea).
+2. Abrir `relatorio/imagens/diagrama_classes.puml` (pré-visualização à direita).
+3. Exportar: botão direito no preview → **Export Diagram** → PNG e/ou SVG para a mesma pasta (`diagrama_classes.png` / `.svg`).
+
+**Na linha de comandos** (alternativa, com Graphviz):
+
+```bash
+brew install plantuml
+cd relatorio/imagens
+plantuml -tpng diagrama_classes.puml
+plantuml -tsvg diagrama_classes.puml
+```
+
+Depois regenerar o PDF do relatório.
 
 ## Relatório e apresentação (LaTeX)
 

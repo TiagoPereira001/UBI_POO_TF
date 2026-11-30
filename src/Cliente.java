@@ -1,5 +1,6 @@
 // FICHEIRO: Cliente.java
 
+// POO: HERANCA (extends Pessoa)
 /**
  * Cliente da oficina Repara Santos.
  * Herda nome e telemóvel de {@link Pessoa} e guarda NIF e morada.
@@ -8,6 +9,8 @@
  * @author Tiago Pereira
  * @version 2.0
  * @since 2026-11-23
+ * @see Pessoa
+ * @see Tecnico
  */
 public class Cliente extends Pessoa {
     /** Versão da classe gravada em ficheiro. */
@@ -25,6 +28,8 @@ public class Cliente extends Pessoa {
      * @param telefone telemóvel de 9 dígitos
      * @param nif NIF de 9 dígitos
      * @param morada morada não vazia
+     * @see #Cliente(Cliente)
+     * @see Pessoa
      */
     public Cliente(String nome, long telefone, String nif, String morada) {
         super(nome, telefone);
@@ -32,10 +37,13 @@ public class Cliente extends Pessoa {
         this.morada = morada;
     }
 
+    // POO: SOBRECARGA (construtor de copia)
     /**
      * Cria uma cópia de outro cliente.
      *
      * @param outro cliente a copiar
+     * @see #Cliente(String, long, String, String)
+     * @see Pessoa
      */
     public Cliente(Cliente outro) {
         super(outro.getNome(), outro.getTelefone());
@@ -61,6 +69,7 @@ public class Cliente extends Pessoa {
         return morada;
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o tipo Cliente.
      *
@@ -71,6 +80,7 @@ public class Cliente extends Pessoa {
         return "Cliente";
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o cliente numa linha.
      *

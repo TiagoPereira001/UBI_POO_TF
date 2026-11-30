@@ -1,5 +1,6 @@
 // FICHEIRO: Tecnico.java
 
+// POO: HERANCA (extends Pessoa)
 /**
  * Técnico de manutenção da oficina.
  * Herda nome e telemóvel de {@link Pessoa} e guarda especialidade e preço por hora.
@@ -8,6 +9,8 @@
  * @author Tiago Pereira
  * @version 1.0
  * @since 2026-11-30
+ * @see Pessoa
+ * @see Cliente
  */
 public class Tecnico extends Pessoa {
     /** Versão da classe gravada em ficheiro. */
@@ -25,6 +28,7 @@ public class Tecnico extends Pessoa {
      * @param telefone telemóvel de 9 dígitos
      * @param especialidade especialidade
      * @param precoHora preço por hora
+     * @see Pessoa
      */
     public Tecnico(String nome, long telefone, String especialidade, double precoHora) {
         super(nome, telefone);
@@ -50,6 +54,7 @@ public class Tecnico extends Pessoa {
         return precoHora;
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o tipo Técnico.
      *
@@ -60,6 +65,7 @@ public class Tecnico extends Pessoa {
         return "Técnico";
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o técnico numa linha.
      *

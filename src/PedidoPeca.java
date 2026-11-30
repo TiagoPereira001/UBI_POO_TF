@@ -2,6 +2,7 @@ import java.io.Serializable;
 
 // FICHEIRO: PedidoPeca.java
 
+// POO: INTERFACE (implements Custeavel)
 /**
  * Pedido de peças a um fornecedor.
  * Implementa {@link Custeavel} e aumenta o stock da {@link Peca} ao receber.
@@ -10,6 +11,8 @@ import java.io.Serializable;
  * @author Tiago Pereira
  * @version 1.0
  * @since 2026-11-30
+ * @see Custeavel
+ * @see Peca
  */
 public class PedidoPeca implements Serializable, Custeavel {
     /** Versão da classe gravada em ficheiro. */
@@ -33,6 +36,8 @@ public class PedidoPeca implements Serializable, Custeavel {
      * @param quantidade quantidade pedida
      * @param fornecedor nome do fornecedor
      * @param precoUnitario preço unitário
+     * @see Peca
+     * @see Custeavel
      */
     public PedidoPeca(String nomePeca, int quantidade, String fornecedor, double precoUnitario) {
         this.nomePeca = nomePeca;
@@ -92,6 +97,7 @@ public class PedidoPeca implements Serializable, Custeavel {
      *
      * @param p peça a atualizar
      * @return false se já estava recebido ou a quantidade falhar
+     * @see Peca#aumentar(int)
      */
     public boolean receber(Peca p) {
         if (recebido) {
@@ -104,20 +110,24 @@ public class PedidoPeca implements Serializable, Custeavel {
         return true;
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o custo do pedido.
      *
      * @return quantidade vezes preço unitário
+     * @see Custeavel#custo()
      */
     @Override
     public double custo() {
         return quantidade * precoUnitario;
     }
 
+    // POO: SOBREPOSICAO
     /**
      * Devolve o pedido numa linha.
      *
      * @return texto do pedido
+     * @see Custeavel#custoEmEuros()
      */
     @Override
     public String toString() {

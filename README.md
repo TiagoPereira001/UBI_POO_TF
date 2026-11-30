@@ -6,17 +6,20 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Bolota (54254) e Tiago Pereira (55019).
 
-Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 13 por grupos), janela Swing opcional na opção 13, gravação em ficheiro com `File` e `ObjectStreams`, 24 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
+Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção 13, janela Swing opcional na opção 14, gravação em ficheiro com `File` e `ObjectStreams`, 28 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
 
 ## Estrutura das pastas
+
+No GitHub (e no ZIP de entrega) ficam só:
 
 - `src/`: código-fonte Java (9 classes)
 - `test/`: testes unitários JUnit 4 (5 classes de teste)
 - `lib/`: bibliotecas JUnit 4 (`junit-4.13.1.jar` e `hamcrest-core-1.3.jar`)
-- `MANIFEST.MF`: manifesto para gerar o `ReparaSantos.jar`
-- `relatorio/`: relatório (`main.tex` e `main.pdf`), apresentação (`apresentacao.tex`), imagens (`relatorio/imagens/`) e exemplo do ano passado (`relatorio/exemplo/`)
+- `relatorio/`: relatório (`main.tex` e `main.pdf`), apresentação (`apresentacao.tex` / `.pdf`), imagens e exemplo do ano passado
 - `enunciado/`: enunciado da disciplina
-- `dados/`, `out/`, `out_test/`, `doc/`, `ReparaSantos.jar`, `privado/`: gerados localmente e ignorados no git
+- `README.md`, `COMANDOS.md`, `MANIFEST.MF`, `.gitignore`
+
+Gerados localmente e ignorados no git: `dados/`, `out/`, `out_test/`, `doc/`, `ReparaSantos.jar`, `privado/`, `Aulas teoricas/`.
 
 ## Correr
 
@@ -50,12 +53,12 @@ Correr os testes JUnit 4 no Mac (no Windows usar `;` em vez de `:`):
 ```bash
 mkdir -p out_test
 javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test test/*.java
-java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
+java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
 ```
 
 Ao arrancar, o programa lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/reparacoes.dat`, `dados/tecnicos.dat` e `dados/pedidos.dat`. A lista completa de comandos (limpar, JavaDoc, LaTeX) está em `COMANDOS.md`.
 
-## Menu (0 a 13, por grupos)
+## Menu (0 a 14, por grupos)
 
 Clientes:
 1. Adicionar cliente
@@ -77,8 +80,11 @@ Peças e fornecedores:
 11. Stock e preço de uma peça
 12. Pedidos a fornecedores (novo pedido, listar, receber pedido)
 
+Estatísticas:
+13. Ver estatísticas (peças mais/menos usadas, volume por cliente, faturação dia/semana/mês, reparações por estado)
+
 Outros:
-13. Abrir janela Swing
+14. Abrir janela Swing
 0. Sair
 
 ## Classes em `src/`
@@ -90,13 +96,8 @@ Outros:
 - `src/Reparacao.java`: implementa `Serializable` e `Custeavel`; gere aparelho, tipo, estado, data limite, orçamento, autorização, data prevista, técnico, peças usadas, horas e custo total; sobrecarga nos construtores e em `usarPeca`
 - `src/PedidoPeca.java`: implementa `Serializable` e `Custeavel`; gere pedidos a fornecedores e `receber(Peca)` aumenta o stock
 - `src/Peca.java`: nome, preço e stock; `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
-- `src/Main.java`: menu 0 a 13 por grupos, método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
-- `src/Janela.java`: janela Swing opcional aberta na opção 13, com quatro separadores pela ordem do menu (Clientes, Reparações, Técnicos, Peças e fornecedores); usa as mesmas validações do `Main`, escolhe o tipo de aparelho e o cliente em listas, tem um calendário para a data limite e volta a ler as listas quando se muda de separador
-
-## O que ainda falta
-
-- Reuniões de validação com a docente nas aulas práticas (funcionalidades, arquitetura e diagrama de classes).
-- Confirmar com o docente se as estatísticas gerais do enunciado também entram no tema 8.
+- `src/Main.java`: menu 0 a 14 por grupos, estatísticas (`textoEstatisticas`), método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
+- `src/Janela.java`: janela Swing opcional aberta na opção 14, com cinco separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas); usa as mesmas validações do `Main`, escolhe o tipo de aparelho e o cliente em listas, tem um calendário para a data limite e volta a ler as listas quando se muda de separador
 
 ## Commits
 
