@@ -1,7 +1,7 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{fontspec}
 \setsansfont{Arial}
-\setmonofont{Menlo}
+\setmonofont{Courier New}
 \usepackage[portuguese]{babel}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -24,7 +24,7 @@
 \setbeamertemplate{frametitle}{\vspace{0.25em}\insertframetitle\par\vspace{0.25em}\color{ubi}\rule{\textwidth}{0.6pt}}
 \setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=.83\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{footline}\small Repara Santos\end{beamercolorbox}\begin{beamercolorbox}[wd=.17\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em plus 1fil]{footline}\small\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}}
 \newcommand{\preencher}[1]{\textcolor{red!80!black}{\texttt{< #1 >}}}
-\lstdefinestyle{java}{language=Java,basicstyle=\ttfamily\small,keywordstyle=\color{ubi},commentstyle=\color{gray},stringstyle=\color{red!70!black},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{black!18},framerule=.3pt,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true,aboveskip=.4em,belowskip=.2em,escapeinside={(*@}{@*)}}
+\lstdefinestyle{java}{language=Java,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{ubi},commentstyle=\color{gray},stringstyle=\color{red!70!black},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{black!18},framerule=.3pt,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true,aboveskip=.4em,belowskip=.2em,escapeinside={(*@}{@*)}}
 \title{Repara Santos}
 \subtitle{Gestão de Oficina de Manutenção · Tema 8}
 \author{Tiago Bolota · 54254 \and Tiago Pereira · 55019}
@@ -114,21 +114,33 @@
 % 6 — herança
 \begin{frame}[fragile]{Isto é uma classe abstrata}
   \begin{columns}[T,onlytextwidth]
-    \column{.48\textwidth}
+    \column{.38\textwidth}
       \begin{itemize}
         \item Reunimos nome e telefone na superclasse \texttt{Pessoa}.
         \item Declaramos \texttt{getTipo()} como abstrato em \texttt{Pessoa}.
         \item Derivamos \texttt{Cliente} e \texttt{Tecnico} de \texttt{Pessoa}.
+        \item Não dá para fazer \texttt{new Pessoa(...)}.
       \end{itemize}
-    \column{.49\textwidth}
+    \column{.59\textwidth}
 \begin{lstlisting}[style=java]
-private String nome;
-public abstract String getTipo();
+public abstract class Pessoa implements Serializable {
+    private String nome;
+    private long telefone;
+    public abstract String getTipo();
+}
 
-public String getTipo() { return "Cliente"; }
+public class Cliente extends Pessoa {
+    public Cliente(String nome, long telefone,
+                   String nif, String morada) {
+        super(nome, telefone);
+        this.nif = nif;
+        this.morada = morada;
+    }
+    @Override
+    public String getTipo() { return "Cliente"; }
+}
 \end{lstlisting}
   \end{columns}
-  \vspace{.1cm}\small\preencher{abstract class Pessoa implements Serializable} · \preencher{class Cliente extends Pessoa}
 \end{frame}
 
 % 7 — interface
@@ -146,8 +158,8 @@ public interface Custeavel {
 }
 \end{lstlisting}
   \end{columns}
-  \vspace{.2cm}\small Declaramos o método na interface e calculamos o custo em cada classe.\\
-  \small\preencher{definição da interface Custeavel} · \preencher{implements em Reparacao e PedidoPeca}
+  \vspace{.2cm}\small Declaramos o método na interface e calculamos o custo em cada classe:\\
+  \texttt{class Reparacao implements Serializable, Custeavel} · \texttt{class PedidoPeca implements Serializable, Custeavel}
 \end{frame}
 
 % 8 — overloading e overriding
@@ -157,22 +169,28 @@ public interface Custeavel {
       \textbf{Sobrecarga}\par
       Usamos construtores e métodos com parâmetros diferentes para operações relacionadas.
 \begin{lstlisting}[style=java]
-Cliente(String nome, long telefone, String nif, String morada)
+Cliente(String nome, long telefone,
+        String nif, String morada)
 Cliente(Cliente outro)
-usarPeca(Peca peca)
-usarPeca(Peca peca, int quantidade)
+
+public boolean usarPeca(Peca p) {
+    return usarPeca(p, 1);
+}
+public boolean usarPeca(Peca p, int quantidade)
 \end{lstlisting}
-      \small\preencher{assinaturas a confirmar no código final}
     \column{.49\textwidth}
       \textbf{Sobreposição}\par
       Redefinimos o tipo nas subclasses e calculamos o custo em cada classe.
 \begin{lstlisting}[style=java]
+// em Tecnico
 @Override
-String getTipo() { /* versão da subclasse */ }
+public String getTipo() { return "Técnico"; }
+// em Reparacao
 @Override
-double custo() { /* cálculo da classe */ }
+public double custo() {
+    return custoMaterial + horas * precoHora;
+}
 \end{lstlisting}
-      \small\preencher{implementações a confirmar no código final}
   \end{columns}
 \end{frame}
 
@@ -194,24 +212,31 @@ try (ObjectOutputStream out =
 % 10 — testes e distribuição
 \begin{frame}[fragile]{Testes e distribuição}
   \begin{columns}[T,onlytextwidth]
-    \column{.49\textwidth}
+    \column{.55\textwidth}
       \textbf{JUnit 4}\par
       Verificamos regras de stock, custos, estados, herança e validações.
 \begin{lstlisting}[style=java]
 @Test
-    public void testeComportamento() {
-        // preparar dados e verificar resultado
+public void testLigacaoDinamicaGetTipo() {
+    Pessoa p1 = new Cliente("Ana Silva",
+        912345678L, "123456789", "Rua da UBI 10");
+    Pessoa p2 = new Tecnico("Rui Costa",
+        934567890L, "Eletrónica", 15.0);
+    assertEquals("Cliente", p1.getTipo());
+    assertEquals("Técnico", p2.getTipo());
 }
 \end{lstlisting}
-      \small\preencher{substituir por teste final}
-    \column{.49\textwidth}
+      \small 13 testes em 5 classes: \texttt{OK (13 tests)}
+    \column{.42\textwidth}
       \textbf{JAR executável}\par
       Indicamos \texttt{Main} como ponto de entrada e distribuímos a aplicação num único ficheiro.
 \begin{lstlisting}[style=java]
 Main-Class: Main
-ReparaSantos.jar
 \end{lstlisting}
-      \small\preencher{manifesto e JAR a validar}
+\begin{lstlisting}[style=java,language={}]
+jar cfm ReparaSantos.jar MANIFEST.MF -C out .
+java -jar ReparaSantos.jar
+\end{lstlisting}
   \end{columns}
   \vfill
   \small Apresentaremos os resultados dos testes e a criação do JAR na demonstração.
