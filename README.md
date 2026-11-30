@@ -91,7 +91,7 @@ Outros:
 - `src/PedidoPeca.java`: implementa `Serializable` e `Custeavel`; gere pedidos a fornecedores e `receber(Peca)` aumenta o stock
 - `src/Peca.java`: nome, preço e stock; `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
 - `src/Main.java`: menu 0 a 13 por grupos, método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
-- `src/Janela.java`: janela Swing opcional aberta na opção 13, com quatro separadores pela ordem do menu (Clientes, Reparações, Técnicos, Peças e fornecedores); usa as mesmas validações do `Main` e volta a ler as listas quando se muda de separador
+- `src/Janela.java`: janela Swing opcional aberta na opção 13, com quatro separadores pela ordem do menu (Clientes, Reparações, Técnicos, Peças e fornecedores); usa as mesmas validações do `Main`, escolhe o tipo de aparelho e o cliente em listas, tem um calendário para a data limite e volta a ler as listas quando se muda de separador
 
 ## O que ainda falta
 

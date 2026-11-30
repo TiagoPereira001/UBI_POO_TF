@@ -205,7 +205,7 @@ Adicionamos e listamos clientes (opções 1--2) e técnicos (opções 7--8, most
 Adicionamos, listamos e alteramos peças (opções 9--11), sem deixar o stock negativo. Na opção 12 gerimos pedidos de peças a fornecedores (\texttt{PedidoPeca}): criar pedido, listar pedidos e receber entregas para aumentar o stock.
 
 \subsection{Gestão de Reparações}
-Na opção 4 recebemos um aparelho (descrição, tipo de aparelho, cliente e data limite em \texttt{dd-mm-aaaa}, validada com \texttt{LocalDate} para hoje ou depois) e na opção 5 listamos as reparações. Na opção 6 gerimos a reparação num submenu que fica aberto até \texttt{0}: definir orçamento (1), autorizar com dias previstos (2), recusar (3), atribuir técnico (4), usar peças do stock (5), registar horas (6), mudar estado (7) e ver o custo total (8).
+Na opção 4 recebemos um aparelho: escrevemos a descrição e escolhemos o tipo (lista \texttt{Reparacao.TIPOS}) e o cliente (lista de clientes), pelo número, e indicamos a data limite em \texttt{dd-mm-aaaa}, validada com \texttt{LocalDate} para hoje ou depois. Na janela, o tipo e o cliente escolhem-se em listas e a data num calendário e na opção 5 listamos as reparações. Na opção 6 gerimos a reparação num submenu que fica aberto até \texttt{0}: definir orçamento (1), autorizar com dias previstos (2), recusar (3), atribuir técnico (4), usar peças do stock (5), registar horas (6), mudar estado (7) e ver o custo total (8).
 
 \preencher{Estatísticas gerais do enunciado, caso o docente confirme que também entram no tema 8.}
 
