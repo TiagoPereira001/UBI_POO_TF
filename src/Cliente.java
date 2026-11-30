@@ -1,27 +1,21 @@
-import java.io.Serializable;
-
 // FICHEIRO: Cliente.java
-// nome, telemovel, nif e morada. a verificacao do que se escreve esta no Main.
+// cliente herda de Pessoa. nif e morada. a verificacao do que se escreve esta no Main.
 
 /**
  * Cliente da oficina Repara Santos.
  * <p>
- * Guarda o nome, o telemóvel, o NIF e a morada. O que se escreve no menu
- * é verificado no {@link Main}, antes de criar o objeto.
+ * Herda o nome e o telemóvel de {@link Pessoa}. Guarda o NIF e a morada.
+ * O que se escreve no menu é verificado no {@link Main}, antes de criar o objeto.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
- * @version 1.0
+ * @version 2.0
  * @since 2026-11-23
  */
-public class Cliente implements Serializable {
-    /** Marca da versão gravada. Mudou para 2 quando o telemóvel passou a número. */
-    private static final long serialVersionUID = 2L;
+public class Cliente extends Pessoa {
+    /** Marca da versão gravada. Mudou para 3 quando passou a herdar de Pessoa. */
+    private static final long serialVersionUID = 3L;
 
-    /** Nome, só letras, espaços e hífen. */
-    private String nome;
-    /** Telemóvel com 9 dígitos, sem zero à esquerda. */
-    private long telefone;
     /** NIF com 9 dígitos, guardado como texto. */
     private String nif;
     /** Morada, não vazia. */
@@ -36,28 +30,20 @@ public class Cliente implements Serializable {
      * @param morada morada não vazia
      */
     public Cliente(String nome, long telefone, String nif, String morada) {
-        this.nome = nome;
-        this.telefone = telefone;
+        super(nome, telefone);
         this.nif = nif;
         this.morada = morada;
     }
 
     /**
-     * Devolve o nome.
+     * Cria uma cópia de outro cliente.
      *
-     * @return o nome
+     * @param outro cliente a copiar
      */
-    public String getNome() {
-        return nome;
-    }
-
-    /**
-     * Devolve o telemóvel.
-     *
-     * @return o telemóvel
-     */
-    public long getTelefone() {
-        return telefone;
+    public Cliente(Cliente outro) {
+        super(outro.getNome(), outro.getTelefone());
+        this.nif = outro.nif;
+        this.morada = outro.morada;
     }
 
     /**
@@ -79,12 +65,22 @@ public class Cliente implements Serializable {
     }
 
     /**
-     * Devolve o cliente numa linha, para o menu e para a janela.
+     * Devolve o tipo Cliente.
      *
-     * @return o cliente numa linha, para o menu e para a janela
+     * @return {@code Cliente}
+     */
+    @Override
+    public String getTipo() {
+        return "Cliente";
+    }
+
+    /**
+     * Devolve o cliente numa linha, com NIF e morada.
+     *
+     * @return o cliente numa linha, com NIF e morada
      */
     @Override
     public String toString() {
-        return nome + ", tel " + telefone + ", nif " + nif + ", " + morada;
+        return super.toString() + ", nif " + nif + ", " + morada;
     }
 }
