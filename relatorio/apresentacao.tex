@@ -1,11 +1,19 @@
 \documentclass[aspectratio=169,11pt]{beamer}
-\usepackage{fontspec}
-\setsansfont{Arial}
-\setmonofont{Courier New}
+% compila com pdfLaTeX (Overleaf) e com XeLaTeX
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
 \usepackage[portuguese]{babel}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{listings}
+% acentos dentro do código (o listings do pdfLaTeX não aceita UTF-8 sozinho)
+\lstset{literate=
+  {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+  {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1
+  {Á}{{\'A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Ó}{{\'O}}1 {Ç}{{\c C}}1
+  {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 
@@ -26,9 +34,9 @@
 \newcommand{\preencher}[1]{\textcolor{red!80!black}{\texttt{< #1 >}}}
 \lstdefinestyle{java}{language=Java,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{ubi},commentstyle=\color{gray},stringstyle=\color{red!70!black},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{black!18},framerule=.3pt,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true,aboveskip=.4em,belowskip=.2em,escapeinside={(*@}{@*)}}
 \title{Repara Santos}
-\subtitle{Gestão de Oficina de Manutenção · Tema 8}
-\author{Tiago Bolota · 54254 \and Tiago Pereira · 55019}
-\date{Programação Orientada a Objetos · 2026/2027}
+\subtitle{Gestão de Oficina de Manutenção $\cdot$ Tema 8}
+\author{Tiago Bolota $\cdot$ 54254 \and Tiago Pereira $\cdot$ 55019}
+\date{Programação Orientada a Objetos $\cdot$ 2026/2027}
 
 \begin{document}
 
@@ -40,11 +48,11 @@
   \vfill
   {\color{ubi}\LARGE\bfseries Repara Santos\par}
   \vspace{.2cm}
-  {\large Gestão de Oficina de Manutenção · Tema 8\par}
+  {\large Gestão de Oficina de Manutenção $\cdot$ Tema 8\par}
   \vspace{.7cm}
-  {\normalsize Tiago Bolota · 54254\par Tiago Pereira · 55019\par}
+  {\normalsize Tiago Bolota $\cdot$ 54254\par Tiago Pereira $\cdot$ 55019\par}
   \vfill
-  {\small Programação Orientada a Objetos · 2026/2027\par}
+  {\small Programação Orientada a Objetos $\cdot$ 2026/2027\par}
   \vfill
   {\color{ubi}\small 1/13\par}
 \end{frame}
@@ -64,7 +72,7 @@
       \begin{center}
         {\color{ubi}\Large\bfseries Serviço sob orçamento\par}
         \vspace{.3cm}
-        {\color{ink}\normalsize Peças · técnicos · custos · fornecedores\par}
+        {\color{ink}\normalsize Peças $\cdot$ técnicos $\cdot$ custos $\cdot$ fornecedores\par}
       \end{center}
   \end{columns}
 \end{frame}
@@ -86,7 +94,7 @@
       \end{itemize}
   \end{columns}
   \vfill
-  \small\color{ubi}CLI obrigatória · GUI Swing opcional · File + ObjectStreams · POO obrigatória · JavaDoc · JUnit 4 · JAR executável
+  \small\color{ubi}CLI obrigatória $\cdot$ GUI Swing opcional $\cdot$ File + ObjectStreams $\cdot$ POO obrigatória $\cdot$ JavaDoc $\cdot$ JUnit 4 $\cdot$ JAR executável
 \end{frame}
 
 % 4 — arquitetura e decisões
@@ -95,8 +103,8 @@
   \begin{tikzpicture}[font=\small, node distance=.55cm, box/.style={draw=ubi,thick,minimum height=0.95cm,align=center,inner sep=7pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
     \node[box,minimum width=4cm] (cli) {Consola (\texttt{Main})\\menu 0--13 e validações};
     \node[box,minimum width=4cm,right=2.0cm of cli] (gui) {Janela Swing (\texttt{Janela})\\interface opcional};
-    \node[box,minimum width=5.6cm,below=0.8cm of cli,xshift=3.0cm] (dados) {Classes de dados\\Pessoa · Cliente · Técnico · Peça · Reparação · PedidoPeça};
-    \node[box,minimum width=5.6cm,below=0.8cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream · ObjectOutputStream};
+    \node[box,minimum width=5.6cm,below=0.8cm of cli,xshift=3.0cm] (dados) {Classes de dados\\Pessoa $\cdot$ Cliente $\cdot$ Técnico $\cdot$ Peça $\cdot$ Reparação $\cdot$ PedidoPeça};
+    \node[box,minimum width=5.6cm,below=0.8cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream $\cdot$ ObjectOutputStream};
     \draw[arr] (cli) -- (dados);
     \draw[arr] (gui) -- (dados);
     \draw[arr] (dados) -- (ficheiros);
@@ -110,11 +118,11 @@
   \begin{columns}[T,onlytextwidth]
     \column{.52\textwidth}
       \small
-      \textbf{Clientes:} 1 adicionar · 2 listar · 3 consultar por telemóvel\par\vspace{.15cm}
-      \textbf{Reparações:} 4 receber · 5 listar · 6 gerir (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 peça, 6 horas, 7 estado, 8 custo, 0 voltar)\par\vspace{.15cm}
-      \textbf{Técnicos:} 7 adicionar · 8 listar (com reparações em curso)\par\vspace{.15cm}
-      \textbf{Peças e fornecedores:} 9 adicionar · 10 listar · 11 stock/preço · 12 pedidos\par\vspace{.15cm}
-      \textbf{Outros:} 13 abrir janela Swing · 0 sair (submenus ficam abertos até 0)
+      \textbf{Clientes:} 1 adicionar $\cdot$ 2 listar $\cdot$ 3 consultar por telemóvel\par\vspace{.15cm}
+      \textbf{Reparações:} 4 receber $\cdot$ 5 listar $\cdot$ 6 gerir (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 peça, 6 horas, 7 estado, 8 custo, 0 voltar)\par\vspace{.15cm}
+      \textbf{Técnicos:} 7 adicionar $\cdot$ 8 listar (com reparações em curso)\par\vspace{.15cm}
+      \textbf{Peças e fornecedores:} 9 adicionar $\cdot$ 10 listar $\cdot$ 11 stock/preço $\cdot$ 12 pedidos\par\vspace{.15cm}
+      \textbf{Outros:} 13 abrir janela Swing $\cdot$ 0 sair (submenus ficam abertos até 0)
     \column{.45\textwidth}
       \centering
       \includegraphics[width=\textwidth,keepaspectratio]{imagens/captura_janela_reparacoes.png}\par
@@ -176,7 +184,7 @@ public interface Custeavel {
 \end{lstlisting}
   \end{columns}
   \vspace{.2cm}\small Declaramos o método na interface e calculamos o custo em cada classe:\\
-  \texttt{class Reparacao implements Serializable, Custeavel} · \texttt{class PedidoPeca implements Serializable, Custeavel}
+  \texttt{class Reparacao implements Serializable, Custeavel} $\cdot$ \texttt{class PedidoPeca implements Serializable, Custeavel}
 \end{frame}
 
 % 9 — overloading e overriding
@@ -223,7 +231,7 @@ try (ObjectOutputStream out =
 }
 \end{lstlisting}
   \vfill
-  \small\color{ubi}dados/clientes.dat · pecas.dat · reparacoes.dat · tecnicos.dat · pedidos.dat (sem SQL/NoSQL)
+  \small\color{ubi}dados/clientes.dat $\cdot$ pecas.dat $\cdot$ reparacoes.dat $\cdot$ tecnicos.dat $\cdot$ pedidos.dat (sem SQL/NoSQL)
 \end{frame}
 
 % 11 — testes, JavaDoc e JAR
@@ -262,15 +270,15 @@ java -jar ReparaSantos.jar
   \renewcommand{\arraystretch}{1.15}
   \begin{tabular}{ll}
     \textbf{Requisito do enunciado} & \textbf{Onde está no código / projeto} \\ \hline
-    CLI obrigatória + GUI Swing opcional & \texttt{Main.java} (opções 0--13) · \texttt{Janela.java} (opção 13) \\
-    Persistência só com File e ObjectStreams & \texttt{Main.gravar/carregar} (\textit{try-with-resources}) · \texttt{dados/*.dat} \\
+    CLI obrigatória + GUI Swing opcional & \texttt{Main.java} (opções 0--13) $\cdot$ \texttt{Janela.java} (opção 13) \\
+    Persistência só com File e ObjectStreams & \texttt{Main.gravar/carregar} (\textit{try-with-resources}) $\cdot$ \texttt{dados/*.dat} \\
     Herança e classe abstrata & \texttt{Pessoa} (abstrata): \texttt{Cliente}, \texttt{Tecnico} \\
     Interface (com método \texttt{default}) & \texttt{Custeavel}: \texttt{Reparacao}, \texttt{PedidoPeca} \\
-    Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca} · \texttt{@Override} \\
+    Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca} $\cdot$ \texttt{@Override} \\
     Orçamento, autorização e prazo previsto & \texttt{Reparacao.definirOrcamento}, \texttt{autorizar}, \texttt{recusar} (opção 6) \\
     Consulta por telefone e histórico & \texttt{Main} opção 3 (procura por telemóvel) \\
     Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{Reparacao.custo()}, \texttt{PedidoPeca} (opções 7--12) \\
-    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) · \texttt{test/} (24 testes) · \texttt{ReparaSantos.jar} · relatório \\
+    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (24 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
   \end{tabular}
 \end{frame}
 
