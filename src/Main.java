@@ -18,11 +18,10 @@ import java.util.Scanner;
 
 /**
  * Menu da oficina Repara Santos.
- * <p>
  * Lê as cinco listas ao arrancar e grava quando uma alteração é aceite.
  * O menu está agrupado por clientes, reparações, técnicos e peças.
- * A opção 13 abre a {@link Janela}. O {@code 0} no menu fecha o programa.
- * Dentro de uma opção ou submenu, {@code 0} volta ao menu sem gravar.
+ * A opção 13 abre a {@link Janela}. O 0 no menu fecha o programa.
+ * Dentro de uma opção ou submenu, 0 volta ao menu sem gravar.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -41,22 +40,20 @@ public class Main {
     /** Caminho do ficheiro dos pedidos. */
     private static final String FICHEIRO_PEDIDOS = "dados/pedidos.dat";
 
-    /** Clientes gravados em {@code dados/clientes.dat}. A janela usa a mesma lista. */
+    /** Clientes gravados em dados/clientes.dat. A janela usa a mesma lista. */
     static ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-    /** Peças gravadas em {@code dados/pecas.dat}. */
+    /** Peças gravadas em dados/pecas.dat. */
     static ArrayList<Peca> pecas = new ArrayList<Peca>();
-    /** Reparações gravadas em {@code dados/reparacoes.dat}. */
+    /** Reparações gravadas em dados/reparacoes.dat. */
     static ArrayList<Reparacao> reparacoes = new ArrayList<Reparacao>();
-    /** Técnicos gravados em {@code dados/tecnicos.dat}. */
+    /** Técnicos gravados em dados/tecnicos.dat. */
     static ArrayList<Tecnico> tecnicos = new ArrayList<Tecnico>();
-    /** Pedidos gravados em {@code dados/pedidos.dat}. */
+    /** Pedidos gravados em dados/pedidos.dat. */
     static ArrayList<PedidoPeca> pedidos = new ArrayList<PedidoPeca>();
     /** Leitor do teclado. Não é fechado, para o menu poder continuar. */
     private static Scanner scanner = new Scanner(System.in);
 
-    /**
-     * Esta classe só tem métodos estáticos.
-     */
+    /** Esta classe só tem métodos estáticos. */
     private Main() {
     }
 
@@ -130,7 +127,7 @@ public class Main {
     }
 
     /**
-     * Escreve uma pessoa. A ligação dinâmica chama o {@code toString} real.
+     * Escreve uma pessoa. A ligação dinâmica chama o toString real.
      *
      * @param p pessoa a mostrar
      */
@@ -732,7 +729,7 @@ public class Main {
      * Diz se o nome só tem letras, espaços e hífen, e pelo menos uma letra.
      *
      * @param nome texto a ver
-     * @return {@code true} se só tiver letras, espaços e hífen, e pelo menos uma letra
+     * @return true se só tiver letras, espaços e hífen, e pelo menos uma letra
      */
     private static boolean nomeValido(String nome) {
         if (nome.equals("")) {
@@ -751,10 +748,10 @@ public class Main {
     }
 
     /**
-     * Diz o erro do nome, ou {@code null} se servir.
+     * Diz o erro do nome, ou null se servir.
      *
      * @param nome texto do nome
-     * @return a frase do erro, ou {@code null} se o nome servir
+     * @return a frase do erro, ou null se o nome servir
      */
     static String erroNome(String nome) {
         if (nomeValido(nome)) {
@@ -764,10 +761,10 @@ public class Main {
     }
 
     /**
-     * Diz o erro do telemóvel, ou {@code null} se servir.
+     * Diz o erro do telemóvel, ou null se servir.
      *
      * @param texto o que foi escrito
-     * @return a frase do erro, ou {@code null} se forem 9 dígitos sem zero à esquerda
+     * @return a frase do erro, ou null se forem 9 dígitos sem zero à esquerda
      */
     static String erroTelemovel(String texto) {
         if (texto != null && digitosCertos(texto, 9) && texto.charAt(0) != '0') {
@@ -777,10 +774,10 @@ public class Main {
     }
 
     /**
-     * Diz o erro do NIF, ou {@code null} se servir.
+     * Diz o erro do NIF, ou null se servir.
      *
      * @param texto o que foi escrito
-     * @return a frase do erro, ou {@code null} se forem 9 dígitos
+     * @return a frase do erro, ou null se forem 9 dígitos
      */
     static String erroNif(String texto) {
         if (texto != null && digitosCertos(texto, 9)) {
@@ -794,7 +791,7 @@ public class Main {
      *
      * @param texto o que foi escrito
      * @param motivo frase se estiver vazio
-     * @return {@code motivo}, ou {@code null} se houver texto
+     * @return {@code motivo}, ou null se houver texto
      */
     static String erroVazio(String texto, String motivo) {
         if (texto != null && !texto.equals("")) {
@@ -804,10 +801,10 @@ public class Main {
     }
 
     /**
-     * Diz o erro do preço, ou {@code null} se servir.
+     * Diz o erro do preço, ou null se servir.
      *
      * @param texto preço, com ponto ou vírgula
-     * @return a frase do erro, ou {@code null} se for maior que zero
+     * @return a frase do erro, ou null se for maior que zero
      */
     static String erroPreco(String texto) {
         try {
@@ -831,11 +828,11 @@ public class Main {
     }
 
     /**
-     * Diz o erro da quantidade, ou {@code null} se servir.
+     * Diz o erro da quantidade, ou null se servir.
      *
      * @param texto um inteiro
      * @param motivo frase se não for maior que zero
-     * @return a frase do erro, ou {@code null} se for maior que zero
+     * @return a frase do erro, ou null se for maior que zero
      */
     static String erroQuantidade(String texto, String motivo) {
         try {
@@ -854,7 +851,7 @@ public class Main {
      * Diz o erro se o nome não estiver na lista de clientes.
      *
      * @param nome nome a procurar
-     * @return a frase do erro, ou {@code null} se o cliente existir
+     * @return a frase do erro, ou null se o cliente existir
      */
     static String erroClienteLista(String nome) {
         for (int i = 0; i < clientes.size(); i++) {
@@ -866,10 +863,10 @@ public class Main {
     }
 
     /**
-     * Diz o erro da data, ou {@code null} se servir.
+     * Diz o erro da data, ou null se servir.
      *
      * @param texto data em dia-mês-ano
-     * @return a frase do erro, ou {@code null} se for hoje ou depois
+     * @return a frase do erro, ou null se for hoje ou depois
      */
     static String erroData(String texto) {
         if (texto == null || !texto.matches("\\d{2}-\\d{2}-\\d{4}")) {
@@ -893,7 +890,7 @@ public class Main {
      *
      * @param texto texto a ver
      * @param tamanho número de dígitos exigido
-     * @return {@code true} se forem só dígitos e o tamanho bater certo
+     * @return true se forem só dígitos e o tamanho bater certo
      */
     private static boolean digitosCertos(String texto, int tamanho) {
         if (texto.length() != tamanho) {
@@ -907,7 +904,6 @@ public class Main {
         return true;
     }
 
-    // entrada errada: diz o motivo e abre a mesma pergunta
     /**
      * Escreve o motivo e pede outra vez.
      *
@@ -921,7 +917,7 @@ public class Main {
      * Pede um nome válido.
      *
      * @param prompt pergunta no ecrã
-     * @return o nome, ou {@code null} se for 0
+     * @return o nome, ou null se for 0
      */
     private static String lerNome(String prompt) {
         while (true) {
@@ -939,7 +935,7 @@ public class Main {
     /**
      * Pede o nome de um cliente que já esteja na lista.
      *
-     * @return o nome, ou {@code null} se for 0
+     * @return o nome, ou null se for 0
      */
     private static String lerNomeClienteLista() {
         while (true) {
@@ -958,7 +954,7 @@ public class Main {
     /**
      * Pede o NIF.
      *
-     * @return o NIF de 9 dígitos, ou {@code null} se for 0
+     * @return o NIF de 9 dígitos, ou null se for 0
      */
     private static String lerNif() {
         while (true) {
@@ -978,7 +974,7 @@ public class Main {
      *
      * @param prompt pergunta no ecrã
      * @param motivo frase se o texto vier vazio
-     * @return o texto, ou {@code null} se for 0
+     * @return o texto, ou null se for 0
      */
     private static String lerObrigatorio(String prompt, String motivo) {
         while (true) {
@@ -997,7 +993,7 @@ public class Main {
      * Pede um preço maior que zero.
      *
      * @param prompt pergunta no ecrã
-     * @return o preço maior que zero, ou {@code null} se for 0
+     * @return o preço maior que zero, ou null se for 0
      */
     private static Double lerPreco(String prompt) {
         while (true) {
@@ -1016,7 +1012,7 @@ public class Main {
      * Pede um stock maior que zero.
      *
      * @param prompt pergunta no ecrã
-     * @return o stock maior que zero, ou {@code null} se for 0
+     * @return o stock maior que zero, ou null se for 0
      */
     private static Integer lerStock(String prompt) {
         while (true) {
@@ -1037,7 +1033,7 @@ public class Main {
      * @param prompt pergunta no ecrã
      * @param tamanho tamanho da lista
      * @param motivo frase se o número não existir
-     * @return a posição a começar em 1, ou {@code null} se for 0
+     * @return a posição a começar em 1, ou null se for 0
      */
     private static Integer lerIndice(String prompt, int tamanho, String motivo) {
         while (true) {
@@ -1055,7 +1051,7 @@ public class Main {
     /**
      * Pergunta a data limite outra vez até servir, ou até o 0.
      *
-     * @return a data limite, ou {@code null} se for 0
+     * @return a data limite, ou null se for 0
      */
     private static String lerDataLimite() {
         while (true) {
@@ -1071,11 +1067,10 @@ public class Main {
         }
     }
 
-    // so numeros, 9 digitos. se falhar, a pergunta abre outra vez
     /**
      * Pede o telemóvel.
      *
-     * @return o telemóvel, ou {@code null} se for 0
+     * @return o telemóvel, ou null se for 0
      */
     private static Long lerTelemovel() {
         while (true) {
@@ -1102,12 +1097,11 @@ public class Main {
         return scanner.nextLine().trim();
     }
 
-    // 0 ou sair: volta ao menu e nao grava o que ficou a meio
     /**
      * Lê uma linha; 0 ou sair voltam ao menu.
      *
      * @param prompt pergunta no ecrã
-     * @return o texto, ou {@code null} se a pessoa escrever 0 ou sair
+     * @return o texto, ou null se a pessoa escrever 0 ou sair
      */
     private static String lerLinha(String prompt) {
         String texto = lerTexto(prompt);
@@ -1141,7 +1135,7 @@ public class Main {
      * Pede um número inteiro.
      *
      * @param prompt pergunta no ecrã
-     * @return o inteiro, ou {@code null} se for 0
+     * @return o inteiro, ou null se for 0
      */
     private static Integer lerInteiro(String prompt) {
         while (true) {
@@ -1161,7 +1155,7 @@ public class Main {
      * Pede um número com casas decimais.
      *
      * @param prompt pergunta no ecrã
-     * @return o número, ou {@code null} se for 0
+     * @return o número, ou null se for 0
      */
     private static Double lerDouble(String prompt) {
         while (true) {

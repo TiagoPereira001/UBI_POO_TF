@@ -4,15 +4,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 // FICHEIRO: Reparacao.java
-// o cliente entra como nome, nao como objeto. o estado so pode ser um da lista.
-// data limite no formato portugues, dia-mes-ano. orcamento, autorizacao, tecnico e custo.
 
 /**
- * Reparação de um aparelho.
- * <p>
- * O cliente entra como nome, não como objeto {@link Cliente}.
- * O estado só pode ser um de {@link #ESTADOS}. Implementa {@link Custeavel}:
- * o custo é o material mais as horas vezes o preço do técnico.
+ * Reparação de um aparelho na oficina.
+ * Implementa {@link Custeavel} (material mais horas vezes preço do técnico).
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -20,10 +15,10 @@ import java.util.ArrayList;
  * @since 2026-11-23
  */
 public class Reparacao implements Serializable, Custeavel {
-    /** Marca da versão gravada. Mudou para 2 com orçamento, técnico e peças. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 2L;
 
-    /** Estados possíveis, por esta ordem. */
+    /** Estados possíveis, por ordem. */
     public static final String[] ESTADOS = {
         "recebida",
         "em diagnóstico",
@@ -33,23 +28,23 @@ public class Reparacao implements Serializable, Custeavel {
         "entregue"
     };
 
-    /** Aparelho e avaria, em texto livre. */
+    /** Aparelho e avaria. */
     private String aparelho;
     /** Tipo do aparelho. */
     private String tipoAparelho;
-    /** Nome do cliente, não o objeto. */
+    /** Nome do cliente. */
     private String nomeCliente;
-    /** Um dos valores de {@link #ESTADOS}. */
+    /** Estado atual (um valor de {@link #ESTADOS}). */
     private String estado;
-    /** Data limite, {@code dd-mm-aaaa}. */
+    /** Data limite (dd-mm-aaaa). */
     private String dataLimite;
-    /** Orçamento em euros. Zero = ainda sem orçamento. */
+    /** Orçamento em euros (0 se ainda não houver). */
     private double orcamento;
-    /** {@code true} se o cliente autorizou o conserto. */
+    /** True se o cliente autorizou o conserto. */
     private boolean autorizada;
-    /** Data prevista de entrega, {@code dd-mm-aaaa}, ou {@code null}. */
+    /** Data prevista de entrega (dd-mm-aaaa), ou null. */
     private String dataPrevista;
-    /** Nome do técnico, ou {@code null} se ainda não houver. */
+    /** Nome do técnico, ou null. */
     private String nomeTecnico;
     /** Preço por hora do técnico, copiado ao atribuir. */
     private double precoHora;
@@ -57,7 +52,7 @@ public class Reparacao implements Serializable, Custeavel {
     private double horas;
     /** Custo das peças usadas. */
     private double custoMaterial;
-    /** Peças usadas, por exemplo {@code 2 x Resistencia}. */
+    /** Lista textual das peças usadas. */
     private ArrayList<String> pecasUsadas;
 
     /**
@@ -195,10 +190,10 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Muda o estado se o texto for um dos {@link #ESTADOS}.
+     * Muda o estado se existir em {@link #ESTADOS}.
      *
      * @param estado estado novo
-     * @return {@code false} se o estado não existir na lista
+     * @return false se o estado não existir
      */
     public boolean setEstado(String estado) {
         for (int i = 0; i < ESTADOS.length; i++) {
@@ -211,10 +206,10 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Define o orçamento se for maior que zero.
+     * Define o orçamento se for positivo.
      *
      * @param valor orçamento em euros
-     * @return {@code false} se o valor não for maior que zero
+     * @return false se o valor não for positivo
      */
     public boolean definirOrcamento(double valor) {
         if (valor <= 0) {
@@ -225,10 +220,10 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Autoriza o conserto se já houver orçamento. A data prevista é hoje mais os dias.
+     * Autoriza o conserto e calcula a data prevista.
      *
      * @param diasPrevistos dias até à entrega prevista
-     * @return {@code false} se ainda não houver orçamento ou se os dias não forem maiores que zero
+     * @return false se não houver orçamento ou os dias forem inválidos
      */
     public boolean autorizar(int diasPrevistos) {
         if (orcamento <= 0 || diasPrevistos <= 0) {
@@ -240,9 +235,7 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
-    /**
-     * Marca a reparação como não autorizada.
-     */
+    /** Marca a reparação como não autorizada. */
     public void recusar() {
         this.autorizada = false;
     }
@@ -258,21 +251,21 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Usa uma unidade da peça no stock.
+     * Usa uma unidade da peça.
      *
      * @param p peça a usar
-     * @return {@code false} se o stock não chegar
+     * @return false se o stock não chegar
      */
     public boolean usarPeca(Peca p) {
         return usarPeca(p, 1);
     }
 
     /**
-     * Usa várias unidades da peça. Baixa o stock e soma ao custo do material.
+     * Usa várias unidades da peça e soma ao custo do material.
      *
      * @param p peça a usar
      * @param quantidade quantidade a usar
-     * @return {@code false} se a quantidade for inválida ou o stock não chegar
+     * @return false se a quantidade for inválida ou o stock não chegar
      */
     public boolean usarPeca(Peca p, int quantidade) {
         if (!p.baixar(quantidade)) {
@@ -286,8 +279,8 @@ public class Reparacao implements Serializable, Custeavel {
     /**
      * Soma horas de mão de obra.
      *
-     * @param h horas a somar, maior que zero
-     * @return {@code false} se as horas não forem maiores que zero
+     * @param h horas a somar
+     * @return false se as horas não forem positivas
      */
     public boolean adicionarHoras(double h) {
         if (h <= 0) {
@@ -298,9 +291,9 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve o custo total: material mais horas vezes o preço do técnico.
+     * Devolve o custo total (material mais mão de obra).
      *
-     * @return o custo total
+     * @return custo total
      */
     @Override
     public double custo() {
@@ -308,9 +301,9 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve a reparação numa linha, com tipo, técnico, orçamento e custo quando existirem.
+     * Devolve a reparação numa linha.
      *
-     * @return a reparação numa linha
+     * @return texto da reparação
      */
     @Override
     public String toString() {

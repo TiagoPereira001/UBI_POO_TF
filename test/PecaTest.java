@@ -2,7 +2,7 @@ import static org.junit.Assert.*;
 import org.junit.*;
 
 /**
- * Testes unitários da classe {@link Peca}.
+ * Testes unitários de {@link Peca}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -17,65 +17,55 @@ public class PecaTest {
         peca = new Peca("Resistência", 10.0, 5);
     }
 
-    /** Verifica que baixar uma quantidade válida reduz o stock. */
+    /** Testa baixar uma quantidade válida. */
     @Test
     public void testBaixarStockValido() {
-        // baixar 2 de 5 tem de ser aceite
+        // stock 5, baixar 2 tem de deixar 3
         assertTrue(peca.baixar(2));
-        // o stock tem de ficar em 3
         assertEquals(3, peca.getQuantidade());
     }
 
-    /** Verifica que baixar não deixa o stock negativo nem aceita zero ou negativos. */
+    /** Testa que baixar não deixa o stock negativo nem aceita zero ou negativos. */
     @Test
     public void testBaixarNaoDeixaStockNegativo() {
-        // pedir 10 quando só há 5 tem de falhar
+        // stock 5, baixar 10 tem de falhar sem mexer no stock
         assertFalse(peca.baixar(10));
-        // o stock não pode mudar depois de uma tentativa recusada
         assertEquals(5, peca.getQuantidade());
-        // quantidade zero tem de ser recusada
         assertFalse(peca.baixar(0));
-        // quantidade negativa tem de ser recusada
         assertFalse(peca.baixar(-1));
     }
 
-    /** Verifica que aumentar soma corretamente ao stock. */
+    /** Testa aumentar stock com quantidade válida. */
     @Test
     public void testAumentarStockValido() {
-        // aumentar 4 a 5 tem de ser aceite
+        // stock 5 + 4 tem de ficar 9
         assertTrue(peca.aumentar(4));
-        // o stock tem de passar para 9
         assertEquals(9, peca.getQuantidade());
     }
 
-    /** Verifica que aumentar recusa zero e valores negativos. */
+    /** Testa que aumentar recusa zero e negativos. */
     @Test
     public void testAumentarRecusaZeroOuNegativo() {
-        // aumentar 0 tem de ser recusado
+        // 0 e negativos falham e o stock fica 5
         assertFalse(peca.aumentar(0));
-        // aumentar -3 tem de ser recusado
         assertFalse(peca.aumentar(-3));
-        // o stock tem de continuar igual a 5
         assertEquals(5, peca.getQuantidade());
     }
 
-    /** Verifica que setPreco altera o preço quando o valor é positivo. */
+    /** Testa mudar o preço para um valor positivo. */
     @Test
     public void testSetPrecoValido() {
-        // preço positivo tem de ser aceite
+        // preço positivo é aceite (delta 0.001 para double)
         assertTrue(peca.setPreco(12.5));
-        // o preço guardado tem de ser 12.5 (delta 0.001 para double)
         assertEquals(12.5, peca.getPreco(), 0.001);
     }
 
-    /** Verifica que setPreco recusa zero e preços negativos. */
+    /** Testa que setPreco recusa zero e negativos. */
     @Test
     public void testSetPrecoRecusaZeroOuNegativo() {
-        // preço 0 tem de ser recusado
+        // 0 e negativos falham e o preço fica 10.0
         assertFalse(peca.setPreco(0));
-        // preço negativo tem de ser recusado
         assertFalse(peca.setPreco(-5.0));
-        // o preço original (10.0) não pode mudar
         assertEquals(10.0, peca.getPreco(), 0.001);
     }
 }

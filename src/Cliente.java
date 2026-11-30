@@ -1,11 +1,8 @@
 // FICHEIRO: Cliente.java
-// cliente herda de Pessoa. nif e morada. a verificacao do que se escreve esta no Main.
 
 /**
  * Cliente da oficina Repara Santos.
- * <p>
- * Herda o nome e o telemóvel de {@link Pessoa}. Guarda o NIF e a morada.
- * O que se escreve no menu é verificado no {@link Main}, antes de criar o objeto.
+ * Herda nome e telemóvel de {@link Pessoa} e guarda NIF e morada.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -13,16 +10,16 @@
  * @since 2026-11-23
  */
 public class Cliente extends Pessoa {
-    /** Marca da versão gravada. Mudou para 3 quando passou a herdar de Pessoa. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 3L;
 
-    /** NIF com 9 dígitos, guardado como texto. */
+    /** NIF com 9 dígitos. */
     private String nif;
-    /** Morada, não vazia. */
+    /** Morada do cliente. */
     private String morada;
 
     /**
-     * Cria o cliente com os quatro dados já aceites.
+     * Cria um cliente.
      *
      * @param nome nome do cliente
      * @param telefone telemóvel de 9 dígitos
@@ -49,7 +46,7 @@ public class Cliente extends Pessoa {
     /**
      * Devolve o NIF.
      *
-     * @return o NIF
+     * @return NIF
      */
     public String getNif() {
         return nif;
@@ -58,7 +55,7 @@ public class Cliente extends Pessoa {
     /**
      * Devolve a morada.
      *
-     * @return a morada
+     * @return morada
      */
     public String getMorada() {
         return morada;
@@ -67,7 +64,7 @@ public class Cliente extends Pessoa {
     /**
      * Devolve o tipo Cliente.
      *
-     * @return {@code Cliente}
+     * @return "Cliente"
      */
     @Override
     public String getTipo() {
@@ -75,9 +72,9 @@ public class Cliente extends Pessoa {
     }
 
     /**
-     * Devolve o cliente numa linha, com NIF e morada.
+     * Devolve o cliente numa linha.
      *
-     * @return o cliente numa linha, com NIF e morada
+     * @return texto com dados do cliente
      */
     @Override
     public String toString() {

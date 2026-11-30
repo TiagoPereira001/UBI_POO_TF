@@ -1,11 +1,8 @@
 // FICHEIRO: Tecnico.java
-// tecnico de manutencao. especialidade e preco por hora.
 
 /**
  * Técnico de manutenção da oficina.
- * <p>
- * Guarda a especialidade e o preço por hora. O nome e o telemóvel
- * vêm de {@link Pessoa}.
+ * Herda nome e telemóvel de {@link Pessoa} e guarda especialidade e preço por hora.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -13,21 +10,21 @@
  * @since 2026-11-30
  */
 public class Tecnico extends Pessoa {
-    /** Marca da versão gravada. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 1L;
 
     /** Especialidade do técnico. */
     private String especialidade;
-    /** Preço por hora em euros, maior que zero. */
+    /** Preço por hora em euros. */
     private double precoHora;
 
     /**
-     * Cria o técnico com os dados já aceites.
+     * Cria um técnico.
      *
      * @param nome nome do técnico
      * @param telefone telemóvel de 9 dígitos
      * @param especialidade especialidade
-     * @param precoHora preço por hora maior que zero
+     * @param precoHora preço por hora
      */
     public Tecnico(String nome, long telefone, String especialidade, double precoHora) {
         super(nome, telefone);
@@ -38,7 +35,7 @@ public class Tecnico extends Pessoa {
     /**
      * Devolve a especialidade.
      *
-     * @return a especialidade
+     * @return especialidade
      */
     public String getEspecialidade() {
         return especialidade;
@@ -47,7 +44,7 @@ public class Tecnico extends Pessoa {
     /**
      * Devolve o preço por hora.
      *
-     * @return o preço por hora
+     * @return preço por hora
      */
     public double getPrecoHora() {
         return precoHora;
@@ -56,7 +53,7 @@ public class Tecnico extends Pessoa {
     /**
      * Devolve o tipo Técnico.
      *
-     * @return {@code Técnico}
+     * @return "Técnico"
      */
     @Override
     public String getTipo() {
@@ -64,9 +61,9 @@ public class Tecnico extends Pessoa {
     }
 
     /**
-     * Devolve o técnico numa linha, com especialidade e preço por hora.
+     * Devolve o técnico numa linha.
      *
-     * @return o técnico numa linha, com especialidade e preço por hora
+     * @return texto com dados do técnico
      */
     @Override
     public String toString() {

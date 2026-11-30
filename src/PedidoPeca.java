@@ -1,13 +1,10 @@
 import java.io.Serializable;
 
 // FICHEIRO: PedidoPeca.java
-// pedido a um fornecedor. ao receber, aumenta o stock da peca.
 
 /**
  * Pedido de peças a um fornecedor.
- * <p>
- * Implementa {@link Custeavel}. Ao receber, aumenta o stock da
- * {@link Peca} indicada e marca o pedido como recebido.
+ * Implementa {@link Custeavel} e aumenta o stock da {@link Peca} ao receber.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -15,7 +12,7 @@ import java.io.Serializable;
  * @since 2026-11-30
  */
 public class PedidoPeca implements Serializable, Custeavel {
-    /** Marca da versão gravada. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 1L;
 
     /** Nome da peça pedida. */
@@ -26,16 +23,16 @@ public class PedidoPeca implements Serializable, Custeavel {
     private String fornecedor;
     /** Preço unitário em euros. */
     private double precoUnitario;
-    /** {@code true} depois de {@link #receber(Peca)}. */
+    /** True depois de recebido. */
     private boolean recebido;
 
     /**
-     * Cria o pedido ainda por receber.
+     * Cria um pedido ainda por receber.
      *
      * @param nomePeca nome da peça
      * @param quantidade quantidade pedida
      * @param fornecedor nome do fornecedor
-     * @param precoUnitario preço unitário maior que zero
+     * @param precoUnitario preço unitário
      */
     public PedidoPeca(String nomePeca, int quantidade, String fornecedor, double precoUnitario) {
         this.nomePeca = nomePeca;
@@ -46,9 +43,9 @@ public class PedidoPeca implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve o nome da peça pedida.
+     * Devolve o nome da peça.
      *
-     * @return o nome da peça pedida
+     * @return nome da peça
      */
     public String getNomePeca() {
         return nomePeca;
@@ -57,7 +54,7 @@ public class PedidoPeca implements Serializable, Custeavel {
     /**
      * Devolve a quantidade pedida.
      *
-     * @return a quantidade pedida
+     * @return quantidade
      */
     public int getQuantidade() {
         return quantidade;
@@ -66,7 +63,7 @@ public class PedidoPeca implements Serializable, Custeavel {
     /**
      * Devolve o fornecedor.
      *
-     * @return o fornecedor
+     * @return fornecedor
      */
     public String getFornecedor() {
         return fornecedor;
@@ -75,7 +72,7 @@ public class PedidoPeca implements Serializable, Custeavel {
     /**
      * Devolve o preço unitário.
      *
-     * @return o preço unitário
+     * @return preço unitário
      */
     public double getPrecoUnitario() {
         return precoUnitario;
@@ -84,17 +81,17 @@ public class PedidoPeca implements Serializable, Custeavel {
     /**
      * Diz se o pedido já foi recebido.
      *
-     * @return {@code true} se já foi recebido
+     * @return true se já foi recebido
      */
     public boolean isRecebido() {
         return recebido;
     }
 
     /**
-     * Recebe o pedido e aumenta o stock da peça. Não deixa receber duas vezes.
+     * Recebe o pedido e aumenta o stock da peça uma só vez.
      *
-     * @param p peça do stock a aumentar
-     * @return {@code false} se já estava recebido ou se a quantidade não servir
+     * @param p peça a atualizar
+     * @return false se já estava recebido ou a quantidade falhar
      */
     public boolean receber(Peca p) {
         if (recebido) {
@@ -108,9 +105,9 @@ public class PedidoPeca implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve o custo do pedido, quantidade vezes o preço unitário.
+     * Devolve o custo do pedido.
      *
-     * @return o custo do pedido
+     * @return quantidade vezes preço unitário
      */
     @Override
     public double custo() {
@@ -120,7 +117,7 @@ public class PedidoPeca implements Serializable, Custeavel {
     /**
      * Devolve o pedido numa linha.
      *
-     * @return o pedido numa linha
+     * @return texto do pedido
      */
     @Override
     public String toString() {

@@ -26,7 +26,6 @@ import javax.swing.border.EmptyBorder;
 
 /**
  * Janela da oficina Repara Santos.
- * <p>
  * Organizamos as operações pelos mesmos grupos do menu: clientes,
  * reparações, técnicos e peças e fornecedores. Usamos as listas e as
  * verificações de {@link Main}. Fechar a janela não fecha o menu.
@@ -37,7 +36,7 @@ import javax.swing.border.EmptyBorder;
  * @since 2026-11-30
  */
 public class Janela extends JFrame {
-    /** Marca da versão gravada. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 1L;
 
     /** Separadores da janela. */
@@ -124,9 +123,7 @@ public class Janela extends JFrame {
     /** Peça cujo stock aumenta ao receber o pedido. */
     private final JComboBox<Peca> pecaDoPedido = new JComboBox<Peca>();
 
-    /**
-     * Monta a janela com quatro separadores pela ordem do menu.
-     */
+    /** Monta a janela com quatro separadores pela ordem do menu. */
     @SuppressWarnings("this-escape")
     public Janela() {
         super("Repara Santos");
@@ -144,9 +141,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Abre a janela sem bloquear o menu da consola.
-     */
+    /** Abre a janela sem bloquear o menu da consola. */
     public static void abrir() {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
@@ -203,7 +198,6 @@ public class Janela extends JFrame {
         receber.add(botao("Receber aparelho", e -> receberAparelho()), BorderLayout.SOUTH);
 
         JPanel gerir = painelSecao("Gerir reparação");
-        // uma linha por passo do processo: rótulo, campo e botão ficam juntos
         numeroReparacao.setColumns(4);
         orcamento.setColumns(8);
         diasPrevistos.setColumns(4);
@@ -413,7 +407,7 @@ public class Janela extends JFrame {
     }
 
     /**
-     * Adiciona um rótulo e o respetivo campo a um formulário.
+     * Adiciona um rótulo e o campo a um formulário.
      *
      * @param painel painel do formulário
      * @param texto texto do rótulo
@@ -429,7 +423,7 @@ public class Janela extends JFrame {
      *
      * @param texto texto do botão
      * @param acao o que acontece quando se carrega no botão
-     * @return botão configurado
+     * @return botão
      */
     private JButton botao(String texto, ActionListener acao) {
         JButton botao = new JButton(texto);
@@ -437,9 +431,7 @@ public class Janela extends JFrame {
         return botao;
     }
 
-    /**
-     * Adiciona um cliente depois de validar os campos.
-     */
+    /** Adiciona um cliente depois de validar os campos. */
     private void adicionarCliente() {
         String nome = nomeCliente.getText().trim();
         String telefone = telefoneCliente.getText().trim();
@@ -464,9 +456,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Procura um cliente pelo telemóvel e mostra as suas reparações.
-     */
+    /** Procura um cliente pelo telemóvel e mostra as suas reparações. */
     private void consultarPorTelemovel() {
         String texto = telefoneConsulta.getText().trim();
         String erro = Main.erroTelemovel(texto);
@@ -501,9 +491,7 @@ public class Janela extends JFrame {
             "Consulta por telemóvel", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    /**
-     * Cria uma reparação depois de validar os dados recebidos.
-     */
+    /** Cria uma reparação depois de validar os dados recebidos. */
     private void receberAparelho() {
         String aparelhoTexto = aparelho.getText().trim();
         String tipoTexto = tipoAparelho.getText().trim();
@@ -531,9 +519,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Define o orçamento da reparação selecionada.
-     */
+    /** Define o orçamento da reparação selecionada. */
     private void definirOrcamento() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -551,9 +537,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Autoriza a reparação com o prazo previsto indicado em dias.
-     */
+    /** Autoriza a reparação com o prazo previsto indicado em dias. */
     private void autorizarReparacao() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -575,9 +559,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Recusa o conserto da reparação selecionada.
-     */
+    /** Recusa o conserto da reparação selecionada. */
     private void recusarReparacao() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -587,9 +569,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Atribui à reparação o técnico selecionado.
-     */
+    /** Atribui à reparação o técnico selecionado. */
     private void atribuirTecnico() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -604,9 +584,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Usa a quantidade indicada da peça selecionada na reparação.
-     */
+    /** Usa a quantidade indicada da peça selecionada na reparação. */
     private void usarPeca() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -629,9 +607,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Regista as horas de mão de obra na reparação selecionada.
-     */
+    /** Regista as horas de mão de obra na reparação selecionada. */
     private void registarHoras() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -652,9 +628,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Muda o estado da reparação selecionada.
-     */
+    /** Muda o estado da reparação selecionada. */
     private void mudarEstado() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
@@ -668,9 +642,7 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /**
-     * Mostra o custo atual da reparação selecionada.
-     */
+    /** Mostra o custo atual da reparação selecionada. */
     private void mostrarCusto() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao != null) {
@@ -682,7 +654,7 @@ public class Janela extends JFrame {
     /**
      * Obtém a reparação indicada no campo numérico.
      *
-     * @return reparação escolhida, ou {@code null} se o número não servir
+     * @return reparação escolhida, ou null se o número não servir
      */
     private Reparacao reparacaoSelecionada() {
         Integer numero = quantidadeValidada(numeroReparacao.getText().trim(), "Esse número não existe.");
@@ -696,9 +668,7 @@ public class Janela extends JFrame {
         return Main.reparacoes.get(numero - 1);
     }
 
-    /**
-     * Adiciona um técnico depois de validar os dados.
-     */
+    /** Adiciona um técnico depois de validar os dados. */
     private void adicionarTecnico() {
         String nome = nomeTecnico.getText().trim();
         String telefone = telefoneTecnico.getText().trim();
@@ -724,9 +694,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Adiciona uma peça ao stock depois de validar os campos.
-     */
+    /** Adiciona uma peça ao stock depois de validar os campos. */
     private void adicionarPeca() {
         String nome = nomeNovaPeca.getText().trim();
         String preco = precoNovaPeca.getText().trim();
@@ -750,7 +718,7 @@ public class Janela extends JFrame {
     /**
      * Baixa ou aumenta o stock da peça selecionada.
      *
-     * @param baixar {@code true} para baixar e {@code false} para aumentar
+     * @param baixar true para baixar e false para aumentar
      */
     private void mudarStock(boolean baixar) {
         Peca peca = (Peca) pecaDeStock.getSelectedItem();
@@ -777,9 +745,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Muda o preço da peça selecionada.
-     */
+    /** Muda o preço da peça selecionada. */
     private void mudarPreco() {
         Peca peca = (Peca) pecaDeStock.getSelectedItem();
         if (peca == null) {
@@ -800,9 +766,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Cria um pedido a um fornecedor.
-     */
+    /** Cria um pedido a um fornecedor. */
     private void adicionarPedido() {
         String nome = nomePecaPedido.getText().trim();
         String quantidadeTexto = quantidadePedido.getText().trim();
@@ -828,9 +792,7 @@ public class Janela extends JFrame {
         atualizarListas();
     }
 
-    /**
-     * Recebe o pedido escolhido e soma as peças ao stock.
-     */
+    /** Recebe o pedido escolhido e soma as peças ao stock. */
     private void receberPedido() {
         Integer numero = (Integer) numeroPedido.getSelectedItem();
         Peca peca = (Peca) pecaDoPedido.getSelectedItem();
@@ -859,7 +821,7 @@ public class Janela extends JFrame {
      *
      * @param texto texto introduzido
      * @param motivo mensagem se a quantidade não for positiva
-     * @return quantidade positiva, ou {@code null} se houver erro
+     * @return quantidade positiva, ou null se houver erro
      */
     private Integer quantidadeValidada(String texto, String motivo) {
         String erro = Main.erroQuantidade(texto, motivo);
@@ -869,17 +831,13 @@ public class Janela extends JFrame {
         return Integer.parseInt(texto);
     }
 
-    /**
-     * Grava as listas e volta a apresentá-las.
-     */
+    /** Grava as listas e volta a mostrá-las. */
     private void gravarEAtualizar() {
         Main.gravar();
         atualizarListas();
     }
 
-    /**
-     * Atualiza todas as listas e as escolhas dos formulários.
-     */
+    /** Atualiza todas as listas e as escolhas dos formulários. */
     private void atualizarListas() {
         atualizarClientes();
         atualizarReparacoes();
@@ -887,9 +845,7 @@ public class Janela extends JFrame {
         atualizarPecasEPedidos();
     }
 
-    /**
-     * Atualiza a lista de clientes.
-     */
+    /** Atualiza a lista de clientes. */
     private void atualizarClientes() {
         StringBuilder texto = new StringBuilder();
         escreverLista(texto, Main.clientes, "Ainda não há clientes.");
@@ -897,9 +853,7 @@ public class Janela extends JFrame {
         listaClientes.setCaretPosition(0);
     }
 
-    /**
-     * Atualiza a lista de reparações.
-     */
+    /** Atualiza a lista de reparações. */
     private void atualizarReparacoes() {
         StringBuilder texto = new StringBuilder();
         escreverLista(texto, Main.reparacoes, "Ainda não há reparações.");
@@ -907,9 +861,7 @@ public class Janela extends JFrame {
         listaReparacoes.setCaretPosition(0);
     }
 
-    /**
-     * Atualiza a lista de técnicos e a contagem de reparações em curso.
-     */
+    /** Atualiza a lista de técnicos e a contagem de reparações em curso. */
     private void atualizarTecnicos() {
         StringBuilder texto = new StringBuilder();
         if (Main.tecnicos.isEmpty()) {
@@ -930,9 +882,7 @@ public class Janela extends JFrame {
         listaTecnicos.setCaretPosition(0);
     }
 
-    /**
-     * Atualiza as peças, pedidos e respetivas caixas de escolha.
-     */
+    /** Atualiza as peças, pedidos e as caixas de escolha. */
     private void atualizarPecasEPedidos() {
         StringBuilder pecas = new StringBuilder();
         escreverLista(pecas, Main.pecas, "Ainda não há peças.");
@@ -973,7 +923,7 @@ public class Janela extends JFrame {
      * Acrescenta os objetos de uma lista ao texto numerado.
      *
      * @param texto texto que recebe as linhas
-     * @param itens objetos a apresentar
+     * @param itens objetos a mostrar
      * @param vazio mensagem quando a lista não tem objetos
      */
     private void escreverLista(StringBuilder texto, List<?> itens, String vazio) {
@@ -990,7 +940,7 @@ public class Janela extends JFrame {
      * Mostra um erro de validação quando existir.
      *
      * @param erro erro devolvido por um método de validação
-     * @return {@code true} quando houve um erro
+     * @return true quando houve um erro
      */
     private boolean mostrarErro(String erro) {
         if (erro == null) {

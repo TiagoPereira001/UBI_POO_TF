@@ -1,13 +1,10 @@
 import java.io.Serializable;
 
 // FICHEIRO: Peca.java
-// peca do stock. preco e quantidade. baixar nao deixa o stock negativo. aumentar soma.
 
 /**
  * Peça do stock da oficina.
- * <p>
  * O preço e a quantidade só mudam nos métodos desta classe.
- * {@link #baixar(int)} não deixa o stock negativo.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -15,18 +12,18 @@ import java.io.Serializable;
  * @since 2026-11-23
  */
 public class Peca implements Serializable {
-    /** Marca da versão gravada. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 1L;
 
     /** Nome da peça. */
     private String nome;
-    /** Preço em euros, maior que zero. */
+    /** Preço em euros. */
     private double preco;
     /** Quantidade em stock. */
     private int quantidade;
 
     /**
-     * Cria a peça.
+     * Cria uma peça.
      *
      * @param nome nome da peça
      * @param preco preço maior que zero
@@ -41,7 +38,7 @@ public class Peca implements Serializable {
     /**
      * Devolve o nome.
      *
-     * @return o nome
+     * @return nome
      */
     public String getNome() {
         return nome;
@@ -50,7 +47,7 @@ public class Peca implements Serializable {
     /**
      * Devolve o preço.
      *
-     * @return o preço
+     * @return preço
      */
     public double getPreco() {
         return preco;
@@ -59,7 +56,7 @@ public class Peca implements Serializable {
     /**
      * Devolve a quantidade em stock.
      *
-     * @return a quantidade em stock
+     * @return quantidade em stock
      */
     public int getQuantidade() {
         return quantidade;
@@ -69,7 +66,7 @@ public class Peca implements Serializable {
      * Muda o preço se for maior que zero.
      *
      * @param preco preço novo
-     * @return {@code true} se o preço foi aceite
+     * @return true se o preço foi aceite
      */
     public boolean setPreco(double preco) {
         if (preco <= 0) {
@@ -80,10 +77,10 @@ public class Peca implements Serializable {
     }
 
     /**
-     * Tira peças do stock. Se a conta ficar negativa, não mexe.
+     * Baixa o stock sem o deixar negativo.
      *
      * @param qtd quantidade a baixar
-     * @return {@code false} se a quantidade for inválida ou o stock não chegar
+     * @return false se a quantidade for inválida ou o stock não chegar
      */
     public boolean baixar(int qtd) {
         if (qtd <= 0 || qtd > quantidade) {
@@ -96,8 +93,8 @@ public class Peca implements Serializable {
     /**
      * Soma peças ao stock.
      *
-     * @param qtd quantidade a somar, maior que zero
-     * @return {@code false} se a quantidade não for maior que zero
+     * @param qtd quantidade a somar
+     * @return false se a quantidade não for positiva
      */
     public boolean aumentar(int qtd) {
         if (qtd <= 0) {
@@ -108,9 +105,9 @@ public class Peca implements Serializable {
     }
 
     /**
-     * Devolve a peça numa linha, com preço e stock.
+     * Devolve a peça numa linha.
      *
-     * @return a peça numa linha, com preço e stock
+     * @return texto com nome, preço e stock
      */
     @Override
     public String toString() {

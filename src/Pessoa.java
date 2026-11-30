@@ -1,13 +1,10 @@
 import java.io.Serializable;
 
 // FICHEIRO: Pessoa.java
-// classe abstrata. cliente e tecnico herdam o nome e o telemovel.
 
 /**
  * Pessoa da oficina, com nome e telemóvel.
- * <p>
- * É abstrata. {@link Cliente} e {@link Tecnico} dizem o tipo em
- * {@link #getTipo()}.
+ * {@link Cliente} e {@link Tecnico} estendem esta classe e definem {@link #getTipo()}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -15,16 +12,16 @@ import java.io.Serializable;
  * @since 2026-11-30
  */
 public abstract class Pessoa implements Serializable {
-    /** Marca da versão gravada. */
+    /** Versão da classe gravada em ficheiro. */
     private static final long serialVersionUID = 1L;
 
-    /** Nome, só letras, espaços e hífen. */
+    /** Nome da pessoa. */
     private String nome;
-    /** Telemóvel com 9 dígitos, sem zero à esquerda. */
+    /** Telemóvel com 9 dígitos. */
     private long telefone;
 
     /**
-     * Cria a pessoa com o nome e o telemóvel já aceites.
+     * Cria a pessoa.
      *
      * @param nome nome da pessoa
      * @param telefone telemóvel de 9 dígitos
@@ -37,7 +34,7 @@ public abstract class Pessoa implements Serializable {
     /**
      * Devolve o nome.
      *
-     * @return o nome
+     * @return nome
      */
     public String getNome() {
         return nome;
@@ -46,23 +43,23 @@ public abstract class Pessoa implements Serializable {
     /**
      * Devolve o telemóvel.
      *
-     * @return o telemóvel
+     * @return telemóvel
      */
     public long getTelefone() {
         return telefone;
     }
 
     /**
-     * Devolve o tipo da pessoa, por exemplo Cliente ou Técnico.
+     * Devolve o tipo da pessoa (Cliente ou Técnico).
      *
-     * @return o tipo da pessoa
+     * @return tipo da pessoa
      */
     public abstract String getTipo();
 
     /**
-     * Devolve a pessoa numa linha, com o tipo e o telemóvel.
+     * Devolve a pessoa numa linha.
      *
-     * @return a pessoa numa linha, com o tipo e o telemóvel
+     * @return texto com tipo, nome e telemóvel
      */
     @Override
     public String toString() {
