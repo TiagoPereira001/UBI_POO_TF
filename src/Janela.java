@@ -4,11 +4,15 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -66,12 +70,26 @@ public class Janela extends JFrame {
 
     /** Aparelho e avaria a registar. */
     private final JTextField aparelho = new JTextField();
-    /** Tipo do aparelho recebido. */
-    private final JTextField tipoAparelho = new JTextField();
-    /** Nome do cliente associado à reparação. */
-    private final JTextField nomeClienteReparacao = new JTextField();
+    /** Tipo do aparelho, escolhido da lista. */
+    private final JComboBox<String> tipoAparelho = new JComboBox<String>(Reparacao.TIPOS);
+    /** Cliente associado à reparação. */
+    private final JComboBox<Cliente> clienteReparacao = new JComboBox<Cliente>();
     /** Data limite da reparação. */
     private final JTextField dataLimite = new JTextField();
+
+    /** Nomes dos meses, para o topo do calendário. */
+    private static final String[] MESES = {"janeiro", "fevereiro", "março", "abril", "maio", "junho",
+        "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"};
+    /** Dias da semana, a começar à segunda. */
+    private static final String[] DIAS_SEMANA = {"Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"};
+    /** Janela do calendário aberta neste momento. */
+    private JDialog calendario;
+    /** Mês que o calendário está a mostrar. */
+    private YearMonth mesCalendario;
+    /** Mês e ano no topo do calendário. */
+    private JLabel rotuloMes;
+    /** Grelha com os dias do mês. */
+    private JPanel grelhaDias;
     /** Número da reparação a gerir. */
     private final JTextField numeroReparacao = new JTextField(4);
     /** Orçamento proposto ao cliente. */
@@ -192,8 +210,11 @@ public class Janela extends JFrame {
         JPanel camposReceber = new JPanel(new GridLayout(2, 4, 6, 5));
         adicionarCampo(camposReceber, "Aparelho e avaria:", aparelho);
         adicionarCampo(camposReceber, "Tipo de aparelho:", tipoAparelho);
-        adicionarCampo(camposReceber, "Nome do cliente:", nomeClienteReparacao);
-        adicionarCampo(camposReceber, "Data limite (dd-mm-aaaa):", dataLimite);
+        adicionarCampo(camposReceber, "Cliente:", clienteReparacao);
+        JPanel dataComCalendario = new JPanel(new BorderLayout(4, 0));
+        dataComCalendario.add(dataLimite, BorderLayout.CENTER);
+        dataComCalendario.add(botao("Calendário", e -> escolherData()), BorderLayout.EAST);
+        adicionarCampo(camposReceber, "Data limite (dd-mm-aaaa):", dataComCalendario);
         receber.add(camposReceber, BorderLayout.NORTH);
         receber.add(botao("Receber aparelho", e -> receberAparelho()), BorderLayout.SOUTH);
 
@@ -493,19 +514,20 @@ public class Janela extends JFrame {
 
     /** Cria uma reparação depois de validar os dados recebidos. */
     private void receberAparelho() {
+        if (Main.clientes.isEmpty()) {
+            avisar("Ainda não há clientes. Adiciona um na opção 1.");
+            return;
+        }
         String aparelhoTexto = aparelho.getText().trim();
-        String tipoTexto = tipoAparelho.getText().trim();
-        String cliente = nomeClienteReparacao.getText().trim();
+        String tipoTexto = (String) tipoAparelho.getSelectedItem();
+        Cliente cliente = (Cliente) clienteReparacao.getSelectedItem();
         String data = dataLimite.getText().trim();
         String erro = Main.erroVazio(aparelhoTexto, "O aparelho não pode ficar vazio.");
-        if (erro == null) {
-            erro = Main.erroVazio(tipoTexto, "O tipo não pode ficar vazio.");
+        if (erro == null && tipoTexto == null) {
+            erro = "O tipo não pode ficar vazio.";
         }
-        if (erro == null) {
-            erro = Main.erroNome(cliente);
-        }
-        if (erro == null) {
-            erro = Main.erroClienteLista(cliente);
+        if (erro == null && cliente == null) {
+            erro = "Ainda não há clientes. Adiciona um na opção 1.";
         }
         if (erro == null) {
             erro = Main.erroData(data);
@@ -513,10 +535,91 @@ public class Janela extends JFrame {
         if (mostrarErro(erro)) {
             return;
         }
-        Main.reparacoes.add(new Reparacao(aparelhoTexto, tipoTexto, cliente, data));
+        Main.reparacoes.add(new Reparacao(aparelhoTexto, tipoTexto, cliente.getNome(), data));
         Main.gravar();
-        limpar(aparelho, tipoAparelho, nomeClienteReparacao, dataLimite);
+        limpar(aparelho, dataLimite);
+        if (tipoAparelho.getItemCount() > 0) {
+            tipoAparelho.setSelectedIndex(0);
+        }
         atualizarListas();
+    }
+
+    /**
+     * Abre um calendário pequeno e escreve a data escolhida no campo.
+     * Os dias anteriores a hoje ficam desativados.
+     */
+    private void escolherData() {
+        calendario = new JDialog(this, "Calendário", true);
+        mesCalendario = YearMonth.now();
+        rotuloMes = new JLabel("", JLabel.CENTER);
+        grelhaDias = new JPanel(new GridLayout(0, 7, 2, 2));
+
+        JPanel topo = new JPanel(new BorderLayout());
+        topo.add(botao("<", e -> mudarMes(-1)), BorderLayout.WEST);
+        topo.add(rotuloMes, BorderLayout.CENTER);
+        topo.add(botao(">", e -> mudarMes(1)), BorderLayout.EAST);
+
+        JPanel conteudo = new JPanel(new BorderLayout(8, 8));
+        conteudo.setBorder(new EmptyBorder(8, 8, 8, 8));
+        conteudo.add(topo, BorderLayout.NORTH);
+        conteudo.add(grelhaDias, BorderLayout.CENTER);
+        calendario.setContentPane(conteudo);
+        desenharCalendario();
+        calendario.pack();
+        calendario.setLocationRelativeTo(this);
+        calendario.setVisible(true);
+    }
+
+    /**
+     * Avança ou recua meses no calendário.
+     *
+     * @param meses 1 para o mês seguinte, -1 para o anterior
+     */
+    private void mudarMes(int meses) {
+        mesCalendario = mesCalendario.plusMonths(meses);
+        desenharCalendario();
+        calendario.pack();
+    }
+
+    /**
+     * Escreve o nome do mês e um botão por cada dia do mês.
+     */
+    private void desenharCalendario() {
+        rotuloMes.setText(MESES[mesCalendario.getMonthValue() - 1] + " de " + mesCalendario.getYear());
+        grelhaDias.removeAll();
+        for (int i = 0; i < DIAS_SEMANA.length; i++) {
+            grelhaDias.add(new JLabel(DIAS_SEMANA[i], JLabel.CENTER));
+        }
+        // casas vazias até ao dia da semana em que o mês começa (segunda = 1)
+        int vazios = mesCalendario.atDay(1).getDayOfWeek().getValue() - 1;
+        for (int i = 0; i < vazios; i++) {
+            grelhaDias.add(new JLabel(""));
+        }
+        LocalDate hoje = LocalDate.now();
+        for (int dia = 1; dia <= mesCalendario.lengthOfMonth(); dia++) {
+            LocalDate data = mesCalendario.atDay(dia);
+            JButton botaoDia = new JButton(String.valueOf(dia));
+            if (data.isBefore(hoje)) {
+                botaoDia.setEnabled(false);
+            } else {
+                botaoDia.addActionListener(e -> {
+                    escreverDataLimite(data);
+                    calendario.dispose();
+                });
+            }
+            grelhaDias.add(botaoDia);
+        }
+        grelhaDias.revalidate();
+        grelhaDias.repaint();
+    }
+
+    /**
+     * Escreve a data no campo da data limite, em dd-mm-aaaa.
+     *
+     * @param data dia escolhido no calendário
+     */
+    void escreverDataLimite(LocalDate data) {
+        dataLimite.setText(data.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
     }
 
     /** Define o orçamento da reparação selecionada. */
@@ -845,12 +948,20 @@ public class Janela extends JFrame {
         atualizarPecasEPedidos();
     }
 
-    /** Atualiza a lista de clientes. */
+    /** Atualiza a lista de clientes e a caixa de escolha nas reparações. */
     private void atualizarClientes() {
         StringBuilder texto = new StringBuilder();
         escreverLista(texto, Main.clientes, "Ainda não há clientes.");
         listaClientes.setText(texto.toString());
         listaClientes.setCaretPosition(0);
+        Cliente escolhido = (Cliente) clienteReparacao.getSelectedItem();
+        clienteReparacao.removeAllItems();
+        for (int i = 0; i < Main.clientes.size(); i++) {
+            clienteReparacao.addItem(Main.clientes.get(i));
+        }
+        if (escolhido != null) {
+            clienteReparacao.setSelectedItem(escolhido);
+        }
     }
 
     /** Atualiza a lista de reparações. */

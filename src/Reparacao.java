@@ -28,6 +28,16 @@ public class Reparacao implements Serializable, Custeavel {
         "entregue"
     };
 
+    /** Tipos de aparelho possíveis, por ordem. */
+    public static final String[] TIPOS = {
+        "Automóvel",
+        "Mota",
+        "Telemóvel",
+        "Computador",
+        "Eletrodoméstico",
+        "Outro"
+    };
+
     /** Aparelho e avaria. */
     private String aparelho;
     /** Tipo do aparelho. */

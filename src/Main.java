@@ -221,21 +221,34 @@ public class Main {
         }
     }
 
-    /** Pede aparelho, tipo, nome e data limite. O 0 volta ao menu sem gravar. */
+    /** Pede aparelho, tipo da lista, cliente da lista e data limite. O 0 volta ao menu. */
     private static void adicionarReparacao() {
+        if (clientes.isEmpty()) {
+            System.out.println("Ainda não há clientes. Adiciona um na opção 1.");
+            return;
+        }
         System.out.println("0. Voltar");
         String aparelho = lerObrigatorio("Aparelho e avaria: ", "O aparelho não pode ficar vazio.");
         if (aparelho == null) {
             return;
         }
-        String tipo = lerObrigatorio("Tipo de aparelho: ", "O tipo não pode ficar vazio.");
-        if (tipo == null) {
+        System.out.println("Tipos de aparelho:");
+        for (int i = 0; i < Reparacao.TIPOS.length; i++) {
+            System.out.println((i + 1) + ". " + Reparacao.TIPOS[i]);
+        }
+        System.out.println("0. Voltar");
+        Integer tipoNum = lerIndice("Tipo: ", Reparacao.TIPOS.length, "Esse tipo não existe.");
+        if (tipoNum == null) {
             return;
         }
-        String nomeCliente = lerNomeClienteLista();
-        if (nomeCliente == null) {
+        String tipo = Reparacao.TIPOS[tipoNum - 1];
+        listarClientes();
+        System.out.println("0. Voltar");
+        Integer numCliente = lerIndice("Número do cliente: ", clientes.size(), "Esse número não existe.");
+        if (numCliente == null) {
             return;
         }
+        String nomeCliente = clientes.get(numCliente - 1).getNome();
         String dataLimite = lerDataLimite();
         if (dataLimite == null) {
             return;
@@ -848,21 +861,6 @@ public class Main {
     }
 
     /**
-     * Diz o erro se o nome não estiver na lista de clientes.
-     *
-     * @param nome nome a procurar
-     * @return a frase do erro, ou null se o cliente existir
-     */
-    static String erroClienteLista(String nome) {
-        for (int i = 0; i < clientes.size(); i++) {
-            if (clientes.get(i).getNome().equals(nome)) {
-                return null;
-            }
-        }
-        return "Esse cliente não está na lista.";
-    }
-
-    /**
      * Diz o erro da data, ou null se servir.
      *
      * @param texto data em dia-mês-ano
@@ -929,25 +927,6 @@ public class Main {
                 return nome;
             }
             outraVez("O nome só pode ter letras, espaços e hífen.");
-        }
-    }
-
-    /**
-     * Pede o nome de um cliente que já esteja na lista.
-     *
-     * @return o nome, ou null se for 0
-     */
-    private static String lerNomeClienteLista() {
-        while (true) {
-            String nome = lerNome("Nome do cliente: ");
-            if (nome == null) {
-                return null;
-            }
-            String erro = erroClienteLista(nome);
-            if (erro == null) {
-                return nome;
-            }
-            outraVez(erro);
         }
     }
 
