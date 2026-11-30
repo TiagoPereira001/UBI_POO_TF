@@ -1,0 +1,234 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Menlo}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{ubi}{HTML}{082A5E}
+\definecolor{ubilight}{HTML}{EAF0F7}
+\definecolor{codebg}{HTML}{F3F5F7}
+\definecolor{ink}{HTML}{18212B}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=ubi}
+\setbeamercolor{frametitle}{fg=ubi,bg=white}
+\setbeamercolor{title}{fg=ubi}
+\setbeamercolor{footline}{fg=ubi,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{ubi}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{ubi}\scriptsize$\bullet$}
+\setbeamertemplate{frametitle}{\vspace{0.25em}\insertframetitle\par\vspace{0.25em}\color{ubi}\rule{\textwidth}{0.6pt}}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=.83\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{footline}\small Repara Santos\end{beamercolorbox}\begin{beamercolorbox}[wd=.17\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em plus 1fil]{footline}\small\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}}
+\newcommand{\preencher}[1]{\textcolor{red!80!black}{\texttt{< #1 >}}}
+\lstdefinestyle{java}{language=Java,basicstyle=\ttfamily\small,keywordstyle=\color{ubi},commentstyle=\color{gray},stringstyle=\color{red!70!black},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{black!18},framerule=.3pt,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true,aboveskip=.4em,belowskip=.2em,escapeinside={(*@}{@*)}}
+\title{Repara Santos}
+\subtitle{Gestão de Oficina de Manutenção · Tema 8}
+\author{Tiago Bolota · 54254 \and Tiago Pereira · 55019}
+\date{Programação Orientada a Objetos · 2026/2027}
+
+\begin{document}
+
+% 1 — capa
+\begin{frame}[plain]
+  \centering
+  \vspace{.65cm}
+  \includegraphics[height=1.25cm]{imagens/UBI_LOGO.jpg}
+  \vfill
+  {\color{ubi}\LARGE\bfseries Repara Santos\par}
+  \vspace{.2cm}
+  {\large Gestão de Oficina de Manutenção · Tema 8\par}
+  \vspace{.7cm}
+  {\normalsize Tiago Bolota · 54254\par Tiago Pereira · 55019\par}
+  \vfill
+  {\small Programação Orientada a Objetos · 2026/2027\par}
+  \vfill
+  {\color{ubi}\small 1/11\par}
+\end{frame}
+
+% 2 — problema
+\begin{frame}{O problema da oficina}
+  \begin{columns}[T,onlytextwidth]
+    \column{.57\textwidth}
+      Na Repara Santos, recebemos aparelhos para reparação sob orçamento.
+      \vspace{.45cm}
+      \begin{itemize}
+        \item Registamos o aparelho e a data de entrega.
+        \item Depois da autorização, comunicamos o prazo previsto.
+        \item Registamos o estado para consulta por telefone.
+      \end{itemize}
+    \column{.37\textwidth}
+      \begin{center}
+        {\color{ubi}\Large\bfseries Serviço sob orçamento\par}
+        \vspace{.3cm}
+        {\color{ink}\normalsize Peças · técnicos · custos · fornecedores\par}
+      \end{center}
+  \end{columns}
+\end{frame}
+
+% 3 — requisitos
+\begin{frame}{O que o sistema tem de tratar}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{itemize}
+        \item Registamos clientes, aparelhos e reparações.
+        \item Consultamos estados e reparações por telefone.
+        \item Definimos orçamento, autorização e prazo previsto.
+      \end{itemize}
+    \column{.48\textwidth}
+      \begin{itemize}
+        \item Atribuímos técnicos ao serviço.
+        \item Controlamos stock e calculamos custos de material e mão de obra.
+        \item Pedimos peças aos fornecedores.
+      \end{itemize}
+  \end{columns}
+  \vfill
+  \small\color{ubi}Consola obrigatória · GUI opcional · ficheiros com ObjectStreams · testes JUnit · JAR executável
+\end{frame}
+
+% 4 — arquitetura
+\begin{frame}{Organização da aplicação}
+  \centering
+  \begin{tikzpicture}[font=\small, node distance=.7cm, box/.style={draw=ubi,thick,minimum height=1.05cm,align=center,inner sep=8pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
+    \node[box,minimum width=4cm] (cli) {Consola\\menu e validações};
+    \node[box,minimum width=4cm,right=2.2cm of cli] (gui) {Janela Swing\\interface opcional};
+    \node[box,minimum width=5.4cm,below=1.0cm of cli,xshift=3.1cm] (dados) {Classes de dados\\Pessoa · Cliente · Técnico · Peça · Reparação · PedidoPeça};
+    \node[box,minimum width=5.4cm,below=1.0cm of dados] (ficheiros) {Ficheiros locais\\ObjectInputStream · ObjectOutputStream};
+    \draw[arr] (cli) -- (dados);
+    \draw[arr] (gui) -- (dados);
+    \draw[arr] (dados) -- (ficheiros);
+  \end{tikzpicture}
+  \vfill
+  \small Mantemos a solução em classes simples, sem base de dados.
+\end{frame}
+
+% 5 — UML
+\begin{frame}{Desenho das classes}
+  \centering
+  \includegraphics[width=.96\textwidth,height=.82\textheight,keepaspectratio]{imagens/diagrama_classes.png}
+\end{frame}
+
+% 6 — herança
+\begin{frame}[fragile]{Isto é uma classe abstrata}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{itemize}
+        \item Reunimos nome e telefone na superclasse \texttt{Pessoa}.
+        \item Declaramos \texttt{getTipo()} como abstrato em \texttt{Pessoa}.
+        \item Derivamos \texttt{Cliente} e \texttt{Tecnico} de \texttt{Pessoa}.
+      \end{itemize}
+    \column{.49\textwidth}
+\begin{lstlisting}[style=java]
+private String nome;
+public abstract String getTipo();
+
+public String getTipo() { return "Cliente"; }
+\end{lstlisting}
+  \end{columns}
+  \vspace{.1cm}\small\preencher{abstract class Pessoa implements Serializable} · \preencher{class Cliente extends Pessoa}
+\end{frame}
+
+% 7 — interface
+\begin{frame}[fragile]{Uma interface para calcular custos}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      Usamos \texttt{Custeavel} para declarar a operação comum. Somamos material e mão de obra na reparação e calculamos o valor das peças no pedido.
+    \column{.49\textwidth}
+\begin{lstlisting}[style=java]
+public interface Custeavel {
+    double custo();
+    default String custoEmEuros() {
+        return String.format("%.2f eur", custo());
+    }
+}
+\end{lstlisting}
+  \end{columns}
+  \vspace{.2cm}\small Declaramos o método na interface e calculamos o custo em cada classe.\\
+  \small\preencher{definição da interface Custeavel} · \preencher{implements em Reparacao e PedidoPeca}
+\end{frame}
+
+% 8 — overloading e overriding
+\begin{frame}[fragile]{Sobrecarga e sobreposição}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \textbf{Sobrecarga}\par
+      Usamos construtores e métodos com parâmetros diferentes para operações relacionadas.
+\begin{lstlisting}[style=java]
+Cliente(String nome, long telefone, String nif, String morada)
+Cliente(Cliente outro)
+usarPeca(Peca peca)
+usarPeca(Peca peca, int quantidade)
+\end{lstlisting}
+      \small\preencher{assinaturas a confirmar no código final}
+    \column{.49\textwidth}
+      \textbf{Sobreposição}\par
+      Redefinimos o tipo nas subclasses e calculamos o custo em cada classe.
+\begin{lstlisting}[style=java]
+@Override
+String getTipo() { /* versão da subclasse */ }
+@Override
+double custo() { /* cálculo da classe */ }
+\end{lstlisting}
+      \small\preencher{implementações a confirmar no código final}
+  \end{columns}
+\end{frame}
+
+% 9 — persistência
+\begin{frame}[fragile]{Persistência com ObjectStreams}
+  Guardamos as listas em ficheiros e libertamos os streams ao terminar a operação.
+\begin{lstlisting}[style=java]
+try (ObjectOutputStream out =
+        new ObjectOutputStream(new FileOutputStream(caminho))) {
+    out.writeObject(lista);
+} catch (IOException e) {
+    System.out.println("Não consegui gravar " + caminho + ".");
+}
+\end{lstlisting}
+  \vfill
+  \small\color{ubi}Ficheiros · serialização · sem base de dados
+\end{frame}
+
+% 10 — testes e distribuição
+\begin{frame}[fragile]{Testes e distribuição}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \textbf{JUnit 4}\par
+      Verificamos regras de stock, custos, estados, herança e validações.
+\begin{lstlisting}[style=java]
+@Test
+    public void testeComportamento() {
+        // preparar dados e verificar resultado
+}
+\end{lstlisting}
+      \small\preencher{substituir por teste final}
+    \column{.49\textwidth}
+      \textbf{JAR executável}\par
+      Indicamos \texttt{Main} como ponto de entrada e distribuímos a aplicação num único ficheiro.
+\begin{lstlisting}[style=java]
+Main-Class: Main
+ReparaSantos.jar
+\end{lstlisting}
+      \small\preencher{manifesto e JAR a validar}
+  \end{columns}
+  \vfill
+  \small Apresentaremos os resultados dos testes e a criação do JAR na demonstração.
+\end{frame}
+
+% 11 — demonstração
+\begin{frame}{Demonstração e perguntas}
+  \begin{columns}[T,onlytextwidth]
+    \column{.60\textwidth}
+      \begin{enumerate}
+        \item Registamos uma reparação e definimos o orçamento.
+        \item Atribuímos técnico e registamos peças e horas.
+        \item Consultamos o estado e o custo do serviço.
+      \end{enumerate}
+    \column{.34\textwidth}
+      \vspace{.5cm}{\color{ubi}\Large\bfseries Perguntas?}
+  \end{columns}
+\end{frame}
+
+\end{document}

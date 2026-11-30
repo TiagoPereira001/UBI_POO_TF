@@ -1,10 +1,10 @@
 # Comandos
 
-Tudo isto corre na pasta do projeto. O programa é um menu no terminal. Não fica à escuta numa porta, por isso não há um comando separado para o parar.
+Tudo isto corre na pasta raiz do projeto (`UBI_POO_TF`). O programa é um menu no terminal. Não fica à escuta numa porta, por isso não há um comando separado para o parar.
 
 ## Java
 
-O Tiago Pereira usa macOS. O Tiago Bolota usa Windows. Os dois precisam de JDK 17. Confirmar com:
+O Tiago Pereira usa macOS (`zsh`). O Tiago Bolota usa Windows (PowerShell). Os dois precisam de JDK 17 (ou superior). Confirmar com:
 
 ```bash
 java -version
@@ -17,27 +17,23 @@ No Mac, se o `java` não aparecer:
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 ```
 
-No Windows, se o `java` não aparecer, o JDK 17 tem de estar instalado e o terminal aberto outra vez depois da instalação.
-
 ## Compilar
 
-Depois de mudar algum `.java`, compilar outra vez antes de iniciar.
+Depois de mudar algum `.java`, compilar outra vez antes de iniciar. Compilamos com `--release 17` para correr em Java 17 nos nossos computadores e nos da UBI.
 
-No Mac, no Terminal:
+No Mac (Terminal):
 
 ```bash
 mkdir -p out
-javac -encoding UTF-8 -d out src/*.java
+javac --release 17 -encoding UTF-8 -d out src/*.java
 ```
 
-No Windows, no PowerShell, na pasta do projeto:
+No Windows (PowerShell):
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
-javac -encoding UTF-8 -d out src\*.java
+javac --release 17 -encoding UTF-8 -d out src\*.java
 ```
-
-No Windows, na linha de comandos clássica, os mesmos passos são `if not exist out mkdir out` e `javac -encoding UTF-8 -d out src\*.java`.
 
 Os `.class` ficam em `out/`. Essa pasta não vai para o git.
 
@@ -49,77 +45,88 @@ No Mac e no Windows:
 java -cp out Main
 ```
 
-Ao abrir, lê `dados/clientes.dat`, `dados/pecas.dat` e `dados/reparacoes.dat`. Se ainda não existirem, as listas começam vazias.
+Ao abrir, lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/reparacoes.dat`, `dados/tecnicos.dat` e `dados/pedidos.dat`. Se algum ficheiro não existir, a lista começa vazia.
+
+## Ficheiro `.jar` executável
+
+Depois de compilar `src/` para `out/` com `--release 17`, gerar e correr `ReparaSantos.jar` (Mac e Windows):
+
+```bash
+jar cfm ReparaSantos.jar MANIFEST.MF -C out .
+java -jar ReparaSantos.jar
+```
+
+O `MANIFEST.MF` na raiz tem `Main-Class: Main` e uma linha final em branco.
+
+## Testes unitários (JUnit 4)
+
+As bibliotecas estão em `lib/junit-4.13.1.jar` e `lib/hamcrest-core-1.3.jar`.
+
+No Mac (separador de classpath `:`):
+
+```bash
+mkdir -p out_test
+javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test test/*.java
+java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
+```
+
+No Windows, no PowerShell (separador de classpath `;`):
+
+```powershell
+New-Item -ItemType Directory -Force -Path out_test | Out-Null
+javac --release 17 -encoding UTF-8 -cp "out;lib\junit-4.13.1.jar" -d out_test test\*.java
+java -cp "out;out_test;lib\junit-4.13.1.jar;lib\hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
+```
 
 ## Parar
 
-No menu, a opção `0` grava os três ficheiros e escreve "Até à próxima."
+No menu, a opção `0` grava os cinco ficheiros, fecha a janela Swing (se estiver aberta) e escreve "Até à próxima."
 
 `Ctrl+C` mata o processo. O que já tinha sido gravado depois de cada alteração fica no disco. A gravação do sair não chega a correr.
 
-## Menu, já com o programa a correr
+## Menu (opções 0 a 14)
 
 ```text
-1  adicionar cliente
-2  listar clientes
-3  adicionar peça
-4  listar peças
-5  adicionar reparação
-6  listar reparações
-7  mudar estado
-8  stock e preço
-9  abrir janela
-0  sair
+1   adicionar cliente
+2   listar clientes
+3   adicionar peça
+4   listar peças
+5   adicionar reparação (pede também o tipo de aparelho)
+6   listar reparações
+7   mudar estado de uma reparação
+8   stock e preço de uma peça
+9   abrir janela Swing
+10  adicionar técnico
+11  listar técnicos
+12  gerir uma reparação (orçamento, autorizar, recusar, técnico, usar peça, horas, custo)
+13  consultar reparações por telemóvel
+14  pedidos a fornecedores (novo pedido, listar, receber pedido)
+0   sair
 ```
 
-A opção 9 abre uma janela Swing com as mesmas listas. Dá para adicionar cliente, peça e reparação, baixar ou aumentar stock, mudar o preço e mudar o estado. Um valor errado abre uma caixa com a mesma frase do menu. Fechar a janela deixa o menu aberto. A opção 0 fecha o programa e a janela.
-
-Na opção 5, depois do aparelho e do nome, a pergunta é `Precisa até quando? (data limite, dd-mm-aaaa)`. A data é dia-mês-ano, hoje ou depois. Se não servir, a pergunta abre outra vez.
-
-Na opção 7, depois do número da reparação, os estados são:
-
-```text
-1  recebida
-2  em diagnóstico
-3  à espera de peça
-4  em reparação
-5  pronta
-6  entregue
-```
-
-Se a resposta não servir, a mesma pergunta abre outra vez e o programa escreve "Tenta outra vez."
-
-Dentro de uma opção, `0` ou `sair` volta ao menu e não grava o que ficou a meio. No menu principal, `0` sai do programa.
-
-Na opção 8, depois do número da peça:
-
-```text
-1  baixar stock
-2  aumentar stock
-3  mudar preço
-```
+Dentro de qualquer opção, `0` ou `sair` volta ao menu sem gravar o que ficou a meio.
 
 ## Limpar
 
-Apagar só a compilação. Os dados ficam.
+Apagar compilação e jar (os dados ficam):
 
 No Mac:
 
 ```bash
-rm -rf out
+rm -rf out out_test ReparaSantos.jar
 ```
 
-No Windows, no PowerShell:
+No Windows (PowerShell):
 
 ```powershell
-Remove-Item -Recurse -Force out
+Remove-Item -Recurse -Force out, out_test, ReparaSantos.jar -ErrorAction SilentlyContinue
 ```
 
-Apagar os dados gravados. Da próxima vez o menu abre vazio. No Mac é `rm -rf dados`. No PowerShell é `Remove-Item -Recurse -Force dados`.
+Apagar os dados gravados (da próxima vez o menu abre vazio): `rm -rf dados` no Mac ou `Remove-Item -Recurse -Force dados` no PowerShell.
 
 ## JavaDoc
 
-Gera o HTML para a pasta `doc/`. Essa pasta não vai para o git.
+Gera o HTML para a pasta `doc/` (não vai para o git).
 
 No Mac:
 
@@ -127,18 +134,19 @@ No Mac:
 javadoc -encoding UTF-8 -private -d doc src/*.java
 ```
 
-No Windows, no PowerShell:
+No Windows (PowerShell):
 
 ```powershell
 javadoc -encoding UTF-8 -private -d doc src\*.java
 ```
 
-Abrir `doc/index.html`. Os comentários estão antes de cada classe, atributo e método, com `@param`, `@return`, `@author`, `@version` e `@since` quando fazem sentido.
+Abrir `doc/index.html`.
 
-## Relatório
+## Relatório e apresentação (LaTeX)
 
 ```bash
 tectonic -o relatorio relatorio/main.tex
+tectonic -o relatorio relatorio/apresentacao.tex
 ```
 
-O pdf fica em `relatorio/main.pdf`. O pdf e o zip de exemplo do ano passado não se mexem.
+Os PDFs ficam em `relatorio/main.pdf` e `relatorio/apresentacao.pdf`. A pasta `relatorio/exemplo/` não se mexe.

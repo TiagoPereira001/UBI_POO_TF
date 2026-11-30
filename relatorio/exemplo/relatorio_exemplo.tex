@@ -1,0 +1,467 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage{indentfirst}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{acronym}
+\usepackage{dirtree}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{caption}
+
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    commentstyle=\color{green!50!black},
+    numberstyle=\tiny,
+    numbers=left,
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{gray!10},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=true,
+    breakautoindent=true,
+    escapeinside={\%*}{*)},
+    linewidth=\textwidth,
+    basewidth=0.5em,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+% Logo da universidade
+\begin{figure}
+\centering
+\includegraphics{Anexos/UBI_LOGO.jpg}
+\end{figure}
+
+% Título e autores
+\title{Relatório do Trabalho Prático 2 - Gestão de Farmácia}
+\author{Afonso Esteves - 55047\\Felipe Dourado - 53394\\Tiago Pereira - 55019}
+\date{\today}
+
+\maketitle
+\newpage
+
+% Sumário
+\tableofcontents
+
+\newpage
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+
+Este relatório documenta a evolução de um sistema de gestão de farmácia desenvolvido no âmbito da disciplina de Programação Orientada a Objetos. A segunda entrega introduziu uma interface gráfica baseada em Java Swing, persistência de dados através de serialização de objetos, testes unitários JUnit 5 e documentação com JavaDoc. O código foi reorganizado em pacotes (\texttt{app}, \texttt{modelo}, \texttt{gui}, \texttt{persistencia}, \texttt{test}) e beneficiou de refatoração orientada por princípios de POO, resultando numa aplicação mais robusta, reutilizável e preparada para futuras extensões.
+
+\section*{Palavras-chave e \textit{Keywords}}
+Java; Swing; GUI; Programação Orientada a Objetos; Persistência de Dados; Serialização; JUnit; Javadoc.
+
+\newpage
+
+\section{Introdução}
+\subsection{Âmbito, enquadramento e motivação}
+
+Este documento descreve o Trabalho Prático 2 (TP2) da disciplina, que dá continuidade ao sistema originalmente desenvolvido no TP1. O objetivo é consolidar competências de POO ao migrar uma aplicação de consola para uma interface gráfica, garantindo persistência de dados e qualidade através de testes e documentação formal. A motivação passa por aproximar o projeto de cenários reais: uma interface amigável, dados duráveis, testes automatizados e documentação técnica.
+
+\section{Contextualização do Projeto}
+
+\subsection{Identificação dos Desenvolvedores}
+Os autores são estudantes do curso de Informática Web, Móvel e na Nuvem da \ac{UBI}, inscritos na unidade curricular de Programação Orientada a Objetos.
+
+\subsubsection{Desenvolvedores Envolvidos}
+\begin{itemize}
+    \item \textbf{Afonso Esteves (55047)}
+    \item \textbf{Felipe Dourado (53394)}
+    \item \textbf{Tiago Pereira (55019)}
+\end{itemize}
+
+\subsection{Contextualização Académica}
+O projeto foi desenvolvido com os seguintes objetivos principais:
+\begin{itemize}
+    \item Desenvolver GUIs com Java Swing e programação orientada a eventos.
+    \item Aplicar herança, interfaces, sobrecarga e sobreposição.
+    \item Implementar persistência de dados com serialização de objetos.
+    \item Criar testes unitários com JUnit 5.
+    \item Gerar documentação JavaDoc.
+    \item Produzir documentação escrita consolidando as decisões de design.
+\end{itemize}
+
+\section{Especificações Técnicas}
+
+\subsection{Ambiente de Desenvolvimento}
+\begin{itemize}
+    \item \textbf{Sistema Operativo}: macOS 15 (Darwin 25.0.0).
+    \item \textbf{Shell}: \texttt{/bin/zsh}, utilizado para compilação, execução, testes e geração de documentação.
+    \item \textbf{IDE / Editores}: IntelliJ IDEA e Cursor, com suporte a funcionalidades de reestruturação, inspeções e integração com VCS.
+    \item \textbf{Controlo de Versões}: Git (repositório local e integração com plataformas remotas).
+\end{itemize}
+
+\subsection{Tecnologias e Bibliotecas}
+\begin{itemize}
+    \item \textbf{Linguagem de Programação}: Java 21, permitindo explorar recursos modernos da linguagem mantendo compatibilidade retroativa.
+    \item \textbf{Biblioteca Gráfica}: Java Swing e AWT para construção da interface (componentes como \texttt{JFrame}, \texttt{JPanel}, \texttt{JTable}, \texttt{JDialog}).
+    \item \textbf{Persistência}: Serialização nativa com \texttt{ObjectOutputStream}/\texttt{ObjectInputStream}, garantindo persistência sem recurso a bases de dados relacionais ou NoSQL.
+    \item \textbf{Testes}: Framework JUnit 5, distribuída através do artefacto \texttt{junit-platform-console-standalone-1.10.2.jar}, permitindo execução em linha de comandos e integração CI.
+    \item \textbf{Documentação}: JavaDoc para produção de documentação HTML da API.
+    \item \textbf{Modelação UML}: PlantUML através da extensão PlantUML4idea do IntelliJ IDEA para criação e renderização de diagramas de classes.
+    \item \textbf{Bibliotecas Standard}: \texttt{Java.util} (coleções, \texttt{Optional}), \texttt{java.io} (streams de objetos) e \texttt{java.awt.event} (listeners).
+\end{itemize}
+
+\subsection{Práticas de Engenharia}
+\begin{itemize}
+    \item \textbf{Arquitetura em Camadas}: Separação clara entre domínio, vista e persistência.
+    \item \textbf{POO Avançada}: Utilização de herança (\texttt{Pessoa} \textrightarrow \texttt{Cliente}), abstrações (\texttt{Vendavel}), sobrecarga/sobrescrita (\texttt{Encomenda}), encapsulamento e composição (\texttt{Cliente}--\texttt{Morada}).
+    \item \textbf{Programação Orientada a Eventos}: Modelo de listeners para captar interações na GUI.
+    \item \textbf{Testes Automatizados}: Validação da lógica de negócio com JUnit e execução regular durante o desenvolvimento.
+    \item \textbf{Documentação Contínua}: Manutenção do JavaDoc e do relatório técnico (\texttt{CONTEXTO.md}) alinhados com o estado do código.
+\end{itemize}
+
+\section{Utilização}
+
+\subsection{Requisitos Prévios}
+\begin{itemize}
+    \item \textbf{Java Development Kit (JDK) 17 ou superior}: necessário para compilar e executar.
+    \item \textbf{Acesso à linha de comandos}: Terminal (macOS) ou CMD/PowerShell (Windows).
+\end{itemize}
+
+\subsection{Compilação e Execução}
+\begin{enumerate}
+    \item Navegar até ao diretório raiz do projeto (\texttt{TP-02/}).
+    \item Compilar código de produção:
+\begin{verbatim}
+javac -cp "lib/junit-platform-console-standalone-1.10.2.jar:src" -d out \
+  $(find src -name "*.java" ! -path "*/test/*")
+\end{verbatim}
+    \item Compilar classes de teste:
+\begin{verbatim}
+javac -cp "lib/junit-platform-console-standalone-1.10.2.jar:out" -d out \
+  $(find src/test -name "*.java")
+\end{verbatim}
+    \item Executar a aplicação GUI:
+\begin{verbatim}
+java -cp "out" app.Main
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Execução de Testes Unitários}
+\begin{enumerate}
+    \item Após a compilação, executar:
+\begin{verbatim}
+java -jar lib/junit-platform-console-standalone-1.10.2.jar \
+  --class-path out --scan-class-path
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Geração de Documentação JavaDoc}
+\begin{enumerate}
+    \item Na raiz do projeto:
+\begin{verbatim}
+javadoc -d doc -sourcepath src app modelo gui persistencia
+\end{verbatim}
+    \item O resultado fica em \texttt{doc/index.html}.
+\end{enumerate}
+
+\section{Estrutura da Solução Construída}
+
+\subsection{Visão Geral}
+O código encontra-se organizado por responsabilidade:
+\begin{itemize}
+    \item \textbf{Pacote \texttt{app}}: ponto de entrada \texttt{Main}.
+    \item \textbf{Pacote \texttt{modelo}}: domínio da aplicação (entidades e regras).
+    \item \textbf{Pacote \texttt{gui}}: interface Swing (janela principal e painéis).
+    \item \textbf{Pacote \texttt{persistencia}}: gestão de ficheiros para serialização.
+    \item \textbf{Pacote \texttt{test}}: testes JUnit 5.
+\end{itemize}
+
+\subsection{Detalhamento dos Ficheiros}
+\begin{itemize}[leftmargin=15pt]
+    \item \textbf{\texttt{src/app/Main.java}}: Carrega dados, inicializa \texttt{Farmacia} e arranca a GUI. Lança a aplicação na Event Dispatch Thread.
+    \item \textbf{\texttt{src/modelo/Pessoa.java}}: Classe abstrata base com nome e NIF. Obriga subclasses a implementar \texttt{toString()}.
+    \item \textbf{\texttt{src/modelo/Cliente.java}}: Extende \texttt{Pessoa}, adiciona \texttt{Morada} e serialização. Representa clientes da farmácia.
+    \item \textbf{\texttt{src/modelo/Morada.java}}: Value object com rua, cidade e código postal.
+    \item \textbf{\texttt{src/modelo/Vendavel.java}}: Interface com \texttt{getNome()} e \texttt{getPreco()}.
+    \item \textbf{\texttt{src/modelo/Produto.java}}: Implementa \texttt{Vendavel}; gere ID, preço e stock, com métodos de validação.
+    \item \textbf{\texttt{src/modelo/Encomenda.java}}: Relaciona cliente e produtos, controla estados, calcula preço total, oferece construtores sobrecarregados.
+    \item \textbf{\texttt{src/modelo/Farmacia.java}}: Núcleo da lógica; gere listas, valida operações, ajusta stock e estados.
+    \item \textbf{\texttt{src/persistencia/GestorDados.java}}: Serializa/desserializa dados para \texttt{farmacia.dat}; atualiza contadores de IDs.
+    \item \textbf{\texttt{src/gui/FarmaciaGUI.java}}: \texttt{JFrame} com \texttt{JTabbedPane}; trata encerramento com opção de guardar.
+    \item \textbf{\texttt{src/gui/PainelGestaoClientes.java}}: Tabela e formulários para CRUD de clientes, com validação de NIF (9 dígitos) e código postal (0000-000), permitindo correção de NIF apenas neste contexto.
+    \item \textbf{\texttt{src/gui/PainelGestaoProdutos.java}}: Gestão de produtos com validação de stock/preço e atualização da tabela.
+    \item \textbf{\texttt{src/gui/PainelGestaoEncomendas.java}}: Gestão completa de encomendas (seleção de cliente, seleção/pesquisa de produtos, certificação de stock, atualização de estado e sincronização com painel de produtos), apresentando o cliente apenas para consulta durante a edição e com diálogo de gestão que oferece ações de adicionar, remover e guardar alterações.
+    \item \textbf{\texttt{src/test/FarmaciaTest.java}}: Testes unitários que asseguram regras de negócio (clientes, encomendas, stock).
+    \item \textbf{\texttt{lib/junit-platform-console-standalone-1.10.2.jar}}: Dependência JUnit 5.
+    \item \textbf{\texttt{doc/}}: JavaDoc gerado.
+\end{itemize}
+
+\section{Testes e Documentação}
+
+\subsection{Testes Unitários}
+Os testes unitários foram implementados utilizando JUnit 5 e encontram-se no ficheiro \texttt{src/test/FarmaciaTest.java}. Estes testes cobrem operações críticas do sistema, incluindo:
+
+\begin{itemize}
+    \item Adição e remoção de clientes, garantindo que não são permitidos clientes duplicados (mesmo NIF).
+    \item Registo de encomendas e verificação da dedução automática de stock dos produtos envolvidos.
+    \item Remoção de encomendas e validação da reposição correta do stock.
+    \item Atualização de produtos de uma encomenda, incluindo casos de stock insuficiente.
+\end{itemize}
+
+A execução dos testes é realizada através da linha de comandos utilizando o artefacto JUnit standalone, permitindo validação contínua da lógica de negócio durante o desenvolvimento.
+
+\subsection{Documentação JavaDoc}
+A documentação da API foi gerada automaticamente utilizando JavaDoc para todos os pacotes do projeto (\texttt{app}, \texttt{modelo}, \texttt{gui}, \texttt{persistencia}). Esta documentação facilita a compreensão da estrutura do código, dos métodos disponíveis e dos relacionamentos entre classes, sendo essencial para manutenção e evolução futura do sistema.
+
+\section{Funcionalidades Implementadas}
+
+O sistema desenvolvido oferece um conjunto abrangente de funcionalidades organizadas em três áreas principais:
+
+\subsection{Gestão de Clientes}
+\begin{itemize}
+    \item Interface gráfica com tabela para visualização de todos os clientes registados.
+    \item Operações CRUD completas: criação, leitura, atualização e remoção de clientes.
+    \item Validação rigorosa de dados: NIF com exatamente 9 dígitos e código postal no formato 0000-000.
+    \item Garantia de unicidade do NIF, impedindo registos duplicados.
+    \item Possibilidade de correção de NIF durante a edição no painel de gestão de clientes.
+\end{itemize}
+
+\subsection{Gestão de Produtos}
+\begin{itemize}
+    \item Interface tabular para visualização do catálogo de produtos.
+    \item CRUD completo com validações de integridade: preço e stock não podem ser negativos.
+    \item Gestão de stock com atualização dinâmica da interface após alterações.
+    \item Sincronização automática entre painéis quando o stock é alterado através de encomendas.
+\end{itemize}
+
+\subsection{Gestão de Encomendas}
+\begin{itemize}
+    \item Registo de novas encomendas com seleção de cliente (pesquisa por NIF) e produtos (pesquisa por nome ou ID).
+    \item Validação em tempo real do stock disponível antes de confirmar a encomenda.
+    \item Edição completa de encomendas existentes, incluindo:
+    \begin{itemize}
+        \item Atualização do estado da encomenda (Em processamento, Pago, Enviado, Entregue).
+        \item Diálogo dedicado para gestão de produtos da encomenda (adicionar, remover, ajustar quantidades).
+        \item Apresentação do cliente apenas para consulta durante a edição.
+    \end{itemize}
+    \item Remoção de encomendas com reposição automática do stock dos produtos envolvidos.
+    \item Sincronização imediata entre os painéis de encomendas e produtos para refletir alterações de stock.
+\end{itemize}
+
+\subsection{Persistência e Validações}
+\begin{itemize}
+    \item Persistência automática dos dados através de serialização de objetos em \texttt{farmacia.dat}.
+    \item Diálogo de confirmação ao encerrar a aplicação, permitindo escolher se deseja guardar os dados.
+    \item Carregamento automático dos dados persistidos ao iniciar a aplicação.
+    \item Validações abrangentes: NIF único, formato de código postal, stock suficiente, valores não negativos.
+\end{itemize}
+
+\section{Diagrama de Classes}
+
+\subsection{Ferramenta Utilizada}
+O diagrama de classes foi criado utilizando a extensão \textbf{PlantUML4idea} do IntelliJ IDEA, que integra o framework PlantUML diretamente no ambiente de desenvolvimento. Esta ferramenta permite criar diagramas UML através de uma linguagem de marcação textual, facilitando a manutenção e versionamento do diagrama através do ficheiro fonte \texttt{diagrama.puml}.
+
+A extensão PlantUML4idea oferece funcionalidades de renderização em tempo real e exportação para diversos formatos de imagem, incluindo PNG, SVG e PDF. Para este projeto, o diagrama foi renderizado e exportado como imagem PNG (\texttt{diagrama.png}) a partir do ficheiro fonte PlantUML, garantindo alta qualidade e compatibilidade com o documento LaTeX.
+
+\subsection{Descrição do Diagrama}
+A Figura \ref{fig:diagrama_classes} apresenta o diagrama de classes UML que ilustra a arquitetura completa do sistema de gestão de farmácia, demonstrando a organização em pacotes (\texttt{app}, \texttt{gui}, \texttt{persistencia} e \texttt{modelo}), os relacionamentos entre classes, heranças, implementações de interfaces e composições.
+
+O diagrama evidencia a separação de responsabilidades: o pacote \texttt{modelo} contém as entidades de domínio (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Produto}, \texttt{Encomenda}, \texttt{Farmacia}), o pacote \texttt{gui} agrupa os componentes da interface gráfica (\texttt{FarmaciaGUI} e os painéis de gestão), o pacote \texttt{persistencia} centraliza a gestão de dados através de \texttt{GestorDados}, e o pacote \texttt{app} contém o ponto de entrada \texttt{Main}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{Anexos/diagrama.png}
+    \caption{Diagrama de Classes UML do Sistema de Gestão de Farmácia}
+    \label{fig:diagrama_classes}
+\end{figure}
+
+
+\section{Implementação de Funcionalidades}
+
+\subsection{Classe FarmaciaGUI}
+\begin{lstlisting}[caption={Configuração da janela principal em FarmaciaGUI.java}]
+public class FarmaciaGUI extends JFrame {
+    public FarmaciaGUI(Farmacia farmacia) {
+        setTitle("Gestão de Farmácia");
+        setSize(800, 600);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                int confirm = JOptionPane.showConfirmDialog(
+                    null,
+                    "Deseja guardar os dados antes de sair?",
+                    "Sair",
+                    JOptionPane.YES_NO_CANCEL_OPTION
+                );
+                if (confirm == JOptionPane.YES_OPTION) {
+                    GestorDados.guardarDados(
+                        farmacia.getClientes(),
+                        farmacia.getProdutos(),
+                        farmacia.getEncomendas()
+                    );
+                    dispose();
+                    System.exit(0);
+                } else if (confirm == JOptionPane.NO_OPTION) {
+                    dispose();
+                    System.exit(0);
+                }
+            }
+        });
+
+        JTabbedPane tabbedPane = new JTabbedPane();
+        PainelGestaoClientes painelClientes = new PainelGestaoClientes(farmacia);
+        PainelGestaoProdutos painelProdutos = new PainelGestaoProdutos(farmacia);
+        PainelGestaoEncomendas painelEncomendas =
+            new PainelGestaoEncomendas(farmacia, painelProdutos);
+
+        tabbedPane.addTab("Clientes", painelClientes);
+        tabbedPane.addTab("Produtos", painelProdutos);
+        tabbedPane.addTab("Encomendas", painelEncomendas);
+        add(tabbedPane);
+    }
+}
+\end{lstlisting}
+
+\subsection{Classe GestorDados}
+\begin{lstlisting}[caption={Persistência em GestorDados.java}]
+public static void guardarDados(
+        List<Cliente> clientes,
+        List<Produto> produtos,
+        List<Encomenda> encomendas) {
+    try (ObjectOutputStream oos =
+             new ObjectOutputStream(new FileOutputStream(NOME_FICHEIRO))) {
+        oos.writeObject(clientes);
+        oos.writeObject(produtos);
+        oos.writeObject(encomendas);
+    } catch (IOException e) {
+        System.err.println("Erro ao guardar os dados: " + e.getMessage());
+    }
+}
+
+@SuppressWarnings("unchecked")
+public static Object[] carregarDados() {
+    File f = new File(NOME_FICHEIRO);
+    if (!f.exists()) {
+        return null;
+    }
+    try (ObjectInputStream ois =
+             new ObjectInputStream(new FileInputStream(NOME_FICHEIRO))) {
+        List<Cliente> clientes = (List<Cliente>) ois.readObject();
+        List<Produto> produtos = (List<Produto>) ois.readObject();
+        List<Encomenda> encomendas = (List<Encomenda>) ois.readObject();
+
+        if (!produtos.isEmpty()) {
+            int maxIdProduto = produtos.stream()
+                    .mapToInt(Produto::getId).max().orElse(0);
+            Produto.setProximoId(maxIdProduto + 1);
+        }
+        if (!encomendas.isEmpty()) {
+            int maxIdEncomenda = encomendas.stream()
+                    .mapToInt(Encomenda::getId).max().orElse(0);
+            Encomenda.setProximoId(maxIdEncomenda + 1);
+        }
+        return new Object[]{clientes, produtos, encomendas};
+    } catch (IOException | ClassNotFoundException e) {
+        System.err.println("Erro ao carregar os dados: " + e.getMessage());
+        return null;
+    }
+}
+\end{lstlisting}
+
+\subsection{Classe FarmaciaTest}
+\begin{lstlisting}[caption={Exemplo de teste em FarmaciaTest.java}]
+@Test
+void testAtualizarProdutosEncomenda() {
+    Map<Produto, Integer> produtosEncomendaOriginal = new HashMap<>();
+    produtosEncomendaOriginal.put(produto1, 10);
+    farmacia.registarEncomenda(cliente, produtosEncomendaOriginal);
+
+    int idEncomenda = farmacia.getEncomendas().get(0).getId();
+    Map<Produto, Integer> produtosEncomendaNova = new HashMap<>();
+    produtosEncomendaNova.put(produto2, 15);
+
+    farmacia.atualizarProdutosEncomenda(idEncomenda, produtosEncomendaNova);
+
+    Encomenda encomendaAtualizada =
+        farmacia.acharEncomendaPorId(idEncomenda).get();
+    assertTrue(encomendaAtualizada.getProdutos().containsKey(produto2));
+    assertEquals(100, produto1.getStock());
+    assertEquals(35, produto2.getStock());
+}
+\end{lstlisting}
+
+\section{Considerações de Implementação}
+
+Durante o desenvolvimento do projeto, foram aplicados diversos princípios e técnicas de Programação Orientada a Objetos, resultando em decisões de implementação que merecem destaque:
+
+\subsection{Encapsulamento e Validações}
+O sistema utiliza extensivamente encapsulamento para proteger o estado interno das classes. Todos os atributos são privados e o acesso é controlado através de métodos públicos. Validações rigorosas garantem a consistência dos dados em todas as operações, como a verificação de que o stock nunca assume valores negativos e que os preços são sempre positivos.
+
+\subsection{Validação de Dados de Entrada}
+Foram implementadas regras de formato específicas para dados de clientes: o NIF deve conter exatamente 9 dígitos e o código postal deve seguir o padrão 0000-000. A correção do NIF é permitida apenas no contexto do painel de gestão de clientes, mantendo a integridade dos dados em outras partes do sistema.
+
+\subsection{Gestão Automática de Stock}
+O sistema implementa uma gestão inteligente do stock, deduzindo automaticamente as quantidades dos produtos quando uma encomenda é registada e repondo o stock quando uma encomenda é removida. Esta funcionalidade garante que o inventário reflete sempre o estado real dos produtos disponíveis.
+
+\subsection{Persistência e Identificadores}
+Após o carregamento dos dados persistidos, o sistema atualiza automaticamente os contadores estáticos de identificadores (\texttt{Produto} e \texttt{Encomenda}) para evitar colisões de IDs. Esta abordagem garante que novos registos sempre recebem identificadores únicos, mesmo após múltiplas sessões da aplicação.
+
+\subsection{Sincronização entre Componentes}
+Foi implementada uma sincronização eficiente entre os painéis de encomendas e produtos, garantindo que alterações de stock sejam refletidas imediatamente em todas as interfaces relevantes. Esta coordenação melhora significativamente a experiência do utilizador e previne inconsistências visuais.
+
+\section{Conclusão}
+
+O Trabalho Prático 2 alcançou com sucesso todos os objetivos propostos, resultando numa aplicação robusta e bem estruturada. A migração de uma interface de consola para uma interface gráfica baseada em Java Swing demonstrou a aplicação prática dos conceitos de programação orientada a eventos e gestão de componentes gráficos.
+
+A implementação de persistência de dados através de serialização de objetos garantiu que os dados sejam mantidos entre sessões, enquanto os testes unitários com JUnit 5 asseguram a qualidade e consistência da lógica de negócio. A documentação JavaDoc completa facilita a manutenção e compreensão do código.
+
+A organização do código em pacotes bem definidos (\texttt{app}, \texttt{modelo}, \texttt{gui}, \texttt{persistencia}, \texttt{test}) reflete uma arquitetura limpa e escalável, preparada para futuras extensões. A aplicação de princípios avançados de POO, como herança, interfaces, sobrecarga, sobreposição e composição, demonstra um domínio sólido dos conceitos fundamentais da disciplina.
+
+O conhecimento consolidado neste trabalho forma uma base sólida para desafios mais complexos em Programação Orientada a Objetos e desenvolvimento de software em geral. O projeto demonstra a capacidade de transformar requisitos funcionais numa solução técnica completa, bem documentada e testada.
+
+\clearpage
+
+\section{Referências Bibliográficas}
+
+\begin{itemize}
+    \item Schildt, Herbert. \textit{Java: A Beginner's Guide}. 6th ed., McGraw-Hill Education, 2014.
+    \item Olsson, Mikael. \textit{Java Quick Syntax Reference}. Apress, 2014.
+    \item Roberts, Eric S. \textit{The Art and Science of Java}. Addison-Wesley, 2008.
+    \item Oracle Corporation. \textit{The Java Tutorials: Creating a GUI With Swing}. Disponível em: \url{https://docs.oracle.com/javase/tutorial/uiswing/}
+    \item JUnit Team. \textit{JUnit 5 User Guide}. Disponível em: \url{https://junit.org/junit5/docs/current/user-guide/}
+    \item Oracle Corporation. \textit{Java Platform, Standard Edition Documentation}. Disponível em: \url{https://docs.oracle.com/en/java/}
+\end{itemize}
+
+\section*{Acrónimos}
+\addcontentsline{toc}{section}{Acrónimos}
+\begin{acronym}[UBI]
+    \acro{UBI}{Universidade da Beira Interior}
+    \acro{GUI}{Graphical User Interface}
+    \acro{POO}{Programação Orientada a Objetos}
+    \acro{JDK}{Java Development Kit}
+    \acro{API}{Application Programming Interface}
+    \acro{UML}{Unified Modeling Language}
+    \acro{CRUD}{Create, Read, Update, Delete}
+\end{acronym}
+
+\end{document}
+

@@ -1,11 +1,12 @@
-# notas da defesa, ficam so no computador
-guia para a defesa.md
-
-# notas locais, ficam so no computador
+# notas locais e guia da defesa, ficam so no computador
 privado/
+
+# aulas teoricas do professor, ficam so no computador
+Aulas teoricas/
 
 # compilacao
 out/
+out_test/
 doc/
 *.class
 ReparaSantos.jar
@@ -21,6 +22,9 @@ relatorio/*.toc
 relatorio/*.fls
 relatorio/*.fdb_latexmk
 relatorio/*.synctex.gz
+relatorio/*.nav
+relatorio/*.snm
+relatorio/*.vrb
 
 # ide e sistema
 .idea/
