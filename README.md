@@ -1,3 +1,5 @@
+![Universidade da Beira Interior](ubi-banner.png)
+
 # Repara Santos
 
 Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, oficina de manutenção.
