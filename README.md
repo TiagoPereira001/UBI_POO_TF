@@ -4,7 +4,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Bolota (54254) e Tiago Pereira (55019).
 
-Menu no terminal para clientes, peças e reparações. Os dados gravam em ficheiro com `ObjectOutputStream`. Ainda não há herança, testes nem jar.
+Menu no terminal para clientes, peças e reparações, e uma janela Swing muito simples na opção 9. Os dados gravam em ficheiro com `ObjectOutputStream`. O JavaDoc está nos `.java` e gera-se para `doc/`. Ainda não há herança, testes nem jar.
 
 ## Correr
 
@@ -34,12 +34,13 @@ A lista completa, incluindo parar e limpar, está em `COMANDOS.md`.
 
 ## Ficheiros
 
-- `src/Cliente.java` — nome, telemóvel numérico de 9 dígitos, NIF e morada
-- `src/Peca.java` — nome, preço e stock. `baixar` não deixa o stock negativo. `aumentar` soma ao stock. `setPreco` recusa preço zero ou negativo
-- `src/Reparacao.java` — aparelho, nome do cliente, estado e data limite (`dd-mm-aaaa`)
-- `src/Main.java` — menu, verificações do que se escreve, e a gravação. Entrada errada reabre a pergunta e escreve "Tenta outra vez."
+- `src/Cliente.java`: nome, telemóvel numérico de 9 dígitos, NIF e morada
+- `src/Peca.java`: nome, preço e stock. `baixar` não deixa o stock negativo. `aumentar` soma ao stock. `setPreco` recusa preço zero ou negativo
+- `src/Reparacao.java`: aparelho, nome do cliente, estado e data limite (`dd-mm-aaaa`)
+- `src/Main.java`: menu, verificações do que se escreve, e a gravação. Entrada errada reabre a pergunta e escreve "Tenta outra vez." Dentro de uma opção, `0` volta ao menu. A opção 9 abre a janela. A opção 0 fecha o programa e a janela.
+- `src/Janela.java`: janela Swing. As mesmas listas e as mesmas verificações. Um erro aparece numa caixa. Fechar a janela não fecha o menu.
 
-O enunciado ainda pede, e ainda não está no código: herança, classe abstrata, interface, sobrecarga, sobreposição, JavaDoc, JUnit e jar. Do tema 8 faltam o tipo de aparelho, a autorização da reparação, os técnicos, os custos e os pedidos a fornecedores. A data limite já se pergunta no menu. A interface gráfica é opcional.
+O enunciado ainda pede, e ainda não está no código: herança, classe abstrata, interface, sobrecarga, sobreposição, JUnit e jar. Do tema 8 faltam o tipo de aparelho, a autorização da reparação, os técnicos, os custos e os pedidos a fornecedores. A data limite já se pergunta no menu e na janela.
 
 ## Commits
 

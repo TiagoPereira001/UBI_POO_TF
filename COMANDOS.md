@@ -68,8 +68,11 @@ No menu, a opção `0` grava os três ficheiros e escreve "Até à próxima."
 6  listar reparações
 7  mudar estado
 8  stock e preço
+9  abrir janela
 0  sair
 ```
+
+A opção 9 abre uma janela Swing com as mesmas listas. Dá para adicionar cliente, peça e reparação, baixar ou aumentar stock, mudar o preço e mudar o estado. Um valor errado abre uma caixa com a mesma frase do menu. Fechar a janela deixa o menu aberto. A opção 0 fecha o programa e a janela.
 
 Na opção 5, depois do aparelho e do nome, a pergunta é `Precisa até quando? (data limite, dd-mm-aaaa)`. A data é dia-mês-ano, hoje ou depois. Se não servir, a pergunta abre outra vez.
 
@@ -84,7 +87,9 @@ Na opção 7, depois do número da reparação, os estados são:
 6  entregue
 ```
 
-Se a resposta não servir, a mesma pergunta abre outra vez e o programa escreve "Tenta outra vez." Não volta ao menu.
+Se a resposta não servir, a mesma pergunta abre outra vez e o programa escreve "Tenta outra vez."
+
+Dentro de uma opção, `0` ou `sair` volta ao menu e não grava o que ficou a meio. No menu principal, `0` sai do programa.
 
 Na opção 8, depois do número da peça:
 
@@ -111,6 +116,24 @@ Remove-Item -Recurse -Force out
 ```
 
 Apagar os dados gravados. Da próxima vez o menu abre vazio. No Mac é `rm -rf dados`. No PowerShell é `Remove-Item -Recurse -Force dados`.
+
+## JavaDoc
+
+Gera o HTML para a pasta `doc/`. Essa pasta não vai para o git.
+
+No Mac:
+
+```bash
+javadoc -encoding UTF-8 -private -d doc src/*.java
+```
+
+No Windows, no PowerShell:
+
+```powershell
+javadoc -encoding UTF-8 -private -d doc src\*.java
+```
+
+Abrir `doc/index.html`. Os comentários estão antes de cada classe, atributo e método, com `@param`, `@return`, `@author`, `@version` e `@since` quando fazem sentido.
 
 ## Relatório
 

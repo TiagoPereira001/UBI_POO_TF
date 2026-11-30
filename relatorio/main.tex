@@ -1,6 +1,7 @@
-\documentclass[a4paper,12pt]{article}
+\documentclass[a4paper,11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[portuguese]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{enumitem}
@@ -17,9 +18,15 @@
 \usepackage{float}
 \usepackage{caption}
 
+\newcommand{\preencher}[1]{\textcolor{red}{[A preencher: #1]}}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+
 \lstset{
     language=Java,
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily\footnotesize,
+    aboveskip=4pt,
+    belowskip=4pt,
     keywordstyle=\color{blue},
     stringstyle=\color{red},
     commentstyle=\color{green!50!black},
@@ -51,11 +58,11 @@
 % Logo da universidade
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{Anexos/UBI_LOGO.jpg}
+\includegraphics[width=0.85\textwidth]{Anexos/UBI_LOGO.jpg}
 \end{figure}
 
 % Título e autores
-\title{Relatório do Trabalho Prático - Gestão de Oficina de Manutenção}
+\title{Relatório do Trabalho Prático - Gestão de Oficina de Manutenção (Repara Santos)}
 \author{Tiago Bolota - 54254\\Tiago Pereira - 55019}
 \date{\today}
 
@@ -69,246 +76,223 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Neste relatório documentamos a primeira fase do sistema da oficina Repara Santos, tema 8 de Programação Orientada a Objetos. Fizemos uma aplicação de consola: um menu para clientes, peças e reparações, com persistência por serialização de objetos. Guardamos no cliente o nome, o telemóvel, o NIF e a morada. Não deixamos o stock ficar negativo. Escolhemos o estado da reparação numa lista. Deixamos a interface gráfica, a herança, os testes e o JavaDoc para a fase seguinte.
+Neste relatório descrevemos o sistema da oficina Repara Santos, tema 8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório, uma janela Swing simples, a gravação em ficheiro por serialização e o JavaDoc.
+
+\preencher{Resumo final com herança, classe abstrata, interface, sobrecarga, sobreposição, JUnit e .jar.}
 
 \section*{Palavras-chave e \textit{Keywords}}
-Java; Consola; Programação Orientada a Objetos; Persistência de Dados; Serialização.
+Java; CLI; Swing; GUI; Programação Orientada a Objetos; Persistência de Dados; Serialização; JUnit; Javadoc.
 
 \section{Introdução}
 \subsection{Âmbito, enquadramento e motivação}
 
-Neste documento descrevemos o trabalho prático da disciplina, aplicado à oficina Repara Santos. O cliente entrega um aparelho para reparação sob orçamento. Precisamos de controlar peças, o andamento da reparação e, mais à frente, técnicos e custos. Nesta fase o nosso objetivo é ter a consola obrigatória e os dados gravados em ficheiro, com \texttt{File} e \texttt{ObjectStreams}, sem base de dados. A interface gráfica é opcional e deixamo-la para depois.
+Neste documento descrevemos o projeto de Programação Orientada a Objetos (2026/2027) para a oficina de manutenção Repara Santos (tema 8). A aplicação gere clientes, stock de peças e reparações de aparelhos sob orçamento, com interface de consola obrigatória, janela Swing opcional na opção 9 e gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}.
 
-\section{Contextualização do Projeto}
+\section{Especificação de Requisitos}
 
-\subsection{Identificação dos Desenvolvedores}
-Somos estudantes do curso de Informática Web da \ac{UBI}, inscritos na unidade curricular de Programação Orientada a Objetos, no ano 2026/2027.
-
-\subsubsection{Desenvolvedores Envolvidos}
+\subsection{Requisitos Funcionais}
+De acordo com o tema 8 do enunciado, o sistema deve:
 \begin{itemize}
-    \item \textbf{Tiago Bolota (54254)}
-    \item \textbf{Tiago Pereira (55019)}
+    \item Registar e listar clientes com nome, telemóvel, NIF e morada, mantendo o histórico associado.
+    \item Registar e listar aparelhos entregues para reparação sob orçamento, definindo uma data de entrega tendo em conta o tipo de aparelho.
+    \item Registar a autorização do conserto pelo cliente e atribuir uma previsão de prazo.
+    \item Consultar o andamento de uma reparação por telefone.
+    \item Controlar o stock de peças (adicionar, listar, baixar sem ficar negativo, aumentar e alterar preço).
+    \item Distribuir reparações pelos técnicos de manutenção.
+    \item Calcular os custos de material (peças usadas) e de mão de obra de cada reparação.
+    \item Apoiar a emissão de pedidos de peças aos fornecedores.
 \end{itemize}
 
-\subsection{Contextualização Académica}
-Estamos a desenvolver o projeto com os seguintes objetivos:
+\subsection{Requisitos Não Funcionais}
+De acordo com a secção técnica do enunciado, o sistema deve cumprir:
 \begin{itemize}
-    \item Disponibilizamos a consola obrigatória, com um menu.
-    \item Na fase seguinte vamos aplicar herança, interface, sobrecarga e sobreposição.
-    \item Já implementamos a persistência de dados com serialização de objetos.
-    \item Vamos criar testes unitários com JUnit e gerar JavaDoc.
-    \item Escrevemos este relatório com as decisões que já tomámos.
+    \item Disponibilizar uma interface em modo texto (\ac{CLI}) obrigatória, podendo incluir uma \ac{GUI} opcional em Swing.
+    \item Guardar os dados só com serialização nativa de Java (\texttt{File} e \texttt{ObjectStreams}), sem bases de dados SQL ou NoSQL.
+    \item Compilar e correr em Java 17 (\ac{JDK} 17 ou compatível).
+    \item Demonstrar herança, classes abstratas, interfaces, sobrecarga (\textit{overloading}) e sobreposição (\textit{overriding}).
+    \item Incluir documentação JavaDoc completa, testes unitários JUnit e distribuição em ficheiro \texttt{.jar} executável.
 \end{itemize}
 
 \section{Especificações Técnicas}
 
-\subsection{Ambiente de Desenvolvimento}
-\begin{itemize}
-    \item \textbf{Sistema Operativo}: o Tiago Pereira trabalha em macOS 27.2.1. O Tiago Bolota trabalha em Windows.
-    \item \textbf{Shell}: no Mac usamos o \texttt{zsh}. No Windows usamos o PowerShell.
-    \item \textbf{Editor}: editamos no Cursor.
-    \item \textbf{Controlo de Versões}: usamos Git.
-\end{itemize}
-
 \subsection{Tecnologias e Bibliotecas}
-\begin{itemize}
-    \item \textbf{Linguagem de Programação}: Java 17. O enunciado não nos fixa a versão.
-    \item \textbf{Interface}: consola, com \texttt{Scanner}. Ainda não usamos Swing nem JavaFX.
-    \item \textbf{Persistência}: \texttt{ObjectOutputStream} e \texttt{ObjectInputStream}. Não usamos bases de dados.
-    \item \textbf{Testes e documentação}: ainda não incluímos JUnit nem JavaDoc nesta fase.
-    \item \textbf{Bibliotecas Standard}: \texttt{java.util} (as listas) e \texttt{java.io} (streams de objetos e ficheiros).
-\end{itemize}
+Usamos Java 17 (\ac{JDK} 17 ou compatível) para o código correr nos nossos computadores e nos da \ac{UBI}. A consola usa \texttt{Scanner} e a janela usa Java Swing (\texttt{JFrame}, \texttt{JPanel}, \texttt{JTextArea}, \texttt{JTextField}, \texttt{JComboBox}, \texttt{JButton} e \texttt{JOptionPane}). Para gravar usamos \texttt{File}, \texttt{FileOutputStream}, \texttt{FileInputStream}, \texttt{ObjectOutputStream} e \texttt{ObjectInputStream}. Também usamos \texttt{java.util}, \texttt{java.time} (\texttt{LocalDate}) e o JavaDoc do JDK.
+
+\preencher{Versão do JUnit usada (ficheiro em lib/) e ferramenta UML do diagrama de classes.}
 
 \subsection{Práticas de Engenharia}
-\begin{itemize}
-    \item \textbf{Quatro classes, sem pacotes}: \texttt{Cliente}, \texttt{Peca}, \texttt{Reparacao} e \texttt{Main}.
-    \item \textbf{Encapsulamento}: deixámos os atributos privados. Só mudamos o stock, o preço e o estado nos métodos próprios.
-    \item \textbf{Uma lista por ficheiro}: gravamos cada \texttt{ArrayList} à parte, para vermos pelo nome o que está no disco.
-\end{itemize}
+Deixámos todos os atributos privados nas classes \texttt{Cliente}, \texttt{Peca} e \texttt{Reparacao}. O stock, o preço e o estado só mudam nos métodos próprios que recusam valores errados. Na janela Swing usamos \textit{listeners} nos botões. Gravamos cada lista no seu ficheiro na pasta \texttt{dados/}.
+
+\preencher{Herança (Pessoa, Cliente, Tecnico), classe abstrata, interface, sobrecarga e sobreposição.}
+
+\preencher{Reuniões com a docente nas aulas práticas: datas e o que foi validado (funcionalidades, arquitetura e diagrama de classes).}
 
 \section{Utilização}
 
 \subsection{Requisitos Prévios}
-\begin{itemize}
-    \item \textbf{Java Development Kit (JDK) 17 ou compatível}: precisamos dele para compilar e executar.
-    \item \textbf{Acesso à linha de comandos}: Terminal no Mac e PowerShell no Windows, na pasta do projeto.
-\end{itemize}
+É preciso ter o \ac{JDK} 17 (ou superior) instalado e um terminal (Terminal no macOS ou PowerShell no Windows).
 
 \subsection{Compilação e Execução}
-\begin{enumerate}
-    \item Na raiz do projeto, no Mac:
+Na raiz do projeto (\texttt{UBI\_POO\_TF/}), no macOS:
 \begin{verbatim}
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 \end{verbatim}
-    No Windows, no PowerShell, a pasta cria-se com \texttt{New-Item} e a compilação usa \texttt{src\textbackslash *.java}. O \texttt{java -cp out Main} é igual. Os comandos estão em \texttt{COMANDOS.md}.
-    \item No nosso menu, a opção 0 grava e termina. Se fecharmos com Ctrl+C, o processo morre sem essa última gravação.
-\end{enumerate}
+No Windows (PowerShell), criamos a pasta com \texttt{New-Item -ItemType Directory -Force -Path out} e compilamos com \texttt{javac -encoding UTF-8 -d out src\textbackslash *.java}. A execução é igual. No menu, a opção \texttt{9} abre a janela Swing e a opção \texttt{0} grava e fecha o programa.
+
+\preencher{Comandos para gerar o .jar executável (compilado com --release 17) e correr com java -jar.}
 
 \subsection{Execução de Testes Unitários}
-Ainda não escrevemos testes JUnit. Deixamo-los para a fase seguinte.
+\preencher{Comando de terminal para compilar e correr os testes JUnit.}
 
 \subsection{Geração de Documentação JavaDoc}
-Ainda não gerámos JavaDoc. Quando o fizermos, o resultado fica na pasta \texttt{doc}.
+Na raiz do projeto (no Windows trocar \texttt{src/*.java} por \texttt{src\textbackslash *.java}):
+\begin{verbatim}
+javadoc -encoding UTF-8 -private -d doc src/*.java
+\end{verbatim}
+O HTML fica em \texttt{doc/index.html}.
 
 \section{Estrutura da Solução Construída}
 
 \subsection{Visão Geral}
-Não usamos pacotes. Pusemos tudo em \texttt{src/}.
-\begin{itemize}
-    \item \textbf{\texttt{Main}}: aqui pomos o menu, as verificações do que se escreve e a gravação.
-    \item \textbf{Cliente, Peca e Reparacao}: aqui guardamos os dados. Implementam \texttt{Serializable}.
-\end{itemize}
+Temos cinco classes na pasta \texttt{src/}: \texttt{Main} para o menu, validações e gravação; \texttt{Janela} para a interface Swing; e \texttt{Cliente}, \texttt{Peca} e \texttt{Reparacao} para os dados.
+
+A arquitetura tem três partes. A interface com o utilizador é o menu de consola em \texttt{Main} e a janela em \texttt{Janela}. Os dados ficam nos objetos \texttt{Cliente}, \texttt{Peca} e \texttt{Reparacao}, guardados em três listas. A gravação está nos métodos \texttt{gravar} e \texttt{carregar} do \texttt{Main}, que escrevem e leem os ficheiros de \texttt{dados/}. A consola e a janela trabalham sobre as mesmas listas, por isso uma peça criada na janela aparece logo no menu.
+
+\preencher{Arquitetura final com a classe abstrata Pessoa, as subclasses Cliente e Tecnico e a interface.}
 
 \subsection{Detalhamento dos Ficheiros}
 \begin{itemize}[leftmargin=15pt]
-    \item \textbf{\texttt{src/Main.java}}: temos três \texttt{ArrayList}. Lemos ao arrancar e gravamos quando os dados mudam.
-    \item \textbf{\texttt{src/Cliente.java}}: guardamos nome, telemóvel (\texttt{long} de 9 dígitos), NIF e morada.
-    \item \textbf{\texttt{src/Peca.java}}: guardamos nome, preço e quantidade. Em \texttt{baixar} não deixamos o stock negativo. Em \texttt{aumentar} somamos ao stock.
-    \item \textbf{\texttt{src/Reparacao.java}}: guardamos aparelho, nome do cliente, estado e data limite. Começamos o estado em \texttt{recebida}.
+    \item \texttt{src/Main.java}: tem o menu de consola (opções 0 a 9), as validações do que se escreve e a leitura e gravação em \texttt{dados/clientes.dat}, \texttt{dados/pecas.dat} e \texttt{dados/reparacoes.dat}.
+    \item \texttt{src/Cliente.java}: implementa \texttt{Serializable} (\texttt{serialVersionUID = 2L}) e guarda nome, telemóvel (\texttt{long} de 9 dígitos), NIF e morada.
+    \item \texttt{src/Peca.java}: implementa \texttt{Serializable} (\texttt{serialVersionUID = 1L}) e guarda nome, preço e stock. Os métodos \texttt{baixar}, \texttt{aumentar} e \texttt{setPreco} recusam valores inválidos.
+    \item \texttt{src/Reparacao.java}: implementa \texttt{Serializable} (\texttt{serialVersionUID = 1L}) e guarda aparelho, nome do cliente, estado (\texttt{ESTADOS}) e data limite (\texttt{dd-mm-aaaa}).
+    \item \texttt{src/Janela.java}: estende \texttt{JFrame}, mostra as três listas numa \texttt{JTextArea} e tem os formulários que usam as validações do \texttt{Main}.
+    \item \preencher{Novas classes: Pessoa (abstrata), Tecnico, interface, PedidoPeca, testes JUnit e .jar.}
 \end{itemize}
 
 \section{Testes e Documentação}
 
 \subsection{Testes Unitários}
-Ainda não escrevemos os testes JUnit. A lógica que vamos cobrir já está no menu: nome só com letras, telemóvel de 9 dígitos, NIF de 9 dígitos, stock que não fica negativo e estado limitado à lista.
+\preencher{Lista das classes de teste JUnit e dos casos validados (clientes, stock, estados, custos e gravação).}
 
 \subsection{Documentação JavaDoc}
-Ainda não documentámos o código com JavaDoc. Deixámos nos ficheiros comentários de localização, com as marcas \texttt{FICHEIRO}, \texttt{MENU} e \texttt{GRAVAR}.
+Escrevemos comentários \texttt{/** ... */} antes de cada classe, atributo e método, com \texttt{@author}, \texttt{@version}, \texttt{@since}, \texttt{@param} e \texttt{@return}, e gerámos o HTML em \texttt{doc/}.
 
 \section{Funcionalidades Implementadas}
 
 \subsection{Gestão de Clientes}
-\begin{itemize}
-    \item Adicionamos e listamos clientes.
-    \item Só aceitamos um nome com letras, espaços e hífen.
-    \item Guardamos o telemóvel como um número de 9 dígitos e o NIF com 9 dígitos. Não deixamos a morada vazia.
-    \item Se o nome, o telemóvel, o NIF ou a morada não servirem, voltamos a abrir a mesma pergunta e escrevemos «Tenta outra vez.»
-\end{itemize}
+Adicionamos e listamos clientes na consola e na janela Swing. Só aceitamos nomes com letras, espaços e hífen, telemóvel com 9 dígitos sem zero inicial, NIF com 9 dígitos e morada não vazia. Se um valor não servir, repetimos a pergunta; escrever \texttt{0} ou \texttt{sair} volta ao menu sem gravar.
+
+\preencher{Histórico de reparações por cliente e consulta do andamento por telefone.}
 
 \subsection{Gestão de Peças}
-\begin{itemize}
-    \item Adicionamos e listamos peças, com preço e stock.
-    \item Na mesma peça, baixamos o stock, aumentamos o stock ou mudamos o preço.
-    \item Se a quantidade a baixar deixar o stock negativo, não alteramos a quantidade. Para aumentar, a quantidade tem de ser maior que zero. O preço novo também.
-\end{itemize}
+Adicionamos e listamos peças com nome, preço e stock. Na mesma peça podemos baixar stock, aumentar stock ou mudar o preço. O método \texttt{baixar} não deixa o stock ficar negativo; \texttt{aumentar} e \texttt{setPreco} só aceitam valores acima de zero.
+
+\preencher{Desconto de peças usadas em reparações e apoio à emissão de pedidos a fornecedores.}
 
 \subsection{Gestão de Reparações}
-\begin{itemize}
-    \item Registamos o aparelho, o nome do cliente e a data limite em dia-mês-ano. A pergunta é «Precisa até quando?». O estado inicial é \texttt{recebida}.
-    \item Mudamos o estado para um de seis: recebida, em diagnóstico, à espera de peça, em reparação, pronta, entregue.
-    \item Guardamos o nome do cliente, não o objeto \texttt{Cliente}.
-\end{itemize}
+Registamos o aparelho e avaria, o nome do cliente (só aceitamos um cliente que já esteja na lista) e a data limite (\texttt{dd-mm-aaaa}, validada com \texttt{LocalDate} para hoje ou depois). A reparação começa no estado \texttt{recebida} e só muda para um dos seis estados válidos: recebida, em diagnóstico, à espera de peça, em reparação, pronta ou entregue.
+
+\preencher{Tipo de aparelho e prazo, orçamento e autorização, técnicos e custos de material e mão de obra.}
 
 \subsection{Persistência e Validações}
-\begin{itemize}
-    \item Gravamos três ficheiros em \texttt{dados/}: clientes, peças e reparações.
-    \item Lemos ao arrancar. Se o ficheiro não existir, começamos com a lista vazia.
-    \item Escrevemos depois de cada alteração que aceitamos e na opção 0.
-\end{itemize}
+Ao arrancar, o programa lê \texttt{dados/clientes.dat}, \texttt{dados/pecas.dat} e \texttt{dados/reparacoes.dat}. Se um ficheiro não existir, a lista começa vazia. Gravamos depois de cada alteração aceite e ao sair com a opção \texttt{0}. O menu e a janela Swing usam as mesmas validações.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.48\textwidth,keepaspectratio]{Anexos/captura_cliente.png}
-    \caption{Nome que recusámos e telemóvel que voltámos a pedir}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth,keepaspectratio]{Anexos/captura_stock.png}
-        \caption{Stock que não deixámos ficar negativo}
-    \end{minipage}\hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth,keepaspectratio]{Anexos/captura_estado.png}
-        \caption{Estados que mostramos na reparação}
-    \end{minipage}
-\end{figure}
+\preencher{Captura da janela Swing e capturas novas da consola.}
 
 \section{Diagrama de Classes}
 
 \subsection{Ferramenta Utilizada}
-Ainda não desenhámos o diagrama de classes. Vamos desenhá-lo quando a interface gráfica e a herança estiverem no código, para o desenho não ficar desatualizado a meio.
+\preencher{Nome da ferramenta UML usada para gerar o diagrama de classes.}
 
 \subsection{Descrição do Diagrama}
-Nesta fase o desenho seria curto: \texttt{Main} tem três listas, e \texttt{Cliente}, \texttt{Peca} e \texttt{Reparacao} só implementam \texttt{Serializable}. Ainda não temos herança nem uma interface nossa. O \texttt{Serializable} é a marca do Java para gravarmos o objeto.
+\preencher{Figura do diagrama de classes (Anexos/diagrama.png) e explicação da herança, classe abstrata e interface.}
 
 \section{Implementação de Funcionalidades}
 
-\subsection{Validação da entrada}
-\begin{lstlisting}[caption={Como voltamos a perguntar em Main.java}]
-private static void outraVez(String motivo) {
-    System.out.println(motivo + " Tenta outra vez.");
-}
-
-private static long lerTelemovel() {
-    while (true) {
-        String texto = lerTexto("Telemóvel: ");
-        if (digitosCertos(texto, 9) && texto.charAt(0) != '0') {
-            return Long.parseLong(texto);
-        }
-        outraVez("O telemóvel só pode ter 9 números.");
+\subsection{Classe Janela}
+\begin{lstlisting}[caption={Configuração da janela Swing em Janela.java}]
+public class Janela extends JFrame {
+    private JTextArea lista;
+    public Janela() {
+        super("Repara Santos");
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        lista = new JTextArea(14, 60);
+        lista.setEditable(false);
+        add(new JScrollPane(lista), BorderLayout.CENTER);
+        add(formularios(), BorderLayout.SOUTH);
+        pack();
+        setLocationRelativeTo(null);
+        atualizar();
     }
 }
 \end{lstlisting}
 
-\subsection{Gravação}
-\begin{lstlisting}[caption={Como gravamos as três listas em Main.java}]
-private static void gravar() {
+\subsection{Persistência em Main}
+\begin{lstlisting}[caption={Gravação por serialização em Main.java}]
+static void gravar() {
     new File("dados").mkdir();
     gravarUm(FICHEIRO_CLIENTES, clientes);
     gravarUm(FICHEIRO_PECAS, pecas);
     gravarUm(FICHEIRO_REPARACOES, reparacoes);
 }
-
 private static void gravarUm(String caminho, Object lista) {
-    try {
-        ObjectOutputStream out =
-            new ObjectOutputStream(new FileOutputStream(caminho));
+    try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(caminho))) {
         out.writeObject(lista);
-        out.close();
     } catch (IOException e) {
-        System.out.println("Não consegui gravar " + caminho + ".");
+        System.out.println("Nao consegui gravar " + caminho + ".");
     }
 }
 \end{lstlisting}
 
+\subsection{Testes Unitários}
+\preencher{Excerto de código de um teste JUnit representativo.}
+
 \section{Considerações de Implementação}
 
 \subsection{Encapsulamento e Validações}
-Deixámos os atributos privados. Só mudamos o stock, o preço e o estado nos métodos que também recusam o valor inválido. Verificamos o nome do cliente antes de criar o objeto.
+Deixámos os atributos privados e controlamos as alterações nos métodos das próprias classes. \preencher{Validações nos construtores, sobrecarga e sobreposição (@Override).}
 
 \subsection{Validação de Dados de Entrada}
-Exigimos 9 dígitos no telemóvel e no NIF. Guardamos o telemóvel como \texttt{long}, não como texto. Se a entrada não servir, em qualquer campo, voltamos a abrir a mesma pergunta e escrevemos «Tenta outra vez.»
+Verificamos o nome, o telemóvel (9 dígitos), o NIF (9 dígitos), os preços, o stock e a data limite (\texttt{dd-mm-aaaa}). Os métodos de verificação estão em \texttt{Main} e a \texttt{Janela} chama os mesmos. Pusemo-los num só sítio para a consola e a janela darem os mesmos erros e para não termos o mesmo código escrito duas vezes.
 
 \subsection{Gestão de Stock}
-Em \texttt{baixar} devolvemos falso e não mexemos na quantidade quando a conta ficaria negativa. Em \texttt{aumentar} somamos a quantidade pedida. No menu escrevemos o aviso e voltamos a perguntar.
+Em \texttt{Peca.baixar} devolvemos \texttt{false} se o stock ficar negativo. Em \texttt{Peca.aumentar} só somamos valores positivos. \preencher{Ligação entre peças gastas na reparação e atualização do stock.}
 
-\subsection{Persistência}
-Demos um ficheiro a cada lista. O número que mostramos no ecrã é a posição na lista mais um, não um identificador que guardamos no objeto.
+\subsection{Persistência e Identificadores}
+Gravamos uma lista por ficheiro em \texttt{dados/}. Escolhemos \texttt{ObjectOutputStream} porque o enunciado não deixa usar bases de dados e assim cada lista é gravada de uma vez com \texttt{writeObject}. Com um ficheiro por lista, cada ficheiro guarda só um tipo de objeto. Por agora o número mostrado no ecrã é a posição na lista mais um, sem identificador guardado no objeto. Abrimos os streams com \textit{try-with-resources}, por isso fecham-se sozinhos mesmo quando há uma exceção a meio da gravação ou da leitura.
+
+\subsection{Sincronização entre Componentes}
+O menu de consola e a janela Swing usam as mesmas listas em memória. \preencher{Atualização da janela quando a consola altera os dados.}
 
 \section{Conclusão}
 
-Nesta primeira fase ficamos no terminal. Já conseguimos criar clientes, peças e reparações, escolher o estado, baixar ou aumentar o stock sem o deixar negativo e voltar a ler os dados. Deixamos para as secções seguintes deste mesmo relatório a interface gráfica e o que o enunciado ainda nos exige: herança, interface, sobrecarga, sobreposição, JavaDoc, testes e jar, além dos prazos, técnicos, custos e fornecedores do tema 8.
+Já conseguimos registar e listar clientes, peças e reparações na consola e na janela Swing, mudar estados, gerir stock sem valores negativos e gravar os dados por serialização, com JavaDoc gerado.
+
+\preencher{Fecho final depois de concluir POO obrigatória, tema 8, testes JUnit e .jar.}
 
 \section{Referências Bibliográficas}
-
 \begin{itemize}
     \item Schildt, Herbert. \textit{Java: A Beginner's Guide}. 6th ed., McGraw-Hill Education, 2014.
-    \item Crocker, Paul. \textit{Trabalho Prático 2026/2027}. Programação Orientada a Objetos, Universidade da Beira Interior.
-    \item Oracle Corporation. \textit{Java Object Serialization Specification}. Documentação da plataforma Java.
+    \item Enunciado do Trabalho Prático 2026/2027, Programação Orientada a Objetos, Informática Web, UBI.
+    \item Crocker, Paul. \textit{Slides das aulas teóricas de Programação Orientada a Objetos}, UBI.
+    \item Oracle Corporation. \textit{The Java Tutorials: Creating a GUI With Swing} e \textit{Java Object Serialization Specification}. \url{https://docs.oracle.com/en/java/}
+    \item \preencher{Referência da documentação do JUnit.}
 \end{itemize}
 
 \section*{Acrónimos}
 \addcontentsline{toc}{section}{Acrónimos}
-\begin{acronym}[JDK]
+\begin{acronym}[CRUD]
     \acro{UBI}{Universidade da Beira Interior}
+    \acro{CLI}{Command-Line Interface}
+    \acro{GUI}{Graphical User Interface}
     \acro{POO}{Programação Orientada a Objetos}
     \acro{JDK}{Java Development Kit}
-    \acro{CLI}{Command Line Interface}
+    \acro{API}{Application Programming Interface}
+    \acro{UML}{Unified Modeling Language}
+    \acro{CRUD}{Create, Read, Update, Delete}
 \end{acronym}
 
 \end{document}
