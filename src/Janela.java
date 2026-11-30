@@ -160,7 +160,8 @@ public class Janela extends JFrame {
         setContentPane(separadores);
         setPreferredSize(new Dimension(1240, 690));
         pack();
-        setMinimumSize(new Dimension(1080, 620));
+        // mínimo mais baixo para caber em ecrãs pequenos; o layout redimensiona com a janela
+        setMinimumSize(new Dimension(900, 560));
         setLocationRelativeTo(null);
         atualizarListas();
     }

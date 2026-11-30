@@ -13,13 +13,13 @@ Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (o
 No GitHub (e no ZIP de entrega) ficam só:
 
 - `src/`: código-fonte Java (9 classes)
-- `test/`: testes unitários JUnit 4 (5 classes de teste)
+- `test/`: testes unitários JUnit 4 (6 classes de teste)
 - `lib/`: bibliotecas JUnit 4 (`junit-4.13.1.jar` e `hamcrest-core-1.3.jar`)
 - `relatorio/`: relatório (`main.tex` e `main.pdf`), apresentação (`apresentacao.tex` / `.pdf`), imagens e exemplo do ano passado
 - `enunciado/`: enunciado da disciplina
 - `README.md`, `COMANDOS.md`, `MANIFEST.MF`, `.gitignore`
 
-Gerados localmente e ignorados no git: `dados/`, `out/`, `out_test/`, `doc/`, `ReparaSantos.jar`, `privado/`, `Aulas teoricas/`.
+Só no computador (ignorados no git): `privado/` (guia da defesa, aulas teóricas, notas), `dados/`, `out/`, `out_test/`, `doc/`, `ReparaSantos.jar`, `.idea/`.
 
 ## Correr
 
