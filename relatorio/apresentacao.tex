@@ -46,7 +46,7 @@
   \vfill
   {\small Programação Orientada a Objetos · 2026/2027\par}
   \vfill
-  {\color{ubi}\small 1/11\par}
+  {\color{ubi}\small 1/13\par}
 \end{frame}
 
 % 2 — problema
@@ -56,9 +56,9 @@
       Na Repara Santos, recebemos aparelhos para reparação sob orçamento.
       \vspace{.45cm}
       \begin{itemize}
-        \item Registamos o aparelho e a data de entrega.
-        \item Depois da autorização, comunicamos o prazo previsto.
-        \item Registamos o estado para consulta por telefone.
+        \item Registamos o aparelho, o tipo e a data de entrega.
+        \item Depois da autorização, calculamos o prazo previsto.
+        \item Guardamos o estado para consulta por telefone.
       \end{itemize}
     \column{.37\textwidth}
       \begin{center}
@@ -70,56 +70,73 @@
 \end{frame}
 
 % 3 — requisitos
-\begin{frame}{O que o sistema tem de tratar}
+\begin{frame}{Especificação de requisitos}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
       \begin{itemize}
-        \item Registamos clientes, aparelhos e reparações.
-        \item Consultamos estados e reparações por telefone.
-        \item Definimos orçamento, autorização e prazo previsto.
+        \item Clientes, aparelhos, tipos e reparações.
+        \item Consulta de andamento e histórico por telefone.
+        \item Orçamento, autorização e previsão de prazo.
       \end{itemize}
     \column{.48\textwidth}
       \begin{itemize}
-        \item Atribuímos técnicos ao serviço.
-        \item Controlamos stock e calculamos custos de material e mão de obra.
-        \item Pedimos peças aos fornecedores.
+        \item Distribuição de serviço pelos técnicos.
+        \item Stock de peças e custos de material + mão de obra.
+        \item Pedidos de peças aos fornecedores.
       \end{itemize}
   \end{columns}
   \vfill
-  \small\color{ubi}Consola obrigatória · GUI opcional · ficheiros com ObjectStreams · testes JUnit · JAR executável
+  \small\color{ubi}CLI obrigatória · GUI Swing opcional · File + ObjectStreams · POO obrigatória · JavaDoc · JUnit 4 · JAR executável
 \end{frame}
 
-% 4 — arquitetura
-\begin{frame}{Organização da aplicação}
+% 4 — arquitetura e decisões
+\begin{frame}{Organização da aplicação e decisões}
   \centering
-  \begin{tikzpicture}[font=\small, node distance=.7cm, box/.style={draw=ubi,thick,minimum height=1.05cm,align=center,inner sep=8pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
-    \node[box,minimum width=4cm] (cli) {Consola\\menu e validações};
-    \node[box,minimum width=4cm,right=2.2cm of cli] (gui) {Janela Swing\\interface opcional};
-    \node[box,minimum width=5.4cm,below=1.0cm of cli,xshift=3.1cm] (dados) {Classes de dados\\Pessoa · Cliente · Técnico · Peça · Reparação · PedidoPeça};
-    \node[box,minimum width=5.4cm,below=1.0cm of dados] (ficheiros) {Ficheiros locais\\ObjectInputStream · ObjectOutputStream};
+  \begin{tikzpicture}[font=\small, node distance=.55cm, box/.style={draw=ubi,thick,minimum height=0.95cm,align=center,inner sep=7pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
+    \node[box,minimum width=4cm] (cli) {Consola (\texttt{Main})\\menu 0--13 e validações};
+    \node[box,minimum width=4cm,right=2.0cm of cli] (gui) {Janela Swing (\texttt{Janela})\\interface opcional};
+    \node[box,minimum width=5.6cm,below=0.8cm of cli,xshift=3.0cm] (dados) {Classes de dados\\Pessoa · Cliente · Técnico · Peça · Reparação · PedidoPeça};
+    \node[box,minimum width=5.6cm,below=0.8cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream · ObjectOutputStream};
     \draw[arr] (cli) -- (dados);
     \draw[arr] (gui) -- (dados);
     \draw[arr] (dados) -- (ficheiros);
   \end{tikzpicture}
   \vfill
-  \small Mantemos a solução em classes simples, sem base de dados.
+  \small Decisões: 9 classes simples sem base de dados; validações num só sítio (\texttt{Main.erro*}); 1 ficheiro por lista.
 \end{frame}
 
-% 5 — UML
+% 5 — consola e janela Swing
+\begin{frame}{Consola (menu 0 a 13) e janela Swing}
+  \begin{columns}[T,onlytextwidth]
+    \column{.52\textwidth}
+      \small
+      \textbf{Clientes:} 1 adicionar · 2 listar · 3 consultar por telemóvel\par\vspace{.15cm}
+      \textbf{Reparações:} 4 receber · 5 listar · 6 gerir (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 peça, 6 horas, 7 estado, 8 custo, 0 voltar)\par\vspace{.15cm}
+      \textbf{Técnicos:} 7 adicionar · 8 listar (com reparações em curso)\par\vspace{.15cm}
+      \textbf{Peças e fornecedores:} 9 adicionar · 10 listar · 11 stock/preço · 12 pedidos\par\vspace{.15cm}
+      \textbf{Outros:} 13 abrir janela Swing · 0 sair (submenus ficam abertos até 0)
+    \column{.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,keepaspectratio]{imagens/captura_janela_reparacoes.png}\par
+      \scriptsize Separador Reparações da janela
+  \end{columns}
+\end{frame}
+
+% 6 — UML
 \begin{frame}{Desenho das classes}
   \centering
   \includegraphics[width=.96\textwidth,height=.82\textheight,keepaspectratio]{imagens/diagrama_classes.png}
 \end{frame}
 
-% 6 — herança
-\begin{frame}[fragile]{Isto é uma classe abstrata}
+% 7 — herança e classe abstrata
+\begin{frame}[fragile]{Herança e classe abstrata}
   \begin{columns}[T,onlytextwidth]
     \column{.38\textwidth}
       \begin{itemize}
-        \item Reunimos nome e telefone na superclasse \texttt{Pessoa}.
-        \item Declaramos \texttt{getTipo()} como abstrato em \texttt{Pessoa}.
-        \item Derivamos \texttt{Cliente} e \texttt{Tecnico} de \texttt{Pessoa}.
-        \item Não dá para fazer \texttt{new Pessoa(...)}.
+        \item Reunimos nome e telefone em \texttt{Pessoa}.
+        \item \texttt{getTipo()} é abstrato em \texttt{Pessoa}.
+        \item \texttt{Cliente} e \texttt{Tecnico} fazem \texttt{extends Pessoa}.
+        \item \texttt{Main.mostrar(Pessoa)} usa ligação dinâmica.
       \end{itemize}
     \column{.59\textwidth}
 \begin{lstlisting}[style=java]
@@ -143,7 +160,7 @@ public class Cliente extends Pessoa {
   \end{columns}
 \end{frame}
 
-% 7 — interface
+% 8 — interface
 \begin{frame}[fragile]{Uma interface para calcular custos}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
@@ -162,12 +179,12 @@ public interface Custeavel {
   \texttt{class Reparacao implements Serializable, Custeavel} · \texttt{class PedidoPeca implements Serializable, Custeavel}
 \end{frame}
 
-% 8 — overloading e overriding
+% 9 — overloading e overriding
 \begin{frame}[fragile]{Sobrecarga e sobreposição}
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
       \textbf{Sobrecarga}\par
-      Usamos construtores e métodos com parâmetros diferentes para operações relacionadas.
+      Construtores e métodos com parâmetros diferentes na mesma classe.
 \begin{lstlisting}[style=java]
 Cliente(String nome, long telefone,
         String nif, String morada)
@@ -180,7 +197,7 @@ public boolean usarPeca(Peca p, int quantidade)
 \end{lstlisting}
     \column{.49\textwidth}
       \textbf{Sobreposição}\par
-      Redefinimos o tipo nas subclasses e calculamos o custo em cada classe.
+      Redefinimos \texttt{getTipo()}, \texttt{toString()} e \texttt{custo()} com \texttt{@Override}.
 \begin{lstlisting}[style=java]
 // em Tecnico
 @Override
@@ -194,9 +211,9 @@ public double custo() {
   \end{columns}
 \end{frame}
 
-% 9 — persistência
-\begin{frame}[fragile]{Persistência com ObjectStreams}
-  Guardamos as listas em ficheiros e libertamos os streams ao terminar a operação.
+% 10 — persistência
+\begin{frame}[fragile]{Persistência com File e ObjectStreams}
+  Guardamos as 5 listas em ficheiros \texttt{.dat} e fechamos os streams com \textit{try-with-resources}.
 \begin{lstlisting}[style=java]
 try (ObjectOutputStream out =
         new ObjectOutputStream(new FileOutputStream(caminho))) {
@@ -206,52 +223,68 @@ try (ObjectOutputStream out =
 }
 \end{lstlisting}
   \vfill
-  \small\color{ubi}Ficheiros · serialização · sem base de dados
+  \small\color{ubi}dados/clientes.dat · pecas.dat · reparacoes.dat · tecnicos.dat · pedidos.dat (sem SQL/NoSQL)
 \end{frame}
 
-% 10 — testes e distribuição
-\begin{frame}[fragile]{Testes e distribuição}
+% 11 — testes, JavaDoc e JAR
+\begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
     \column{.55\textwidth}
-      \textbf{JUnit 4}\par
-      Verificamos regras de stock, custos, estados, herança e validações.
+      \textbf{JUnit 4} (\texttt{test/}, \texttt{lib/})\par
 \begin{lstlisting}[style=java]
 @Test
-public void testLigacaoDinamicaGetTipo() {
-    Pessoa p1 = new Cliente("Ana Silva",
+public void testGetTipoDeClienteComReferenciaPessoa() {
+    Pessoa p = new Cliente("Ana Silva",
         912345678L, "123456789", "Rua da UBI 10");
-    Pessoa p2 = new Tecnico("Rui Costa",
-        934567890L, "Eletrónica", 15.0);
-    assertEquals("Cliente", p1.getTipo());
-    assertEquals("Técnico", p2.getTipo());
+    assertEquals("Cliente", p.getTipo());
+    assertEquals("Ana Silva", p.getNome());
 }
 \end{lstlisting}
-      \small 13 testes em 5 classes: \texttt{OK (13 tests)}
+      \small 24 testes em 5 classes: \texttt{OK (24 tests)}
     \column{.42\textwidth}
-      \textbf{JAR executável}\par
-      Indicamos \texttt{Main} como ponto de entrada e distribuímos a aplicação num único ficheiro.
+      \textbf{JavaDoc e JAR executável}\par
+      \small\texttt{javadoc -private -d doc src/*.java} (0 avisos).
 \begin{lstlisting}[style=java]
 Main-Class: Main
 \end{lstlisting}
 \begin{lstlisting}[style=java,language={}]
+javac --release 17 -d out src/*.java
 jar cfm ReparaSantos.jar MANIFEST.MF -C out .
 java -jar ReparaSantos.jar
 \end{lstlisting}
   \end{columns}
-  \vfill
-  \small Apresentaremos os resultados dos testes e a criação do JAR na demonstração.
 \end{frame}
 
-% 11 — demonstração
+% 12 — tabela enunciado -> código
+\begin{frame}{O que o enunciado pede e onde está}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{ll}
+    \textbf{Requisito do enunciado} & \textbf{Onde está no código / projeto} \\ \hline
+    CLI obrigatória + GUI Swing opcional & \texttt{Main.java} (opções 0--13) · \texttt{Janela.java} (opção 13) \\
+    Persistência só com File e ObjectStreams & \texttt{Main.gravar/carregar} (\textit{try-with-resources}) · \texttt{dados/*.dat} \\
+    Herança e classe abstrata & \texttt{Pessoa} (abstrata): \texttt{Cliente}, \texttt{Tecnico} \\
+    Interface (com método \texttt{default}) & \texttt{Custeavel}: \texttt{Reparacao}, \texttt{PedidoPeca} \\
+    Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca} · \texttt{@Override} \\
+    Orçamento, autorização e prazo previsto & \texttt{Reparacao.definirOrcamento}, \texttt{autorizar}, \texttt{recusar} (opção 6) \\
+    Consulta por telefone e histórico & \texttt{Main} opção 3 (procura por telemóvel) \\
+    Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{Reparacao.custo()}, \texttt{PedidoPeca} (opções 7--12) \\
+    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) · \texttt{test/} (24 testes) · \texttt{ReparaSantos.jar} · relatório \\
+  \end{tabular}
+\end{frame}
+
+% 13 — demonstração
 \begin{frame}{Demonstração e perguntas}
   \begin{columns}[T,onlytextwidth]
-    \column{.60\textwidth}
+    \column{.62\textwidth}
       \begin{enumerate}
-        \item Registamos uma reparação e definimos o orçamento.
-        \item Atribuímos técnico e registamos peças e horas.
-        \item Consultamos o estado e o custo do serviço.
+        \item Corremos os 24 testes JUnit e abrimos o \texttt{ReparaSantos.jar}.
+        \item Criamos cliente, técnico, peça e recebemos um aparelho.
+        \item Fazemos orçamento, autorização, peças, horas, custo e consulta por telefone.
+        \item Abrimos a janela Swing e fechamos para provar a gravação.
       \end{enumerate}
-    \column{.34\textwidth}
+    \column{.32\textwidth}
       \vspace{.5cm}{\color{ubi}\Large\bfseries Perguntas?}
   \end{columns}
 \end{frame}

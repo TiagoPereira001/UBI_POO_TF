@@ -84,27 +84,34 @@ No menu, a opção `0` grava os cinco ficheiros, fecha a janela Swing (se estive
 
 `Ctrl+C` mata o processo. O que já tinha sido gravado depois de cada alteração fica no disco. A gravação do sair não chega a correr.
 
-## Menu (opções 0 a 14)
+## Menu (opções 0 a 13, por grupos)
 
 ```text
-1   adicionar cliente
-2   listar clientes
-3   adicionar peça
-4   listar peças
-5   adicionar reparação (pede também o tipo de aparelho)
-6   listar reparações
-7   mudar estado de uma reparação
-8   stock e preço de uma peça
-9   abrir janela Swing
-10  adicionar técnico
-11  listar técnicos
-12  gerir uma reparação (orçamento, autorizar, recusar, técnico, usar peça, horas, custo)
-13  consultar reparações por telemóvel
-14  pedidos a fornecedores (novo pedido, listar, receber pedido)
+Clientes:
+  1   adicionar cliente
+  2   listar clientes
+  3   consultar reparações por telemóvel
+
+Reparações:
+  4   receber aparelho
+  5   listar reparações
+  6   gerir uma reparação (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver custo, 0 voltar)
+
+Técnicos:
+  7   adicionar técnico
+  8   listar técnicos (com reparações em curso)
+
+Peças e fornecedores:
+  9   adicionar peça
+  10  listar peças
+  11  stock e preço de uma peça
+  12  pedidos a fornecedores (novo pedido, listar, receber pedido)
+
+13  abrir janela Swing
 0   sair
 ```
 
-Dentro de qualquer opção, `0` ou `sair` volta ao menu sem gravar o que ficou a meio.
+Os submenus ficam abertos até escrever `0` (voltar). Dentro de qualquer pergunta, `0` ou `sair` cancela sem gravar o que ficou a meio.
 
 ## Limpar
 

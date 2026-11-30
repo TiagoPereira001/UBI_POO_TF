@@ -6,7 +6,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Bolota (54254) e Tiago Pereira (55019).
 
-Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14), janela Swing opcional na opção 9, gravação em ficheiro com `File` e `ObjectStreams`, testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
+Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 13 por grupos), janela Swing opcional na opção 13, gravação em ficheiro com `File` e `ObjectStreams`, 24 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
 
 ## Estrutura das pastas
 
@@ -55,22 +55,30 @@ java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit
 
 Ao arrancar, o programa lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/reparacoes.dat`, `dados/tecnicos.dat` e `dados/pedidos.dat`. A lista completa de comandos (limpar, JavaDoc, LaTeX) está em `COMANDOS.md`.
 
-## Menu (0 a 14)
+## Menu (0 a 13, por grupos)
 
+Clientes:
 1. Adicionar cliente
 2. Listar clientes
-3. Adicionar peça
-4. Listar peças
-5. Adicionar reparação (com tipo de aparelho)
-6. Listar reparações
-7. Mudar estado de uma reparação
-8. Stock e preço de uma peça
-9. Abrir janela Swing
-10. Adicionar técnico
-11. Listar técnicos
-12. Gerir uma reparação (orçamento, autorizar, recusar, atribuir técnico, usar peça, registar horas, ver custo)
-13. Consultar reparações por telemóvel
-14. Pedidos a fornecedores (novo pedido, listar pedidos, receber pedido)
+3. Consultar reparações por telemóvel
+
+Reparações:
+4. Receber aparelho
+5. Listar reparações
+6. Gerir uma reparação (submenu aberto até 0: 1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver custo, 0 voltar)
+
+Técnicos:
+7. Adicionar técnico
+8. Listar técnicos (com reparações em curso)
+
+Peças e fornecedores:
+9. Adicionar peça
+10. Listar peças
+11. Stock e preço de uma peça
+12. Pedidos a fornecedores (novo pedido, listar, receber pedido)
+
+Outros:
+13. Abrir janela Swing
 0. Sair
 
 ## Classes em `src/`
@@ -82,15 +90,13 @@ Ao arrancar, o programa lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/repa
 - `src/Reparacao.java`: implementa `Serializable` e `Custeavel`; gere aparelho, tipo, estado, data limite, orçamento, autorização, data prevista, técnico, peças usadas, horas e custo total; sobrecarga nos construtores e em `usarPeca`
 - `src/PedidoPeca.java`: implementa `Serializable` e `Custeavel`; gere pedidos a fornecedores e `receber(Peca)` aumenta o stock
 - `src/Peca.java`: nome, preço e stock; `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
-- `src/Main.java`: menu 0 a 14, método `mostrar(Pessoa)` (ligação dinâmica), validações `erro*` e gravação com `try-with-resources`
-- `src/Janela.java`: janela Swing opcional ligada às listas e validações do `Main`
+- `src/Main.java`: menu 0 a 13 por grupos, método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
+- `src/Janela.java`: janela Swing opcional aberta na opção 13, com quatro separadores pela ordem do menu (Clientes, Reparações, Técnicos, Peças e fornecedores); usa as mesmas validações do `Main` e volta a ler as listas quando se muda de separador
 
 ## O que ainda falta
 
 - Reuniões de validação com a docente nas aulas práticas (funcionalidades, arquitetura e diagrama de classes).
-- Capturas de ecrã novas da consola e da janela Swing para o relatório.
 - Confirmar com o docente se as estatísticas gerais do enunciado também entram no tema 8.
-- Atualização automática da janela Swing quando alteramos dados pela consola.
 
 ## Commits
 

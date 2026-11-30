@@ -76,7 +76,7 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Neste relatório descrevemos o sistema da oficina Repara Santos, tema 8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório (opções 0 a 14), uma janela Swing simples na opção 9, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 13 testes unitários em JUnit 4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
+Neste relatório descrevemos o sistema da oficina Repara Santos, tema 8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório (opções 0 a 13 por grupos), uma janela Swing opcional na opção 13, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 24 testes unitários em JUnit 4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
 
 \section*{Palavras-chave e \textit{Keywords}}
 Java; CLI; Swing; GUI; Programação Orientada a Objetos; Persistência de Dados; Serialização; JUnit; Javadoc.
@@ -134,7 +134,7 @@ javac --release 17 -encoding UTF-8 -d out src/*.java
 jar cfm ReparaSantos.jar MANIFEST.MF -C out .
 java -jar ReparaSantos.jar
 \end{verbatim}
-Também podemos correr direto com \texttt{java -cp out Main}. O \texttt{MANIFEST.MF} tem \texttt{Main-Class: Main}. No menu, a opção \texttt{9} abre a janela Swing e a opção \texttt{0} grava os cinco ficheiros e fecha o programa.
+Também podemos correr direto com \texttt{java -cp out Main}. O \texttt{MANIFEST.MF} tem \texttt{Main-Class: Main}. No menu, a opção \texttt{13} abre a janela Swing e a opção \texttt{0} grava os cinco ficheiros e fecha o programa.
 
 \subsection{Execução de Testes Unitários}
 No macOS (no Windows usar \texttt{;} em vez de \texttt{:} no classpath):
@@ -168,21 +168,21 @@ A arquitetura tem três partes. A interface com o utilizador é o menu de consol
     \item \texttt{src/Peca.java}: serializável; guarda nome, preço e stock, com \texttt{baixar}, \texttt{aumentar} e \texttt{setPreco}.
     \item \texttt{src/Reparacao.java}: implementa \texttt{Serializable} e \texttt{Custeavel} (\texttt{serialVersionUID = 2L}); guarda aparelho, tipo, cliente, estado, data limite, orçamento, autorização, data prevista, técnico, horas, peças usadas e custo. Tem construtores e \texttt{usarPeca} sobrecarregados.
     \item \texttt{src/PedidoPeca.java}: implementa \texttt{Serializable} e \texttt{Custeavel}; guarda pedido a fornecedor e \texttt{receber(Peca)} aumenta o stock uma só vez.
-    \item \texttt{src/Main.java}: menu 0 a 14, \texttt{mostrar(Pessoa)} (ligação dinâmica), validações \texttt{erro*} e gravação das cinco listas em \texttt{dados/}.
-    \item \texttt{src/Janela.java}: estende \texttt{JFrame}, mostra as listas numa \texttt{JTextArea} e usa as validações do \texttt{Main}.
-    \item \texttt{test/*.java}, \texttt{lib/*.jar}, \texttt{MANIFEST.MF} e \texttt{ReparaSantos.jar}: testes JUnit 4 e empacotamento executável.
+    \item \texttt{src/Main.java}: menu 0 a 13 por grupos (com submenus abertos até 0), \texttt{mostrar(Pessoa)} (ligação dinâmica), \texttt{reparacoesEmCurso(Tecnico)}, validações \texttt{erro*} e gravação das cinco listas em \texttt{dados/}.
+    \item \texttt{src/Janela.java}: janela Swing opcional aberta na opção 13.
+    \item \texttt{test/*.java}, \texttt{lib/*.jar}, \texttt{MANIFEST.MF} e \texttt{ReparaSantos.jar}: 24 testes JUnit 4 e empacotamento executável.
 \end{itemize}
 
 \section{Testes e Documentação}
 
 \subsection{Testes Unitários}
-Escrevemos 13 testes unitários em JUnit 4 divididos por cinco classes em \texttt{test/}, todos a passar (\texttt{OK (13 tests)}):
+Escrevemos 24 testes unitários em JUnit 4 divididos por cinco classes em \texttt{test/}, cada método a testar uma só ideia, todos a passar (\texttt{OK (24 tests)}):
 \begin{itemize}
-    \item \texttt{PecaTest}: \texttt{baixar} não deixa stock negativo; \texttt{aumentar} e \texttt{setPreco} recusam valores menores ou iguais a zero.
-    \item \texttt{PessoaTest}: ligação dinâmica de \texttt{getTipo()} em referências \texttt{Pessoa} e construtor de cópia de \texttt{Cliente}.
-    \item \texttt{ReparacaoTest}: estado inicial \texttt{recebida}, validação de estados, \texttt{autorizar} sem orçamento devolve \texttt{false}, \texttt{usarPeca(p)} e \texttt{usarPeca(p, 2)} baixam stock e somam a \texttt{custo()}.
-    \item \texttt{PedidoPecaTest}: cálculo de \texttt{custo()} e \texttt{receber(Peca)} aumenta stock sem deixar receber duas vezes.
-    \item \texttt{ValidacoesTest}: \texttt{Main.erroNif}, \texttt{Main.erroTelemovel} e \texttt{Main.erroData} (data válida, passada e formato errado).
+    \item \texttt{PecaTest} (6 testes): \texttt{baixar} válido e proteção de stock negativo; \texttt{aumentar} e \texttt{setPreco} válidos e recusa de valores menores ou iguais a zero.
+    \item \texttt{PessoaTest} (3 testes): ligação dinâmica de \texttt{getTipo()} para \texttt{Cliente} e \texttt{Tecnico} em referências \texttt{Pessoa}, e construtor de cópia de \texttt{Cliente}.
+    \item \texttt{ReparacaoTest} (7 testes): estado inicial \texttt{recebida}, validação de estados, \texttt{autorizar} com e sem orçamento, sobrecarga de \texttt{usarPeca}, \texttt{custo()} total e \texttt{Main.reparacoesEmCurso(Tecnico)}.
+    \item \texttt{PedidoPecaTest} (3 testes): cálculo de \texttt{custo()}, \texttt{receber(Peca)} aumenta stock e recusa receber duas vezes.
+    \item \texttt{ValidacoesTest} (5 testes): \texttt{Main.erroNif}, \texttt{Main.erroTelemovel} e \texttt{Main.erroData} (data futura, data passada e formato errado).
 \end{itemize}
 
 \subsection{Documentação JavaDoc}
@@ -191,20 +191,27 @@ Escrevemos comentários \texttt{/** ... */} antes de cada classe, atributo e mé
 \section{Funcionalidades Implementadas}
 
 \subsection{Gestão de Clientes e Técnicos}
-Adicionamos e listamos clientes (opções 1--2 e Swing) e técnicos (opções 10--11) através de \texttt{Main.mostrar(Pessoa)}. Validamos nome (letras, espaços e hífen), telemóvel (9 dígitos sem zero inicial), NIF (9 dígitos), morada, especialidade e preço por hora. A opção 13 consulta as reparações de um cliente pelo telemóvel (consulta por telefone e histórico).
+Adicionamos e listamos clientes (opções 1--2) e técnicos (opções 7--8, mostrando o número de reparações em curso com \texttt{Main.reparacoesEmCurso}) através de \texttt{Main.mostrar(Pessoa)}. Validamos nome (letras, espaços e hífen), telemóvel (9 dígitos sem zero inicial), NIF (9 dígitos), morada, especialidade e preço por hora. A opção 3 consulta as reparações de um cliente pelo telemóvel (consulta por telefone e histórico).
 
 \subsection{Gestão de Peças e Pedidos a Fornecedores}
-Adicionamos, listamos e alteramos peças (opções 3--4 e 8, e Swing), sem deixar o stock negativo. Na opção 14 criamos pedidos de peças a fornecedores (\texttt{PedidoPeca}), listamos os pedidos e recebemos entregas, aumentando o stock da peça correspondente.
+Adicionamos, listamos e alteramos peças (opções 9--11), sem deixar o stock negativo. Na opção 12 gerimos pedidos de peças a fornecedores (\texttt{PedidoPeca}): criar pedido, listar pedidos e receber entregas para aumentar o stock.
 
 \subsection{Gestão de Reparações}
-Registamos aparelho, tipo de aparelho, cliente e data limite (\texttt{dd-mm-aaaa}, validada com \texttt{LocalDate} para hoje ou depois) na opção 5, e mudamos o estado entre seis valores válidos na opção 7. Na opção 12 gerimos cada reparação: definir orçamento, autorizar (calculando a data prevista com \texttt{LocalDate.plusDays}), recusar, atribuir técnico, usar peças do stock, registar horas e ver o custo total (material + mão de obra).
+Na opção 4 recebemos um aparelho (descrição, tipo de aparelho, cliente e data limite em \texttt{dd-mm-aaaa}, validada com \texttt{LocalDate} para hoje ou depois) e na opção 5 listamos as reparações. Na opção 6 gerimos a reparação num submenu que fica aberto até \texttt{0}: definir orçamento (1), autorizar com dias previstos (2), recusar (3), atribuir técnico (4), usar peças do stock (5), registar horas (6), mudar estado (7) e ver o custo total (8).
 
 \preencher{Estatísticas gerais do enunciado, caso o docente confirme que também entram no tema 8.}
 
 \subsection{Persistência e Validações}
 Ao arrancar, o programa lê \texttt{clientes.dat}, \texttt{pecas.dat}, \texttt{reparacoes.dat}, \texttt{tecnicos.dat} e \texttt{pedidos.dat} em \texttt{dados/}. Grava depois de cada alteração aceite e ao sair com \texttt{0}. O menu e a janela Swing partilham as validações \texttt{erro*}.
 
-\preencher{Captura da janela Swing e capturas novas da consola.}
+A janela Swing (opção 13) tem quatro separadores pela mesma ordem do menu: Clientes, Reparações, Técnicos e Peças e fornecedores. Na Figura~\ref{fig:janela} está o separador das reparações, com um passo do processo em cada linha.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth,keepaspectratio]{imagens/captura_janela_reparacoes.png}
+    \caption{Separador Reparações da janela Swing}
+    \label{fig:janela}
+\end{figure}
 
 \section{Diagrama de Classes}
 
@@ -271,11 +278,10 @@ private static void gravarUm(String caminho, Object lista) {
 \subsection{Testes Unitários (PessoaTest)}
 \begin{lstlisting}[caption={Teste de ligação dinâmica em test/PessoaTest.java}]
 @Test
-public void testLigacaoDinamicaGetTipo() {
-    Pessoa p1 = new Cliente("Ana Silva", 912345678L, "123456789", "Rua da UBI 10");
-    Pessoa p2 = new Tecnico("Rui Costa", 934567890L, "Eletronica", 15.0);
-    assertEquals("Cliente", p1.getTipo());
-    assertEquals("Tecnico", p2.getTipo());
+public void testGetTipoDeClienteComReferenciaPessoa() {
+    Pessoa p = new Cliente("Ana Silva", 912345678L, "123456789", "Rua da UBI 10");
+    assertEquals("Cliente", p.getTipo());
+    assertEquals("Ana Silva", p.getNome());
 }
 \end{lstlisting}
 
@@ -294,11 +300,11 @@ Em \texttt{Peca.baixar} devolvemos \texttt{false} se o stock ficar negativo. Em 
 Gravamos uma lista por ficheiro em \texttt{dados/}. Escolhemos \texttt{ObjectOutputStream} porque o enunciado não deixa usar bases de dados e assim cada lista é gravada de uma vez com \texttt{writeObject}. Com um ficheiro por lista, cada ficheiro guarda só um tipo de objeto. O número mostrado no ecrã é a posição na lista mais um. Abrimos os streams com \textit{try-with-resources}, por isso fecham-se sozinhos mesmo quando há uma exceção a meio da gravação ou da leitura.
 
 \subsection{Sincronização entre Componentes}
-O menu de consola e a janela Swing usam as mesmas listas em memória. \preencher{Atualização automática da janela quando a consola altera os dados.}
+O menu de consola e a janela Swing usam as mesmas listas em memória. A janela volta a ler as listas sempre que mudamos de separador (\texttt{ChangeListener} do \texttt{JTabbedPane}), por isso mostra o que entretanto foi alterado na consola.
 
 \section{Conclusão}
 
-Concluímos a aplicação da oficina Repara Santos com menu de consola (0 a 14), janela Swing opcional, persistência em ficheiros binários com \textit{try-with-resources}, os conceitos obrigatórios de POO (\texttt{Pessoa} abstrata, \texttt{Cliente}, \texttt{Tecnico}, \texttt{Custeavel}, sobrecarga, sobreposição e ligação dinâmica), 13 testes unitários em JUnit 4 a passar, JavaDoc sem avisos, diagrama de classes e executável \texttt{ReparaSantos.jar}.
+Concluímos a aplicação da oficina Repara Santos com menu de consola (0 a 13 por grupos), janela Swing opcional, persistência em ficheiros binários com \textit{try-with-resources}, os conceitos obrigatórios de POO (\texttt{Pessoa} abstrata, \texttt{Cliente}, \texttt{Tecnico}, \texttt{Custeavel}, sobrecarga, sobreposição e ligação dinâmica), 24 testes unitários em JUnit 4 a passar, JavaDoc sem avisos, diagrama de classes e executável \texttt{ReparaSantos.jar}.
 
 \section{Referências Bibliográficas}
 \begin{itemize}
