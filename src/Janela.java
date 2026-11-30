@@ -1,55 +1,151 @@
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionListener;
+import java.util.List;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
 
 // FICHEIRO: Janela.java
-// MENU: a janela faz o mesmo que o menu, com Swing, o exemplo do enunciado.
+// MENU: os separadores seguem a ordem do menu principal.
 
 /**
- * Janela simples da oficina.
+ * Janela da oficina Repara Santos.
  * <p>
- * O enunciado dá o Swing como exemplo de interface gráfica. Esta janela
- * usa as mesmas listas e as mesmas verificações do {@link Main}. Fechar
- * a janela não fecha o menu.
+ * Organizamos as operações pelos mesmos grupos do menu: clientes,
+ * reparações, técnicos e peças e fornecedores. Usamos as listas e as
+ * verificações de {@link Main}. Fechar a janela não fecha o menu.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
- * @version 1.0
- * @since 2026-11-23
+ * @version 2.0
+ * @since 2026-11-30
  */
 public class Janela extends JFrame {
     /** Marca da versão gravada. */
     private static final long serialVersionUID = 1L;
 
-    /** Texto com as três listas. */
-    private JTextArea lista;
+    /** Separadores da janela. */
+    private final JTabbedPane separadores = new JTabbedPane();
+
+    /** Lista visível no separador Clientes. */
+    private final JTextArea listaClientes = criarLista();
+    /** Lista visível no separador Reparações. */
+    private final JTextArea listaReparacoes = criarLista();
+    /** Lista visível no separador Técnicos. */
+    private final JTextArea listaTecnicos = criarLista();
+    /** Lista de peças em stock. */
+    private final JTextArea listaPecas = criarLista();
+    /** Lista de pedidos a fornecedores. */
+    private final JTextArea listaPedidos = criarLista();
+
+    /** Nome do cliente a adicionar. */
+    private final JTextField nomeCliente = new JTextField();
+    /** Telemóvel do cliente a adicionar. */
+    private final JTextField telefoneCliente = new JTextField();
+    /** NIF do cliente a adicionar. */
+    private final JTextField nifCliente = new JTextField();
+    /** Morada do cliente a adicionar. */
+    private final JTextField moradaCliente = new JTextField();
+    /** Campo para consultar reparações pelo telemóvel. */
+    private final JTextField telefoneConsulta = new JTextField();
+
+    /** Aparelho e avaria a registar. */
+    private final JTextField aparelho = new JTextField();
+    /** Tipo do aparelho recebido. */
+    private final JTextField tipoAparelho = new JTextField();
+    /** Nome do cliente associado à reparação. */
+    private final JTextField nomeClienteReparacao = new JTextField();
+    /** Data limite da reparação. */
+    private final JTextField dataLimite = new JTextField();
+    /** Número da reparação a gerir. */
+    private final JTextField numeroReparacao = new JTextField(4);
+    /** Orçamento proposto ao cliente. */
+    private final JTextField orcamento = new JTextField();
+    /** Dias até ao prazo previsto. */
+    private final JTextField diasPrevistos = new JTextField();
+    /** Quantidade de peças a usar. */
+    private final JTextField quantidadePeca = new JTextField();
+    /** Horas de mão de obra a registar. */
+    private final JTextField horas = new JTextField();
+    /** Técnico a atribuir à reparação. */
+    private final JComboBox<Tecnico> tecnicoDaReparacao = new JComboBox<Tecnico>();
+    /** Peça a usar na reparação. */
+    private final JComboBox<Peca> pecaDaReparacao = new JComboBox<Peca>();
+    /** Novo estado da reparação. */
+    private final JComboBox<String> estadoReparacao = new JComboBox<String>(Reparacao.ESTADOS);
+
+    /** Nome do técnico a adicionar. */
+    private final JTextField nomeTecnico = new JTextField();
+    /** Telemóvel do técnico a adicionar. */
+    private final JTextField telefoneTecnico = new JTextField();
+    /** Especialidade do técnico a adicionar. */
+    private final JTextField especialidadeTecnico = new JTextField();
+    /** Preço por hora do técnico a adicionar. */
+    private final JTextField precoHoraTecnico = new JTextField();
+
+    /** Peça cujo stock ou preço vai ser alterado. */
+    private final JComboBox<Peca> pecaDeStock = new JComboBox<Peca>();
+    /** Quantidade de stock a alterar. */
+    private final JTextField quantidadeStock = new JTextField();
+    /** Novo preço da peça selecionada. */
+    private final JTextField novoPreco = new JTextField();
+    /** Nome da nova peça. */
+    private final JTextField nomeNovaPeca = new JTextField();
+    /** Quantidade inicial da nova peça. */
+    private final JTextField quantidadeNovaPeca = new JTextField();
+    /** Preço da nova peça. */
+    private final JTextField precoNovaPeca = new JTextField();
+    /** Nome da peça pedida ao fornecedor. */
+    private final JTextField nomePecaPedido = new JTextField();
+    /** Quantidade de peças pedida. */
+    private final JTextField quantidadePedido = new JTextField();
+    /** Fornecedor do pedido. */
+    private final JTextField fornecedorPedido = new JTextField();
+    /** Preço unitário do pedido. */
+    private final JTextField precoUnitarioPedido = new JTextField();
+    /** Número do pedido que vai ser recebido. */
+    private final JComboBox<Integer> numeroPedido = new JComboBox<Integer>();
+    /** Peça cujo stock aumenta ao receber o pedido. */
+    private final JComboBox<Peca> pecaDoPedido = new JComboBox<Peca>();
 
     /**
-     * Monta a janela com os campos de cliente, peça e reparação.
+     * Monta a janela com quatro separadores pela ordem do menu.
      */
+    @SuppressWarnings("this-escape")
     public Janela() {
         super("Repara Santos");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        lista = new JTextArea(14, 60);
-        lista.setEditable(false);
-        add(new JScrollPane(lista), BorderLayout.CENTER);
-        add(formularios(), BorderLayout.SOUTH);
+        separadores.addTab("Clientes", painelClientes());
+        separadores.addTab("Reparações", painelReparacoes());
+        separadores.addTab("Técnicos", painelTecnicos());
+        separadores.addTab("Peças e fornecedores", painelPecasEFornecedores());
+        separadores.addChangeListener(e -> atualizarListas());
+        setContentPane(separadores);
+        setPreferredSize(new Dimension(1240, 690));
         pack();
+        setMinimumSize(new Dimension(1080, 620));
         setLocationRelativeTo(null);
-        atualizar();
+        atualizarListas();
     }
 
     /**
-     * Abre a janela sem bloquear o menu.
+     * Abre a janela sem bloquear o menu da consola.
      */
     public static void abrir() {
         SwingUtilities.invokeLater(new Runnable() {
@@ -61,325 +157,828 @@ public class Janela extends JFrame {
     }
 
     /**
-     * Monta o painel de baixo, com os três formulários.
+     * Monta o separador de clientes.
      *
-     * @return o painel de baixo, com os três formulários
+     * @return painel de clientes
      */
-    private JPanel formularios() {
-        JPanel baixo = new JPanel(new BorderLayout());
-        baixo.add(painelCliente(), BorderLayout.NORTH);
-        baixo.add(painelPeca(), BorderLayout.CENTER);
-        baixo.add(painelReparacao(), BorderLayout.SOUTH);
-        return baixo;
-    }
+    private JPanel painelClientes() {
+        JPanel painel = painelBase();
+        painel.add(new JScrollPane(listaClientes), BorderLayout.CENTER);
+        JPanel formularios = new JPanel(new GridLayout(1, 2, 10, 0));
 
-    /**
-     * Monta os campos para adicionar um cliente.
-     *
-     * @return os campos para adicionar um cliente
-     */
-    private JPanel painelCliente() {
-        final JTextField nome = new JTextField(10);
-        final JTextField telefone = new JTextField(8);
-        final JTextField nif = new JTextField(8);
-        final JTextField morada = new JTextField(12);
-        JButton botao = new JButton("Adicionar cliente");
-        botao.addActionListener(e -> adicionarCliente(nome, telefone, nif, morada));
-        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        painel.add(new JLabel("Cliente"));
-        painel.add(nome);
-        painel.add(telefone);
-        painel.add(nif);
-        painel.add(morada);
-        painel.add(botao);
+        JPanel cliente = painelSecao("Adicionar cliente");
+        JPanel camposCliente = new JPanel(new GridLayout(4, 2, 6, 5));
+        adicionarCampo(camposCliente, "Nome:", nomeCliente);
+        adicionarCampo(camposCliente, "Telemóvel:", telefoneCliente);
+        adicionarCampo(camposCliente, "NIF:", nifCliente);
+        adicionarCampo(camposCliente, "Morada:", moradaCliente);
+        cliente.add(camposCliente, BorderLayout.CENTER);
+        cliente.add(botao("Adicionar cliente", e -> adicionarCliente()), BorderLayout.SOUTH);
+
+        JPanel consulta = painelSecao("Consultar reparações por telemóvel");
+        JPanel camposConsulta = new JPanel(new GridLayout(1, 2, 6, 5));
+        adicionarCampo(camposConsulta, "Telemóvel:", telefoneConsulta);
+        consulta.add(camposConsulta, BorderLayout.NORTH);
+        consulta.add(botao("Consultar", e -> consultarPorTelemovel()), BorderLayout.SOUTH);
+
+        formularios.add(cliente);
+        formularios.add(consulta);
+        painel.add(formularios, BorderLayout.SOUTH);
         return painel;
     }
 
     /**
-     * Monta os campos da peça: criar, baixar, aumentar e mudar o preço.
+     * Monta o separador para receber e gerir reparações.
      *
-     * @return os campos da peça: criar, baixar, aumentar e mudar o preço
+     * @return painel de reparações
      */
-    private JPanel painelPeca() {
-        final JTextField nome = new JTextField(8);
-        final JTextField preco = new JTextField(5);
-        final JTextField stock = new JTextField(4);
-        final JTextField numero = new JTextField(3);
-        final JTextField qtd = new JTextField(4);
-        final JTextField novoPreco = new JTextField(5);
-        JButton criar = new JButton("Adicionar peça");
-        JButton baixar = new JButton("Baixar");
-        JButton aumentar = new JButton("Aumentar");
-        JButton mudar = new JButton("Mudar preço");
-        criar.addActionListener(e -> adicionarPeca(nome, preco, stock));
-        baixar.addActionListener(e -> mudarStock(numero, qtd, true));
-        aumentar.addActionListener(e -> mudarStock(numero, qtd, false));
-        mudar.addActionListener(e -> mudarPreco(numero, novoPreco));
-        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        painel.add(new JLabel("Peça"));
-        painel.add(nome);
-        painel.add(preco);
-        painel.add(stock);
-        painel.add(criar);
-        painel.add(new JLabel("N.º"));
-        painel.add(numero);
-        painel.add(qtd);
-        painel.add(baixar);
-        painel.add(aumentar);
-        painel.add(novoPreco);
-        painel.add(mudar);
+    private JPanel painelReparacoes() {
+        JPanel receber = painelSecao("Receber aparelho");
+        JPanel camposReceber = new JPanel(new GridLayout(2, 4, 6, 5));
+        adicionarCampo(camposReceber, "Aparelho e avaria:", aparelho);
+        adicionarCampo(camposReceber, "Tipo de aparelho:", tipoAparelho);
+        adicionarCampo(camposReceber, "Nome do cliente:", nomeClienteReparacao);
+        adicionarCampo(camposReceber, "Data limite (dd-mm-aaaa):", dataLimite);
+        receber.add(camposReceber, BorderLayout.NORTH);
+        receber.add(botao("Receber aparelho", e -> receberAparelho()), BorderLayout.SOUTH);
+
+        JPanel gerir = painelSecao("Gerir reparação");
+        // uma linha por passo do processo: rótulo, campo e botão ficam juntos
+        numeroReparacao.setColumns(4);
+        orcamento.setColumns(8);
+        diasPrevistos.setColumns(4);
+        quantidadePeca.setColumns(4);
+        horas.setColumns(4);
+        JPanel camposGerir = new JPanel(new GridLayout(8, 1, 0, 2));
+
+        JPanel linha = novaLinha("N.º reparação:");
+        linha.add(numeroReparacao);
+        camposGerir.add(linha);
+
+        linha = novaLinha("Orçamento (eur):");
+        linha.add(orcamento);
+        linha.add(botao("Definir orçamento", e -> definirOrcamento()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Dias previstos:");
+        linha.add(diasPrevistos);
+        linha.add(botao("Autorizar", e -> autorizarReparacao()));
+        linha.add(botao("Recusar", e -> recusarReparacao()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Técnico:");
+        linha.add(tecnicoDaReparacao);
+        linha.add(botao("Atribuir técnico", e -> atribuirTecnico()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Peça:");
+        linha.add(pecaDaReparacao);
+        linha.add(new JLabel("Quantidade:"));
+        linha.add(quantidadePeca);
+        linha.add(botao("Usar peça", e -> usarPeca()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Horas:");
+        linha.add(horas);
+        linha.add(botao("Registar horas", e -> registarHoras()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Estado:");
+        linha.add(estadoReparacao);
+        linha.add(botao("Mudar estado", e -> mudarEstado()));
+        camposGerir.add(linha);
+
+        linha = novaLinha("Custo:");
+        linha.add(botao("Ver custo", e -> mostrarCusto()));
+        camposGerir.add(linha);
+        gerir.add(camposGerir, BorderLayout.CENTER);
+
+        JPanel formularios = new JPanel(new BorderLayout(0, 8));
+        formularios.add(receber, BorderLayout.NORTH);
+        formularios.add(gerir, BorderLayout.CENTER);
+        JSplitPane divisao = new JSplitPane(
+            JSplitPane.VERTICAL_SPLIT, new JScrollPane(listaReparacoes), formularios);
+        divisao.setResizeWeight(0.35);
+        divisao.setBorder(null);
+
+        JPanel painel = painelBase();
+        painel.add(divisao, BorderLayout.CENTER);
         return painel;
     }
 
     /**
-     * Monta os campos da reparação e da mudança de estado.
+     * Monta o separador dos técnicos.
      *
-     * @return os campos da reparação e da mudança de estado
+     * @return painel de técnicos
      */
-    private JPanel painelReparacao() {
-        final JTextField aparelho = new JTextField(12);
-        final JTextField cliente = new JTextField(10);
-        final JTextField data = new JTextField(8);
-        final JTextField numero = new JTextField(3);
-        final JComboBox<String> estado = new JComboBox<String>(Reparacao.ESTADOS);
-        JButton criar = new JButton("Adicionar reparação");
-        JButton mudar = new JButton("Mudar estado");
-        criar.addActionListener(e -> adicionarReparacao(aparelho, cliente, data));
-        mudar.addActionListener(e -> mudarEstado(numero, estado));
-        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        painel.add(new JLabel("Reparação"));
-        painel.add(aparelho);
-        painel.add(cliente);
-        painel.add(data);
-        painel.add(criar);
-        painel.add(new JLabel("N.º"));
-        painel.add(numero);
-        painel.add(estado);
-        painel.add(mudar);
+    private JPanel painelTecnicos() {
+        JPanel painel = painelBase();
+        painel.add(new JScrollPane(listaTecnicos), BorderLayout.CENTER);
+        JPanel formulario = painelSecao("Adicionar técnico");
+        JPanel campos = new JPanel(new GridLayout(2, 4, 6, 5));
+        adicionarCampo(campos, "Nome:", nomeTecnico);
+        adicionarCampo(campos, "Telemóvel:", telefoneTecnico);
+        adicionarCampo(campos, "Especialidade:", especialidadeTecnico);
+        adicionarCampo(campos, "Preço por hora (eur):", precoHoraTecnico);
+        formulario.add(campos, BorderLayout.CENTER);
+        formulario.add(botao("Adicionar técnico", e -> adicionarTecnico()), BorderLayout.SOUTH);
+        painel.add(formulario, BorderLayout.SOUTH);
         return painel;
     }
 
     /**
-     * Adiciona o cliente se os quatro campos servirem.
+     * Monta o separador de peças, stock e fornecedores.
      *
-     * @param nome campo do nome
-     * @param telefone campo do telemóvel
-     * @param nif campo do NIF
-     * @param morada campo da morada
+     * @return painel de peças e fornecedores
      */
-    private void adicionarCliente(JTextField nome, JTextField telefone, JTextField nif, JTextField morada) {
-        String erro = Main.erroNome(nome.getText().trim());
+    private JPanel painelPecasEFornecedores() {
+        JPanel listas = new JPanel(new GridLayout(1, 2, 10, 0));
+        listas.add(painelComponente("Peças em stock", new JScrollPane(listaPecas)));
+        listas.add(painelComponente("Pedidos a fornecedores", new JScrollPane(listaPedidos)));
+
+        JPanel stock = painelSecao("Stock e preço de uma peça");
+        JPanel camposStock = new JPanel(new GridLayout(3, 2, 6, 5));
+        adicionarCampo(camposStock, "Peça:", pecaDeStock);
+        adicionarCampo(camposStock, "Quantidade:", quantidadeStock);
+        adicionarCampo(camposStock, "Novo preço (eur):", novoPreco);
+        JPanel botoesStock = new JPanel(new GridLayout(3, 1, 0, 4));
+        botoesStock.add(botao("Baixar stock", e -> mudarStock(true)));
+        botoesStock.add(botao("Aumentar stock", e -> mudarStock(false)));
+        botoesStock.add(botao("Mudar preço", e -> mudarPreco()));
+        stock.add(camposStock, BorderLayout.NORTH);
+        stock.add(botoesStock, BorderLayout.SOUTH);
+
+        JPanel novaPeca = painelSecao("Adicionar peça");
+        JPanel camposNovaPeca = new JPanel(new GridLayout(3, 2, 6, 5));
+        adicionarCampo(camposNovaPeca, "Nome:", nomeNovaPeca);
+        adicionarCampo(camposNovaPeca, "Preço (eur):", precoNovaPeca);
+        adicionarCampo(camposNovaPeca, "Stock:", quantidadeNovaPeca);
+        novaPeca.add(camposNovaPeca, BorderLayout.NORTH);
+        novaPeca.add(botao("Adicionar peça", e -> adicionarPeca()), BorderLayout.SOUTH);
+
+        JPanel pedido = painelSecao("Novo pedido");
+        JPanel camposPedido = new JPanel(new GridLayout(4, 2, 6, 5));
+        adicionarCampo(camposPedido, "Nome da peça:", nomePecaPedido);
+        adicionarCampo(camposPedido, "Quantidade:", quantidadePedido);
+        adicionarCampo(camposPedido, "Fornecedor:", fornecedorPedido);
+        adicionarCampo(camposPedido, "Preço unitário (eur):", precoUnitarioPedido);
+        pedido.add(camposPedido, BorderLayout.NORTH);
+        pedido.add(botao("Adicionar pedido", e -> adicionarPedido()), BorderLayout.SOUTH);
+
+        JPanel receber = painelSecao("Receber pedido");
+        JPanel camposReceber = new JPanel(new GridLayout(2, 2, 6, 5));
+        adicionarCampo(camposReceber, "N.º pedido:", numeroPedido);
+        adicionarCampo(camposReceber, "Peça a aumentar:", pecaDoPedido);
+        receber.add(camposReceber, BorderLayout.NORTH);
+        receber.add(botao("Receber pedido", e -> receberPedido()), BorderLayout.SOUTH);
+
+        JPanel gestaoPecas = new JPanel(new GridLayout(1, 4, 8, 0));
+        gestaoPecas.add(stock);
+        gestaoPecas.add(novaPeca);
+        gestaoPecas.add(pedido);
+        gestaoPecas.add(receber);
+
+        JSplitPane divisao = new JSplitPane(JSplitPane.VERTICAL_SPLIT, listas, gestaoPecas);
+        divisao.setResizeWeight(0.48);
+        divisao.setBorder(null);
+        JPanel painel = painelBase();
+        painel.add(divisao, BorderLayout.CENTER);
+        return painel;
+    }
+
+    /**
+     * Cria o painel base com margens regulares.
+     *
+     * @return painel base
+     */
+    private JPanel painelBase() {
+        JPanel painel = new JPanel(new BorderLayout(8, 8));
+        painel.setBorder(new EmptyBorder(10, 10, 10, 10));
+        return painel;
+    }
+
+    /**
+     * Cria uma secção com título e espaço interior.
+     *
+     * @param titulo título da secção
+     * @return secção com título
+     */
+    private JPanel painelSecao(String titulo) {
+        JPanel painel = new JPanel(new BorderLayout(6, 8));
+        painel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createTitledBorder(titulo), new EmptyBorder(4, 6, 6, 6)));
+        return painel;
+    }
+
+    /**
+     * Cria um painel com título para uma lista.
+     *
+     * @param titulo título da lista
+     * @param componente componente que mostra a lista
+     * @return painel com a lista
+     */
+    private JPanel painelComponente(String titulo, JComponent componente) {
+        JPanel painel = painelSecao(titulo);
+        painel.add(componente, BorderLayout.CENTER);
+        return painel;
+    }
+
+    /**
+     * Cria uma lista de texto só de leitura.
+     *
+     * @return lista de texto
+     */
+    private JTextArea criarLista() {
+        JTextArea lista = new JTextArea();
+        lista.setEditable(false);
+        lista.setLineWrap(true);
+        lista.setWrapStyleWord(true);
+        lista.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
+        lista.setBorder(new EmptyBorder(8, 8, 8, 8));
+        return lista;
+    }
+
+    /**
+     * Cria uma linha encostada à esquerda que começa por um rótulo.
+     *
+     * @param texto texto do rótulo
+     * @return a linha, pronta para lhe juntar campos e botões
+     */
+    private JPanel novaLinha(String texto) {
+        JPanel linha = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
+        JLabel rotulo = new JLabel(texto);
+        rotulo.setPreferredSize(new Dimension(130, 24));
+        linha.add(rotulo);
+        return linha;
+    }
+
+    /**
+     * Adiciona um rótulo e o respetivo campo a um formulário.
+     *
+     * @param painel painel do formulário
+     * @param texto texto do rótulo
+     * @param campo campo associado ao rótulo
+     */
+    private void adicionarCampo(JPanel painel, String texto, JComponent campo) {
+        painel.add(new JLabel(texto));
+        painel.add(campo);
+    }
+
+    /**
+     * Cria um botão ligado à ação indicada.
+     *
+     * @param texto texto do botão
+     * @param acao o que acontece quando se carrega no botão
+     * @return botão configurado
+     */
+    private JButton botao(String texto, ActionListener acao) {
+        JButton botao = new JButton(texto);
+        botao.addActionListener(acao);
+        return botao;
+    }
+
+    /**
+     * Adiciona um cliente depois de validar os campos.
+     */
+    private void adicionarCliente() {
+        String nome = nomeCliente.getText().trim();
+        String telefone = telefoneCliente.getText().trim();
+        String nif = nifCliente.getText().trim();
+        String morada = moradaCliente.getText().trim();
+        String erro = Main.erroNome(nome);
         if (erro == null) {
-            erro = Main.erroTelemovel(telefone.getText().trim());
+            erro = Main.erroTelemovel(telefone);
         }
         if (erro == null) {
-            erro = Main.erroNif(nif.getText().trim());
+            erro = Main.erroNif(nif);
         }
         if (erro == null) {
-            erro = Main.erroVazio(morada.getText().trim(), "A morada não pode ficar vazia.");
+            erro = Main.erroVazio(morada, "A morada não pode ficar vazia.");
         }
-        if (erro != null) {
-            avisar(erro);
+        if (mostrarErro(erro)) {
             return;
         }
-        Main.clientes.add(new Cliente(
-            nome.getText().trim(),
-            Long.parseLong(telefone.getText().trim()),
-            nif.getText().trim(),
-            morada.getText().trim()));
+        Main.clientes.add(new Cliente(nome, Long.parseLong(telefone), nif, morada));
         Main.gravar();
-        limpar(nome, telefone, nif, morada);
-        atualizar();
+        limpar(nomeCliente, telefoneCliente, nifCliente, moradaCliente);
+        atualizarListas();
     }
 
     /**
-     * Adiciona a peça se o nome, o preço e o stock servirem.
-     *
-     * @param nome campo do nome
-     * @param preco campo do preço
-     * @param stock campo do stock
+     * Procura um cliente pelo telemóvel e mostra as suas reparações.
      */
-    private void adicionarPeca(JTextField nome, JTextField preco, JTextField stock) {
-        String erro = Main.erroVazio(nome.getText().trim(), "O nome não pode ficar vazio.");
-        if (erro == null) {
-            erro = Main.erroPreco(preco.getText().trim());
-        }
-        if (erro == null) {
-            erro = Main.erroQuantidade(stock.getText().trim(), "O stock tem de ser maior que zero.");
-        }
-        if (erro != null) {
-            avisar(erro);
+    private void consultarPorTelemovel() {
+        String texto = telefoneConsulta.getText().trim();
+        String erro = Main.erroTelemovel(texto);
+        if (mostrarErro(erro)) {
             return;
         }
-        Main.pecas.add(new Peca(
-            nome.getText().trim(),
-            Main.numeroDecimal(preco.getText().trim()),
-            Integer.parseInt(stock.getText().trim())));
-        Main.gravar();
-        limpar(nome, preco, stock);
-        atualizar();
+        long telefone = Long.parseLong(texto);
+        Cliente cliente = null;
+        for (int i = 0; i < Main.clientes.size(); i++) {
+            if (Main.clientes.get(i).getTelefone() == telefone) {
+                cliente = Main.clientes.get(i);
+                break;
+            }
+        }
+        if (cliente == null) {
+            avisar("Não há cliente com esse telemóvel.");
+            return;
+        }
+        StringBuilder resultado = new StringBuilder(cliente.toString()).append("\n");
+        boolean alguma = false;
+        for (int i = 0; i < Main.reparacoes.size(); i++) {
+            Reparacao reparacao = Main.reparacoes.get(i);
+            if (reparacao.getNomeCliente().equals(cliente.getNome())) {
+                resultado.append(i + 1).append(". ").append(reparacao).append("\n");
+                alguma = true;
+            }
+        }
+        if (!alguma) {
+            resultado.append("Esse cliente ainda não tem reparações.");
+        }
+        JOptionPane.showMessageDialog(this, resultado.toString(),
+            "Consulta por telemóvel", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /**
-     * Baixa ou aumenta o stock da peça indicada pelo número do ecrã.
-     *
-     * @param numero campo com a posição, a começar em 1
-     * @param qtd campo da quantidade
-     * @param baixar {@code true} para baixar, {@code false} para aumentar
+     * Cria uma reparação depois de validar os dados recebidos.
      */
-    private void mudarStock(JTextField numero, JTextField qtd, boolean baixar) {
-        Peca peca = pecaDoCampo(numero);
+    private void receberAparelho() {
+        String aparelhoTexto = aparelho.getText().trim();
+        String tipoTexto = tipoAparelho.getText().trim();
+        String cliente = nomeClienteReparacao.getText().trim();
+        String data = dataLimite.getText().trim();
+        String erro = Main.erroVazio(aparelhoTexto, "O aparelho não pode ficar vazio.");
+        if (erro == null) {
+            erro = Main.erroVazio(tipoTexto, "O tipo não pode ficar vazio.");
+        }
+        if (erro == null) {
+            erro = Main.erroNome(cliente);
+        }
+        if (erro == null) {
+            erro = Main.erroClienteLista(cliente);
+        }
+        if (erro == null) {
+            erro = Main.erroData(data);
+        }
+        if (mostrarErro(erro)) {
+            return;
+        }
+        Main.reparacoes.add(new Reparacao(aparelhoTexto, tipoTexto, cliente, data));
+        Main.gravar();
+        limpar(aparelho, tipoAparelho, nomeClienteReparacao, dataLimite);
+        atualizarListas();
+    }
+
+    /**
+     * Define o orçamento da reparação selecionada.
+     */
+    private void definirOrcamento() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        String texto = orcamento.getText().trim();
+        String erro = Main.erroPreco(texto);
+        if (mostrarErro(erro)) {
+            return;
+        }
+        if (!reparacao.definirOrcamento(Main.numeroDecimal(texto))) {
+            avisar("O orçamento tem de ser maior que zero.");
+            return;
+        }
+        gravarEAtualizar();
+    }
+
+    /**
+     * Autoriza a reparação com o prazo previsto indicado em dias.
+     */
+    private void autorizarReparacao() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        String texto = diasPrevistos.getText().trim();
+        Integer dias = quantidadeValidada(texto, "Os dias previstos têm de ser maiores que zero.");
+        if (dias == null) {
+            return;
+        }
+        if (reparacao.getOrcamento() <= 0) {
+            avisar("Ainda não há orçamento.");
+            return;
+        }
+        if (!reparacao.autorizar(dias)) {
+            avisar("Os dias previstos têm de ser maiores que zero.");
+            return;
+        }
+        gravarEAtualizar();
+    }
+
+    /**
+     * Recusa o conserto da reparação selecionada.
+     */
+    private void recusarReparacao() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        reparacao.recusar();
+        gravarEAtualizar();
+    }
+
+    /**
+     * Atribui à reparação o técnico selecionado.
+     */
+    private void atribuirTecnico() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        Tecnico tecnico = (Tecnico) tecnicoDaReparacao.getSelectedItem();
+        if (tecnico == null) {
+            avisar("Ainda não há técnicos.");
+            return;
+        }
+        reparacao.atribuirTecnico(tecnico);
+        gravarEAtualizar();
+    }
+
+    /**
+     * Usa a quantidade indicada da peça selecionada na reparação.
+     */
+    private void usarPeca() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        Peca peca = (Peca) pecaDaReparacao.getSelectedItem();
         if (peca == null) {
+            avisar("Ainda não há peças.");
             return;
         }
-        String erro = Main.erroQuantidade(qtd.getText().trim(), "A quantidade tem de ser maior que zero.");
-        if (erro != null) {
-            avisar(erro);
+        Integer quantidade = quantidadeValidada(
+            quantidadePeca.getText().trim(), "A quantidade tem de ser maior que zero.");
+        if (quantidade == null) {
             return;
         }
-        int quantidade = Integer.parseInt(qtd.getText().trim());
-        boolean ok = baixar ? peca.baixar(quantidade) : peca.aumentar(quantidade);
-        if (!ok) {
+        if (!reparacao.usarPeca(peca, quantidade)) {
+            avisar("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
+            return;
+        }
+        gravarEAtualizar();
+    }
+
+    /**
+     * Regista as horas de mão de obra na reparação selecionada.
+     */
+    private void registarHoras() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        String texto = horas.getText().trim();
+        double valor;
+        try {
+            valor = Main.numeroDecimal(texto);
+        } catch (NumberFormatException e) {
+            avisar("Tem de ser um número.");
+            return;
+        }
+        if (!reparacao.adicionarHoras(valor)) {
+            avisar("As horas têm de ser maiores que zero.");
+            return;
+        }
+        gravarEAtualizar();
+    }
+
+    /**
+     * Muda o estado da reparação selecionada.
+     */
+    private void mudarEstado() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao == null) {
+            return;
+        }
+        String estado = (String) estadoReparacao.getSelectedItem();
+        if (!reparacao.setEstado(estado)) {
+            avisar("Esse estado não existe.");
+            return;
+        }
+        gravarEAtualizar();
+    }
+
+    /**
+     * Mostra o custo atual da reparação selecionada.
+     */
+    private void mostrarCusto() {
+        Reparacao reparacao = reparacaoSelecionada();
+        if (reparacao != null) {
+            JOptionPane.showMessageDialog(this, "Custo: " + reparacao.custoEmEuros(),
+                "Custo da reparação", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+    /**
+     * Obtém a reparação indicada no campo numérico.
+     *
+     * @return reparação escolhida, ou {@code null} se o número não servir
+     */
+    private Reparacao reparacaoSelecionada() {
+        Integer numero = quantidadeValidada(numeroReparacao.getText().trim(), "Esse número não existe.");
+        if (numero == null) {
+            return null;
+        }
+        if (numero < 1 || numero > Main.reparacoes.size()) {
+            avisar("Esse número não existe.");
+            return null;
+        }
+        return Main.reparacoes.get(numero - 1);
+    }
+
+    /**
+     * Adiciona um técnico depois de validar os dados.
+     */
+    private void adicionarTecnico() {
+        String nome = nomeTecnico.getText().trim();
+        String telefone = telefoneTecnico.getText().trim();
+        String especialidade = especialidadeTecnico.getText().trim();
+        String preco = precoHoraTecnico.getText().trim();
+        String erro = Main.erroNome(nome);
+        if (erro == null) {
+            erro = Main.erroTelemovel(telefone);
+        }
+        if (erro == null) {
+            erro = Main.erroVazio(especialidade, "A especialidade não pode ficar vazia.");
+        }
+        if (erro == null) {
+            erro = Main.erroPreco(preco);
+        }
+        if (mostrarErro(erro)) {
+            return;
+        }
+        Main.tecnicos.add(new Tecnico(nome, Long.parseLong(telefone), especialidade,
+            Main.numeroDecimal(preco)));
+        Main.gravar();
+        limpar(nomeTecnico, telefoneTecnico, especialidadeTecnico, precoHoraTecnico);
+        atualizarListas();
+    }
+
+    /**
+     * Adiciona uma peça ao stock depois de validar os campos.
+     */
+    private void adicionarPeca() {
+        String nome = nomeNovaPeca.getText().trim();
+        String preco = precoNovaPeca.getText().trim();
+        String stock = quantidadeNovaPeca.getText().trim();
+        String erro = Main.erroVazio(nome, "O nome não pode ficar vazio.");
+        if (erro == null) {
+            erro = Main.erroPreco(preco);
+        }
+        if (erro == null) {
+            erro = Main.erroQuantidade(stock, "O stock tem de ser maior que zero.");
+        }
+        if (mostrarErro(erro)) {
+            return;
+        }
+        Main.pecas.add(new Peca(nome, Main.numeroDecimal(preco), Integer.parseInt(stock)));
+        Main.gravar();
+        limpar(nomeNovaPeca, precoNovaPeca, quantidadeNovaPeca);
+        atualizarListas();
+    }
+
+    /**
+     * Baixa ou aumenta o stock da peça selecionada.
+     *
+     * @param baixar {@code true} para baixar e {@code false} para aumentar
+     */
+    private void mudarStock(boolean baixar) {
+        Peca peca = (Peca) pecaDeStock.getSelectedItem();
+        if (peca == null) {
+            avisar("Ainda não há peças.");
+            return;
+        }
+        String motivo = "A quantidade tem de ser maior que zero.";
+        Integer quantidade = quantidadeValidada(quantidadeStock.getText().trim(), motivo);
+        if (quantidade == null) {
+            return;
+        }
+        boolean alterou = baixar ? peca.baixar(quantidade) : peca.aumentar(quantidade);
+        if (!alterou) {
             if (baixar) {
                 avisar("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
             } else {
-                avisar("A quantidade tem de ser maior que zero.");
+                avisar(motivo);
             }
             return;
         }
         Main.gravar();
-        limpar(qtd);
-        atualizar();
+        limpar(quantidadeStock);
+        atualizarListas();
     }
 
     /**
-     * Muda o preço da peça indicada.
-     *
-     * @param numero campo com a posição, a começar em 1
-     * @param preco campo do preço novo
+     * Muda o preço da peça selecionada.
      */
-    private void mudarPreco(JTextField numero, JTextField preco) {
-        Peca peca = pecaDoCampo(numero);
+    private void mudarPreco() {
+        Peca peca = (Peca) pecaDeStock.getSelectedItem();
         if (peca == null) {
+            avisar("Ainda não há peças.");
             return;
         }
-        String erro = Main.erroPreco(preco.getText().trim());
-        if (erro != null) {
-            avisar(erro);
+        String texto = novoPreco.getText().trim();
+        String erro = Main.erroPreco(texto);
+        if (mostrarErro(erro)) {
             return;
         }
-        peca.setPreco(Main.numeroDecimal(preco.getText().trim()));
+        if (!peca.setPreco(Main.numeroDecimal(texto))) {
+            avisar("O preço tem de ser maior que zero.");
+            return;
+        }
         Main.gravar();
-        limpar(preco);
-        atualizar();
+        limpar(novoPreco);
+        atualizarListas();
     }
 
     /**
-     * Adiciona a reparação se o aparelho, o nome e a data servirem.
-     *
-     * @param aparelho campo do aparelho
-     * @param cliente campo do nome do cliente
-     * @param data campo da data limite
+     * Cria um pedido a um fornecedor.
      */
-    private void adicionarReparacao(JTextField aparelho, JTextField cliente, JTextField data) {
-        String erro = Main.erroVazio(aparelho.getText().trim(), "O aparelho não pode ficar vazio.");
+    private void adicionarPedido() {
+        String nome = nomePecaPedido.getText().trim();
+        String quantidadeTexto = quantidadePedido.getText().trim();
+        String fornecedor = fornecedorPedido.getText().trim();
+        String preco = precoUnitarioPedido.getText().trim();
+        String erro = Main.erroVazio(nome, "O nome não pode ficar vazio.");
         if (erro == null) {
-            erro = Main.erroNome(cliente.getText().trim());
+            erro = Main.erroQuantidade(quantidadeTexto, "O stock tem de ser maior que zero.");
         }
         if (erro == null) {
-            erro = Main.erroClienteLista(cliente.getText().trim());
+            erro = Main.erroVazio(fornecedor, "O fornecedor não pode ficar vazio.");
         }
         if (erro == null) {
-            erro = Main.erroData(data.getText().trim());
+            erro = Main.erroPreco(preco);
         }
-        if (erro != null) {
-            avisar(erro);
+        if (mostrarErro(erro)) {
             return;
         }
-        Main.reparacoes.add(new Reparacao(
-            aparelho.getText().trim(),
-            cliente.getText().trim(),
-            data.getText().trim()));
+        Main.pedidos.add(new PedidoPeca(nome, Integer.parseInt(quantidadeTexto), fornecedor,
+            Main.numeroDecimal(preco)));
         Main.gravar();
-        limpar(aparelho, cliente, data);
-        atualizar();
+        limpar(nomePecaPedido, quantidadePedido, fornecedorPedido, precoUnitarioPedido);
+        atualizarListas();
     }
 
     /**
-     * Muda o estado da reparação escolhida na lista.
-     *
-     * @param numero campo com a posição, a começar em 1
-     * @param estado lista dos estados
+     * Recebe o pedido escolhido e soma as peças ao stock.
      */
-    private void mudarEstado(JTextField numero, JComboBox<String> estado) {
-        int indice = indiceDe(numero.getText().trim(), Main.reparacoes.size(), "Essa reparação não existe.");
-        if (indice < 0) {
+    private void receberPedido() {
+        Integer numero = (Integer) numeroPedido.getSelectedItem();
+        Peca peca = (Peca) pecaDoPedido.getSelectedItem();
+        if (numero == null || numero < 1 || numero > Main.pedidos.size()) {
+            avisar("Ainda não há pedidos.");
             return;
         }
-        Main.reparacoes.get(indice).setEstado((String) estado.getSelectedItem());
-        Main.gravar();
-        atualizar();
+        if (peca == null) {
+            avisar("Ainda não há peças.");
+            return;
+        }
+        PedidoPeca pedido = Main.pedidos.get(numero - 1);
+        if (pedido.isRecebido()) {
+            avisar("Esse pedido já foi recebido.");
+            return;
+        }
+        if (!pedido.receber(peca)) {
+            avisar("Não consegui receber o pedido.");
+            return;
+        }
+        gravarEAtualizar();
     }
 
     /**
-     * Obtém a peça pelo número escrito no campo.
+     * Valida uma quantidade com a mesma regra do menu.
      *
-     * @param numero campo com a posição
-     * @return a peça, ou {@code null} se o número não existir
+     * @param texto texto introduzido
+     * @param motivo mensagem se a quantidade não for positiva
+     * @return quantidade positiva, ou {@code null} se houver erro
      */
-    private Peca pecaDoCampo(JTextField numero) {
-        int indice = indiceDe(numero.getText().trim(), Main.pecas.size(), "Essa peça não existe.");
-        if (indice < 0) {
+    private Integer quantidadeValidada(String texto, String motivo) {
+        String erro = Main.erroQuantidade(texto, motivo);
+        if (mostrarErro(erro)) {
             return null;
         }
-        return Main.pecas.get(indice);
+        return Integer.parseInt(texto);
     }
 
     /**
-     * Converte o texto num índice da lista, a começar em 0.
-     *
-     * @param texto o que foi escrito
-     * @param tamanho tamanho da lista
-     * @param aviso frase se o número não existir
-     * @return a posição a começar em 0, ou -1
+     * Grava as listas e volta a apresentá-las.
      */
-    private int indiceDe(String texto, int tamanho, String aviso) {
-        String erro = Main.erroQuantidade(texto, "Esse número não existe.");
-        if (erro != null) {
-            avisar("Esse número não existe.");
-            return -1;
-        }
-        int numero = Integer.parseInt(texto);
-        if (numero < 1 || numero > tamanho) {
-            avisar(aviso);
-            return -1;
-        }
-        return numero - 1;
+    private void gravarEAtualizar() {
+        Main.gravar();
+        atualizarListas();
     }
 
     /**
-     * Volta a escrever as três listas.
+     * Atualiza todas as listas e as escolhas dos formulários.
      */
-    private void atualizar() {
+    private void atualizarListas() {
+        atualizarClientes();
+        atualizarReparacoes();
+        atualizarTecnicos();
+        atualizarPecasEPedidos();
+    }
+
+    /**
+     * Atualiza a lista de clientes.
+     */
+    private void atualizarClientes() {
         StringBuilder texto = new StringBuilder();
-        texto.append("Clientes\n");
-        escrever(texto, Main.clientes);
-        texto.append("\nPeças\n");
-        escrever(texto, Main.pecas);
-        texto.append("\nReparações\n");
-        escrever(texto, Main.reparacoes);
-        lista.setText(texto.toString());
+        escreverLista(texto, Main.clientes, "Ainda não há clientes.");
+        listaClientes.setText(texto.toString());
+        listaClientes.setCaretPosition(0);
     }
 
     /**
-     * Escreve a lista no texto, com o número do ecrã.
-     *
-     * @param texto onde se escreve
-     * @param itens lista a mostrar, com o número do ecrã
+     * Atualiza a lista de reparações.
      */
-    private void escrever(StringBuilder texto, java.util.List<?> itens) {
+    private void atualizarReparacoes() {
+        StringBuilder texto = new StringBuilder();
+        escreverLista(texto, Main.reparacoes, "Ainda não há reparações.");
+        listaReparacoes.setText(texto.toString());
+        listaReparacoes.setCaretPosition(0);
+    }
+
+    /**
+     * Atualiza a lista de técnicos e a contagem de reparações em curso.
+     */
+    private void atualizarTecnicos() {
+        StringBuilder texto = new StringBuilder();
+        if (Main.tecnicos.isEmpty()) {
+            texto.append("Ainda não há técnicos.");
+        } else {
+            for (int i = 0; i < Main.tecnicos.size(); i++) {
+                Tecnico tecnico = Main.tecnicos.get(i);
+                int quantidade = Main.reparacoesEmCurso(tecnico);
+                texto.append(i + 1).append(". ").append(tecnico).append(" (")
+                    .append(quantidade).append(" reparação");
+                if (quantidade != 1) {
+                    texto.append("s");
+                }
+                texto.append(" em curso)\n");
+            }
+        }
+        listaTecnicos.setText(texto.toString());
+        listaTecnicos.setCaretPosition(0);
+    }
+
+    /**
+     * Atualiza as peças, pedidos e respetivas caixas de escolha.
+     */
+    private void atualizarPecasEPedidos() {
+        StringBuilder pecas = new StringBuilder();
+        escreverLista(pecas, Main.pecas, "Ainda não há peças.");
+        listaPecas.setText(pecas.toString());
+        listaPecas.setCaretPosition(0);
+
+        StringBuilder pedidos = new StringBuilder();
+        escreverLista(pedidos, Main.pedidos, "Ainda não há pedidos.");
+        listaPedidos.setText(pedidos.toString());
+        listaPedidos.setCaretPosition(0);
+
+        preencherPecas(pecaDaReparacao);
+        preencherPecas(pecaDeStock);
+        preencherPecas(pecaDoPedido);
+        numeroPedido.removeAllItems();
+        for (int i = 0; i < Main.pedidos.size(); i++) {
+            numeroPedido.addItem(i + 1);
+        }
+        tecnicoDaReparacao.removeAllItems();
+        for (int i = 0; i < Main.tecnicos.size(); i++) {
+            tecnicoDaReparacao.addItem(Main.tecnicos.get(i));
+        }
+    }
+
+    /**
+     * Preenche uma caixa com as peças atuais.
+     *
+     * @param caixa caixa a preencher
+     */
+    private void preencherPecas(JComboBox<Peca> caixa) {
+        caixa.removeAllItems();
+        for (int i = 0; i < Main.pecas.size(); i++) {
+            caixa.addItem(Main.pecas.get(i));
+        }
+    }
+
+    /**
+     * Acrescenta os objetos de uma lista ao texto numerado.
+     *
+     * @param texto texto que recebe as linhas
+     * @param itens objetos a apresentar
+     * @param vazio mensagem quando a lista não tem objetos
+     */
+    private void escreverLista(StringBuilder texto, List<?> itens, String vazio) {
         if (itens.isEmpty()) {
-            texto.append("(vazio)\n");
+            texto.append(vazio);
             return;
         }
         for (int i = 0; i < itens.size(); i++) {
@@ -388,22 +987,36 @@ public class Janela extends JFrame {
     }
 
     /**
-     * Esvazia os campos depois de gravar.
+     * Mostra um erro de validação quando existir.
      *
-     * @param campos campos a esvaziar depois de gravar
+     * @param erro erro devolvido por um método de validação
+     * @return {@code true} quando houve um erro
      */
-    private void limpar(JTextField... campos) {
-        for (int i = 0; i < campos.length; i++) {
-            campos[i].setText("");
+    private boolean mostrarErro(String erro) {
+        if (erro == null) {
+            return false;
         }
+        avisar(erro);
+        return true;
     }
 
     /**
      * Mostra uma mensagem de erro.
      *
-     * @param mensagem o que correu mal
+     * @param mensagem texto do erro
      */
     private void avisar(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
+        JOptionPane.showMessageDialog(this, mensagem, "Repara Santos", JOptionPane.ERROR_MESSAGE);
+    }
+
+    /**
+     * Limpa os campos indicados depois de uma operação aceite.
+     *
+     * @param campos campos a limpar
+     */
+    private void limpar(JTextField... campos) {
+        for (int i = 0; i < campos.length; i++) {
+            campos[i].setText("");
+        }
     }
 }
