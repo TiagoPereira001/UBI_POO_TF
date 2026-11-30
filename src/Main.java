@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 // FICHEIRO: Main.java
-// MENU: clientes, pecas, reparacoes, tecnicos, pedidos e a janela.
+// MENU: clientes, reparacoes, tecnicos, pecas e fornecedores, janela (0 a 13).
 // GRAVAR: dados/clientes.dat, dados/pecas.dat, dados/reparacoes.dat,
 //         dados/tecnicos.dat, dados/pedidos.dat
 
@@ -20,12 +20,13 @@ import java.util.Scanner;
  * Menu da oficina Repara Santos.
  * <p>
  * Lê as cinco listas ao arrancar e grava quando uma alteração é aceite.
- * A opção 9 abre a {@link Janela}. O {@code 0} no menu fecha o programa.
- * Dentro de uma opção, {@code 0} volta ao menu.
+ * O menu está agrupado por clientes, reparações, técnicos e peças.
+ * A opção 13 abre a {@link Janela}. O {@code 0} no menu fecha o programa.
+ * Dentro de uma opção ou submenu, {@code 0} volta ao menu sem gravar.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
- * @version 2.0
+ * @version 3.0
  * @since 2026-11-23
  */
 public class Main {
@@ -70,21 +71,24 @@ public class Main {
         while (!sair) {
             System.out.println();
             System.out.println("Repara Santos");
-            System.out.println("1. Adicionar cliente");
-            System.out.println("2. Listar clientes");
-            System.out.println("3. Adicionar peça");
-            System.out.println("4. Listar peças");
-            System.out.println("5. Adicionar reparação");
-            System.out.println("6. Listar reparações");
-            System.out.println("7. Mudar estado de uma reparação");
-            System.out.println("8. Stock e preço de uma peça");
-            System.out.println("9. Abrir janela");
-            System.out.println("10. Adicionar técnico");
-            System.out.println("11. Listar técnicos");
-            System.out.println("12. Gerir uma reparação");
-            System.out.println("13. Consultar reparações por telemóvel");
-            System.out.println("14. Pedidos a fornecedores");
-            System.out.println("0. Sair");
+            System.out.println("Clientes");
+            System.out.println(" 1. Adicionar cliente");
+            System.out.println(" 2. Listar clientes");
+            System.out.println(" 3. Consultar reparações por telemóvel");
+            System.out.println("Reparações");
+            System.out.println(" 4. Receber aparelho (nova reparação)");
+            System.out.println(" 5. Listar reparações");
+            System.out.println(" 6. Gerir uma reparação");
+            System.out.println("Técnicos");
+            System.out.println(" 7. Adicionar técnico");
+            System.out.println(" 8. Listar técnicos");
+            System.out.println("Peças e fornecedores");
+            System.out.println(" 9. Adicionar peça");
+            System.out.println("10. Listar peças");
+            System.out.println("11. Stock e preço de uma peça");
+            System.out.println("12. Pedidos a fornecedores");
+            System.out.println("13. Abrir janela");
+            System.out.println(" 0. Sair");
             int opcao = lerOpcaoMenu();
 
             if (opcao == 1) {
@@ -92,30 +96,28 @@ public class Main {
             } else if (opcao == 2) {
                 listarClientes();
             } else if (opcao == 3) {
-                adicionarPeca();
+                consultarPorTelemovel();
             } else if (opcao == 4) {
-                listarPecas();
-            } else if (opcao == 5) {
                 adicionarReparacao();
-            } else if (opcao == 6) {
+            } else if (opcao == 5) {
                 listarReparacoes();
+            } else if (opcao == 6) {
+                gerirReparacao();
             } else if (opcao == 7) {
-                mudarEstado();
+                adicionarTecnico();
             } else if (opcao == 8) {
-                stockEPreco();
+                listarTecnicos();
             } else if (opcao == 9) {
+                adicionarPeca();
+            } else if (opcao == 10) {
+                listarPecas();
+            } else if (opcao == 11) {
+                stockEPreco();
+            } else if (opcao == 12) {
+                pedidosFornecedores();
+            } else if (opcao == 13) {
                 Janela.abrir();
                 System.out.println("A janela abriu. O menu continua.");
-            } else if (opcao == 10) {
-                adicionarTecnico();
-            } else if (opcao == 11) {
-                listarTecnicos();
-            } else if (opcao == 12) {
-                gerirReparacao();
-            } else if (opcao == 13) {
-                consultarPorTelemovel();
-            } else if (opcao == 14) {
-                pedidosFornecedores();
             } else if (opcao == 0) {
                 gravar();
                 sair = true;
@@ -136,9 +138,28 @@ public class Main {
         System.out.println(p);
     }
 
+    /**
+     * Conta as reparações do técnico que ainda não estão entregues.
+     *
+     * @param t técnico a ver
+     * @return quantas reparações tem atribuídas e ainda não entregues
+     */
+    static int reparacoesEmCurso(Tecnico t) {
+        int n = 0;
+        for (int i = 0; i < reparacoes.size(); i++) {
+            Reparacao r = reparacoes.get(i);
+            if (r.getNomeTecnico() != null
+                    && r.getNomeTecnico().equals(t.getNome())
+                    && !r.getEstado().equals("entregue")) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     /** Pede os dados do cliente. O 0 volta ao menu sem gravar. */
     private static void adicionarCliente() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         String nome = lerNome("Nome: ");
         if (nome == null) {
             return;
@@ -174,7 +195,7 @@ public class Main {
 
     /** Pede os dados da peça. O 0 volta ao menu sem gravar. */
     private static void adicionarPeca() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         String nome = lerObrigatorio("Nome da peça: ", "O nome não pode ficar vazio.");
         if (nome == null) {
             return;
@@ -205,7 +226,7 @@ public class Main {
 
     /** Pede aparelho, tipo, nome e data limite. O 0 volta ao menu sem gravar. */
     private static void adicionarReparacao() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         String aparelho = lerObrigatorio("Aparelho e avaria: ", "O aparelho não pode ficar vazio.");
         if (aparelho == null) {
             return;
@@ -238,59 +259,55 @@ public class Main {
         }
     }
 
-    /** Mostra os estados e muda o da reparação escolhida. */
-    private static void mudarEstado() {
-        listarReparacoes();
-        if (reparacoes.isEmpty()) {
-            return;
-        }
-        System.out.println("0. Sair");
-        Integer numero = lerIndice("Número da reparação: ", reparacoes.size(), "Esse número não existe.");
-        if (numero == null) {
-            return;
-        }
+    /**
+     * Muda o estado da reparação já escolhida.
+     *
+     * @param r reparação a alterar
+     */
+    private static void mudarEstado(Reparacao r) {
         System.out.println("Estados:");
         for (int i = 0; i < Reparacao.ESTADOS.length; i++) {
             System.out.println((i + 1) + ". " + Reparacao.ESTADOS[i]);
         }
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         Integer escolha = lerIndice("Novo estado: ", Reparacao.ESTADOS.length, "Esse estado não existe.");
         if (escolha == null) {
             return;
         }
-        reparacoes.get(numero - 1).setEstado(Reparacao.ESTADOS[escolha - 1]);
-        System.out.println(reparacoes.get(numero - 1));
+        r.setEstado(Reparacao.ESTADOS[escolha - 1]);
+        System.out.println(r);
         gravar();
     }
 
     // MENU: na mesma peca da para baixar stock, aumentar stock ou mudar o preco
-    /** Na peça escolhida, baixa stock, aumenta stock ou muda o preço. */
+    /** Na peça escolhida, baixa stock, aumenta stock ou muda o preço. Fica no submenu até 0. */
     private static void stockEPreco() {
         listarPecas();
         if (pecas.isEmpty()) {
             return;
         }
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         Integer numero = lerIndice("Número da peça: ", pecas.size(), "Esse número não existe.");
         if (numero == null) {
             return;
         }
         Peca peca = pecas.get(numero - 1);
-        System.out.println(peca);
-        System.out.println("1. Baixar stock");
-        System.out.println("2. Aumentar stock");
-        System.out.println("3. Mudar preço");
-        System.out.println("0. Sair");
         while (true) {
+            System.out.println(peca);
+            System.out.println("1. Baixar stock");
+            System.out.println("2. Aumentar stock");
+            System.out.println("3. Mudar preço");
+            System.out.println("0. Voltar");
             Integer opcao = lerInteiro("Opção: ");
             if (opcao == null) {
                 return;
             }
             if (opcao == 1) {
-                while (true) {
+                boolean feito = false;
+                while (!feito) {
                     Integer qtd = lerInteiro("Quantidade a baixar: ");
                     if (qtd == null) {
-                        return;
+                        break;
                     }
                     if (qtd <= 0) {
                         outraVez("A quantidade tem de ser maior que zero.");
@@ -300,36 +317,38 @@ public class Main {
                         outraVez("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
                         continue;
                     }
-                    break;
+                    feito = true;
                 }
-                System.out.println(peca);
-                gravar();
-                return;
+                if (feito) {
+                    gravar();
+                }
+                continue;
             }
             if (opcao == 2) {
-                while (true) {
+                boolean feito = false;
+                while (!feito) {
                     Integer qtd = lerInteiro("Quantidade a aumentar: ");
                     if (qtd == null) {
-                        return;
-                    }
-                    if (peca.aumentar(qtd)) {
                         break;
                     }
-                    outraVez("A quantidade tem de ser maior que zero.");
+                    if (peca.aumentar(qtd)) {
+                        feito = true;
+                    } else {
+                        outraVez("A quantidade tem de ser maior que zero.");
+                    }
                 }
-                System.out.println(peca);
-                gravar();
-                return;
+                if (feito) {
+                    gravar();
+                }
+                continue;
             }
             if (opcao == 3) {
                 Double preco = lerPreco("Novo preço: ");
-                if (preco == null) {
-                    return;
+                if (preco != null) {
+                    peca.setPreco(preco);
+                    gravar();
                 }
-                peca.setPreco(preco);
-                System.out.println(peca);
-                gravar();
-                return;
+                continue;
             }
             outraVez("Opção desconhecida.");
         }
@@ -337,7 +356,7 @@ public class Main {
 
     /** Pede os dados do técnico. O 0 volta ao menu sem gravar. */
     private static void adicionarTecnico() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         String nome = lerNome("Nome: ");
         if (nome == null) {
             return;
@@ -359,41 +378,43 @@ public class Main {
         gravar();
     }
 
-    /** Escreve os técnicos, com o número do ecrã. */
+    /** Escreve os técnicos, com o número do ecrã e as reparações em curso. */
     private static void listarTecnicos() {
         if (tecnicos.isEmpty()) {
             System.out.println("Ainda não há técnicos.");
             return;
         }
         for (int i = 0; i < tecnicos.size(); i++) {
-            System.out.print((i + 1) + ". ");
-            mostrar(tecnicos.get(i));
+            Tecnico t = tecnicos.get(i);
+            System.out.println((i + 1) + ". " + t + " (" + reparacoesEmCurso(t) + " reparações em curso)");
         }
     }
 
-    // MENU: orcamento, autorizar, recusar, tecnico, peca, horas e custo
-    /** Na reparação escolhida, trata orçamento, autorização, técnico, peças e horas. */
+    // MENU: orcamento, autorizar, recusar, tecnico, peca, horas, estado e custo
+    /** Na reparação escolhida, trata orçamento, autorização, técnico, peças, horas e estado. Fica no submenu até 0. */
     private static void gerirReparacao() {
-        listarReparacoes();
         if (reparacoes.isEmpty()) {
+            System.out.println("Ainda não há reparações. Usa a opção 4.");
             return;
         }
-        System.out.println("0. Sair");
+        listarReparacoes();
+        System.out.println("0. Voltar");
         Integer numero = lerIndice("Número da reparação: ", reparacoes.size(), "Esse número não existe.");
         if (numero == null) {
             return;
         }
         Reparacao r = reparacoes.get(numero - 1);
-        System.out.println(r);
-        System.out.println("1. Definir orçamento");
-        System.out.println("2. Autorizar");
-        System.out.println("3. Recusar");
-        System.out.println("4. Atribuir técnico");
-        System.out.println("5. Usar peça");
-        System.out.println("6. Registar horas");
-        System.out.println("7. Ver custo");
-        System.out.println("0. Sair");
         while (true) {
+            System.out.println(r);
+            System.out.println("1. Definir orçamento");
+            System.out.println("2. Autorizar (prazo previsto em dias)");
+            System.out.println("3. Recusar");
+            System.out.println("4. Atribuir técnico");
+            System.out.println("5. Usar peça");
+            System.out.println("6. Registar horas");
+            System.out.println("7. Mudar estado");
+            System.out.println("8. Ver custo");
+            System.out.println("0. Voltar");
             Integer opcao = lerInteiro("Opção: ");
             if (opcao == null) {
                 return;
@@ -401,102 +422,111 @@ public class Main {
             if (opcao == 1) {
                 Double valor = lerPreco("Orçamento: ");
                 if (valor == null) {
-                    return;
+                    continue;
                 }
                 if (!r.definirOrcamento(valor)) {
                     outraVez("O orçamento tem de ser maior que zero.");
                     continue;
                 }
-                System.out.println(r);
                 gravar();
-                return;
+                continue;
             }
             if (opcao == 2) {
+                if (r.getOrcamento() <= 0) {
+                    System.out.println("Primeiro define o orçamento (opção 1).");
+                    continue;
+                }
                 while (true) {
                     Integer dias = lerInteiro("Dias previstos: ");
                     if (dias == null) {
-                        return;
+                        break;
                     }
                     if (r.autorizar(dias)) {
-                        System.out.println(r);
                         gravar();
-                        return;
+                        break;
                     }
-                    if (r.getOrcamento() <= 0) {
-                        outraVez("Ainda não há orçamento.");
-                    } else {
-                        outraVez("Os dias previstos têm de ser maiores que zero.");
-                    }
+                    outraVez("Os dias previstos têm de ser maiores que zero.");
                 }
+                continue;
             }
             if (opcao == 3) {
                 r.recusar();
-                System.out.println(r);
                 gravar();
-                return;
+                continue;
             }
             if (opcao == 4) {
-                listarTecnicos();
                 if (tecnicos.isEmpty()) {
-                    return;
+                    System.out.println("Ainda não há técnicos. Adiciona um na opção 7.");
+                    continue;
                 }
-                System.out.println("0. Sair");
+                listarTecnicos();
+                System.out.println("0. Voltar");
                 Integer numTec = lerIndice("Número do técnico: ", tecnicos.size(), "Esse número não existe.");
                 if (numTec == null) {
-                    return;
+                    continue;
                 }
                 r.atribuirTecnico(tecnicos.get(numTec - 1));
-                System.out.println(r);
                 gravar();
-                return;
+                continue;
             }
             if (opcao == 5) {
-                listarPecas();
                 if (pecas.isEmpty()) {
-                    return;
+                    System.out.println("Ainda não há peças. Adiciona uma na opção 9.");
+                    continue;
                 }
-                System.out.println("0. Sair");
+                listarPecas();
+                System.out.println("0. Voltar");
                 Integer numPeca = lerIndice("Número da peça: ", pecas.size(), "Esse número não existe.");
                 if (numPeca == null) {
-                    return;
+                    continue;
                 }
                 Peca peca = pecas.get(numPeca - 1);
-                while (true) {
+                boolean feito = false;
+                while (!feito) {
                     Integer qtd = lerInteiro("Quantidade: ");
                     if (qtd == null) {
-                        return;
+                        break;
                     }
                     if (qtd <= 0) {
                         outraVez("A quantidade tem de ser maior que zero.");
                         continue;
                     }
                     if (!r.usarPeca(peca, qtd)) {
-                        outraVez("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
+                        outraVez("Stock insuficiente. Pode fazer um pedido na opção 12 (Pedidos a fornecedores).");
                         continue;
                     }
-                    break;
+                    feito = true;
                 }
-                System.out.println(r);
-                gravar();
-                return;
+                if (feito) {
+                    gravar();
+                }
+                continue;
             }
             if (opcao == 6) {
-                while (true) {
+                boolean feito = false;
+                while (!feito) {
                     Double h = lerDouble("Horas: ");
                     if (h == null) {
-                        return;
+                        break;
                     }
                     if (r.adicionarHoras(h)) {
-                        System.out.println(r);
-                        gravar();
-                        return;
+                        feito = true;
+                    } else {
+                        outraVez("As horas têm de ser maiores que zero.");
                     }
-                    outraVez("As horas têm de ser maiores que zero.");
                 }
+                if (feito) {
+                    gravar();
+                }
+                continue;
             }
             if (opcao == 7) {
+                mudarEstado(r);
+                continue;
+            }
+            if (opcao == 8) {
                 System.out.println("Custo: " + r.custoEmEuros());
-                return;
+                continue;
             }
             outraVez("Opção desconhecida.");
         }
@@ -504,7 +534,7 @@ public class Main {
 
     /** Procura o cliente pelo telemóvel e lista as reparações dele. */
     private static void consultarPorTelemovel() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         Long telefone = lerTelemovel();
         if (telefone == null) {
             return;
@@ -534,36 +564,36 @@ public class Main {
     }
 
     // MENU: novo pedido, listar e receber
-    /** Pedidos a fornecedores: criar, listar ou receber. */
+    /** Pedidos a fornecedores: criar, listar ou receber. Fica no submenu até 0. */
     private static void pedidosFornecedores() {
-        System.out.println("1. Novo pedido");
-        System.out.println("2. Listar pedidos");
-        System.out.println("3. Receber pedido");
-        System.out.println("0. Sair");
         while (true) {
+            System.out.println("1. Novo pedido");
+            System.out.println("2. Listar pedidos");
+            System.out.println("3. Receber pedido");
+            System.out.println("0. Voltar");
             Integer opcao = lerInteiro("Opção: ");
             if (opcao == null) {
                 return;
             }
             if (opcao == 1) {
                 novoPedido();
-                return;
+                continue;
             }
             if (opcao == 2) {
                 listarPedidos();
-                return;
+                continue;
             }
             if (opcao == 3) {
                 receberPedido();
-                return;
+                continue;
             }
             outraVez("Opção desconhecida.");
         }
     }
 
-    /** Pede os dados do pedido. O 0 volta ao menu sem gravar. */
+    /** Pede os dados do pedido. O 0 cancela e volta ao submenu. */
     private static void novoPedido() {
-        System.out.println("0. Sair");
+        System.out.println("0. Voltar");
         String nome = lerObrigatorio("Nome da peça: ", "O nome não pode ficar vazio.");
         if (nome == null) {
             return;
@@ -598,11 +628,19 @@ public class Main {
 
     /** Recebe o pedido escolhido e aumenta o stock da peça escolhida. */
     private static void receberPedido() {
-        listarPedidos();
-        if (pedidos.isEmpty()) {
+        boolean haPorReceber = false;
+        for (int i = 0; i < pedidos.size(); i++) {
+            if (!pedidos.get(i).isRecebido()) {
+                haPorReceber = true;
+                break;
+            }
+        }
+        if (!haPorReceber) {
+            System.out.println("Ainda não há pedidos por receber. Faz um na opção 1.");
             return;
         }
-        System.out.println("0. Sair");
+        listarPedidos();
+        System.out.println("0. Voltar");
         Integer numPed = lerIndice("Número do pedido: ", pedidos.size(), "Esse número não existe.");
         if (numPed == null) {
             return;
@@ -612,11 +650,12 @@ public class Main {
             System.out.println("Esse pedido já foi recebido.");
             return;
         }
-        listarPecas();
         if (pecas.isEmpty()) {
+            System.out.println("Ainda não há peças. Adiciona uma na opção 9.");
             return;
         }
-        System.out.println("0. Sair");
+        listarPecas();
+        System.out.println("0. Voltar");
         Integer numPeca = lerIndice("Número da peça a aumentar: ", pecas.size(), "Esse número não existe.");
         if (numPeca == null) {
             return;
