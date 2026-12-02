@@ -125,8 +125,13 @@ public class Main {
             } else if (opcao == 13) {
                 System.out.println(textoEstatisticas());
             } else if (opcao == 14) {
-                Janela.abrir();
-                System.out.println("A janela abriu. O menu continua.");
+                if (java.awt.GraphicsEnvironment.isHeadless()) {
+                    // sem ecrã (por exemplo no Docker) a janela não pode abrir
+                    System.out.println("Sem ecrã: a janela só abre fora do Docker.");
+                } else {
+                    Janela.abrir();
+                    System.out.println("A janela abriu. O menu continua.");
+                }
             } else if (opcao == 0) {
                 gravar();
                 sair = true;

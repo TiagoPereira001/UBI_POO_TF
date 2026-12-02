@@ -87,6 +87,10 @@ Outros:
 14. Abrir janela Swing
 0. Sair
 
+## Docker (opcional)
+
+Também dá para correr a consola em Docker, como alternativa: `docker build -t repara-santos .` e `docker run -it --rm -v "$PWD/dados:/app/dados" repara-santos`. A janela Swing só abre fora do Docker. Mais detalhes em `COMANDOS.md`.
+
 ## Classes em `src/`
 
 - `src/Pessoa.java`: classe abstrata serializável com nome, telemóvel e método abstrato `getTipo()`

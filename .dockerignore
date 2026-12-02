@@ -1,0 +1,6 @@
+# só entram src/, test/, lib/ e MANIFEST.MF
+*
+!src/
+!test/
+!lib/
+!MANIFEST.MF

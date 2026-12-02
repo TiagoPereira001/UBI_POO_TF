@@ -174,6 +174,25 @@ plantuml -tsvg diagrama_classes.puml
 
 Depois regenerar o PDF do relatório.
 
+## Docker (opcional, forma secundária)
+
+A forma principal de correr o projeto continua a ser `javac` e `java` (secções acima). O Docker é só uma alternativa, para correr com o JDK 17 certo sem o instalar. Precisa do Docker Desktop aberto.
+
+```bash
+docker build -t repara-santos .
+docker run -it --rm -v "$PWD/dados:/app/dados" repara-santos
+```
+
+No Windows (PowerShell), o segundo comando fica:
+
+```powershell
+docker run -it --rm -v "${PWD}/dados:/app/dados" repara-santos
+```
+
+- O `docker build` compila, corre os testes JUnit e gera o `ReparaSantos.jar`. Se algum teste falhar, a imagem não é criada.
+- O `-v` liga a pasta `dados/` do computador à do container, por isso os `.dat` ficam gravados fora do Docker.
+- A janela Swing (opção 14) não abre no Docker, porque o container não tem ecrã. O programa avisa e o menu continua.
+
 ## Relatório e apresentação (LaTeX)
 
 ```bash
