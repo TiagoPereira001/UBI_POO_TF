@@ -83,7 +83,7 @@
 \begin{frame}{Organização da aplicação}
   \centering
   \begin{tikzpicture}[font=\small, node distance=.5cm, box/.style={draw=ubi,thick,minimum height=0.88cm,align=center,inner sep=6pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
-    \node[box,minimum width=4.2cm] (cli) {Consola (\texttt{Main})\\menu 0--14 e validações};
+    \node[box,minimum width=4.2cm] (cli) {Consola (\texttt{Main})\\menu 0--14 e gravação};
     \node[box,minimum width=4.2cm,right=1.8cm of cli] (gui) {Janela Swing (\texttt{Janela})\\5 separadores};
     \node[box,minimum width=6.2cm,below=0.7cm of cli,xshift=3.0cm] (dados) {Domínio (7 classes)\\Pessoa $\cdot$ Cliente $\cdot$ Técnico $\cdot$ Custeável $\cdot$ Peça $\cdot$ Reparação $\cdot$ PedidoPeça};
     \node[box,minimum width=6.2cm,below=0.7cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream $\cdot$ ObjectOutputStream};
@@ -92,7 +92,7 @@
     \draw[arr] (dados) -- (ficheiros);
   \end{tikzpicture}
   \vfill
-  \small Decisões: 9 classes sem BD $\cdot$ validações num só sítio (\texttt{Main.erro*}) $\cdot$ 1 \texttt{.dat} por lista.
+  \small Decisões: 9 classes sem BD $\cdot$ validações em \texttt{Pessoa}/\texttt{Cliente}/\texttt{Main} $\cdot$ 1 \texttt{.dat} por lista.
 \end{frame}
 
 % 4 — menu da consola
@@ -130,7 +130,7 @@
       \scriptsize Separador Estatísticas
   \end{columns}
   \vfill
-  \scriptsize 5 separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas) $\cdot$ mesmas listas e validações do \texttt{Main} $\cdot$ opção 14.
+  \scriptsize 5 separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas) $\cdot$ listas do \texttt{Main} e validações de \texttt{Pessoa}/\texttt{Cliente}/\texttt{Main} $\cdot$ opção 14.
 \end{frame}
 
 % 6 — UML
@@ -262,7 +262,7 @@ private static void gravarUm(String caminho, Object lista) {
 \begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
     \column{.55\textwidth}
-      \textbf{32 testes JUnit 4} (\texttt{OK (32 tests)})\par
+      \textbf{33 testes JUnit 4} (\texttt{OK (33 tests)})\par
 \begin{lstlisting}[style=java]
 @Test
 public void testGetTipoDeClienteComReferenciaPessoa() {
@@ -273,7 +273,7 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 }
 \end{lstlisting}
       \scriptsize\color{gray}Código em \texttt{test/PessoaTest.java}\par\color{ink}
-      \scriptsize \texttt{PecaTest} (6) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5) $\cdot$ \texttt{EstatisticasTest} (4)
+      \scriptsize \texttt{PecaTest} (7) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5) $\cdot$ \texttt{EstatisticasTest} (4)
     \column{.42\textwidth}
       \textbf{JavaDoc e JAR (Java 17)}\par
       \scriptsize \texttt{javadoc -private -d doc src/*.java} (0 avisos; \texttt{@param}, \texttt{@return}, \texttt{@see}, \texttt{@author}).\par
@@ -306,7 +306,7 @@ java -jar ReparaSantos.jar
     Consulta por telefone e histórico & \texttt{Main} opção 3 (procura por telemóvel) \\
     Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{custo()}/\texttt{detalheCusto()}, \texttt{PedidoPeca} (7--12) \\
     Estatísticas (§1 + tema 8) & Opção 13 / separador Estatísticas: peças, volume, faturação, estados \\
-    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (32 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
+    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (33 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
   \end{tabular}
 \end{frame}
 

@@ -6,7 +6,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Bolota (54254) e Tiago Pereira (55019).
 
-Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção 13, janela Swing opcional na opção 14, gravação em ficheiro com `File` e `ObjectStreams`, 32 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
+Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção 13, janela Swing opcional na opção 14, gravação em ficheiro com `File` e `ObjectStreams`, 33 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
 
 ## Estrutura das pastas
 
@@ -93,15 +93,15 @@ Também dá para correr a consola em Docker, como alternativa: `docker build -t 
 
 ## Classes em `src/`
 
-- `src/Pessoa.java`: classe abstrata serializável com nome, telemóvel e método abstrato `getTipo()`
-- `src/Cliente.java`: estende `Pessoa`, guarda NIF e morada, tem construtor de cópia (sobrecarga) e `@Override` de `getTipo()` e `toString()`
+- `src/Pessoa.java`: classe abstrata serializável com nome, telemóvel, método abstrato `getTipo()` e validações `erroNome`, `erroTelemovel` e `protected static digitosCertos`
+- `src/Cliente.java`: estende `Pessoa`, guarda NIF e morada, valida NIF em `erroNif` (usa `digitosCertos` por herança), tem construtor de cópia (sobrecarga) e `@Override` de `getTipo()` e `toString()`
 - `src/Tecnico.java`: estende `Pessoa`, guarda especialidade e preço por hora, com `@Override` de `getTipo()` e `toString()`
 - `src/Custeavel.java`: interface com `custo()` e método `default custoEmEuros()`
 - `src/Reparacao.java`: implementa `Serializable` e `Custeavel`; gere aparelho, tipo (`Telemóvel`, `Computador`, `Eletrodoméstico`, `Outro`), estado, data limite, orçamento, autorização com prazo em dias, horas e minutos (`dd-MM-yyyy HH:mm`), técnico, peças usadas, horas, custo total (com `Locale.US`) e `detalheCusto()` com aviso se passar o orçamento; sobrecarga nos construtores, em `usarPeca` e em `autorizar`
 - `src/PedidoPeca.java`: implementa `Serializable` e `Custeavel`; gere pedidos a fornecedores e `receber(Peca)` aumenta o stock
-- `src/Peca.java`: nome, preço e stock; `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
-- `src/Main.java`: menu 0 a 14 por grupos, estatísticas (`textoEstatisticas`), método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
-- `src/Janela.java`: janela Swing opcional aberta na opção 14, com cinco separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas); usa as mesmas validações do `Main`, escolhe o tipo de aparelho e o cliente em listas, tem um calendário para a data limite e volta a ler as listas quando se muda de separador
+- `src/Peca.java`: nome, preço, stock e contador `vezesUsada` (`getVezesUsada`, `contarUso`); `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
+- `src/Main.java`: menu 0 a 14 por grupos (submenus de reparação e stock divididos num método por opção), estatísticas (`textoEstatisticas` com `vezesUsada` e arrays simples), `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações de teclado (`erroPreco`, `erroQuantidade`, `erroData`, `erroVazio`) e gravação com `try-with-resources`
+- `src/Janela.java`: janela Swing opcional aberta na opção 14, com cinco separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas); usa as validações de `Pessoa`, `Cliente` e `Main`, escolhe o tipo de aparelho e o cliente em listas, tem um calendário para a data limite e volta a ler as listas quando se muda de separador
 
 ## Commits
 
