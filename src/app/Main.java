@@ -109,7 +109,6 @@ public class Main {
                 System.out.println(Estatisticas.textoEstatisticas());
             } else if (opcao == 14) {
                 if (java.awt.GraphicsEnvironment.isHeadless()) {
-                    // sem ecrã (por exemplo no Docker) a janela não pode abrir
                     System.out.println("Sem ecrã: a janela só abre fora do Docker.");
                 } else {
                     Janela.abrir();

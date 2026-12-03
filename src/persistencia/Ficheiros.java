@@ -39,7 +39,6 @@ public class Ficheiros {
     private Ficheiros() {
     }
 
-    // GRAVAR: as cinco listas, cada uma no seu ficheiro
     /** Grava as cinco listas, cada uma no seu ficheiro. */
     public static void gravar() {
         new File("dados").mkdir();
