@@ -152,7 +152,6 @@ public class Janela extends JFrame {
     private final JComboBox<Peca> pecaDoPedido = new JComboBox<Peca>();
 
     /** Monta a janela com cinco separadores pela ordem do menu. */
-    @SuppressWarnings("this-escape")
     public Janela() {
         super("Repara Santos");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -489,12 +488,12 @@ public class Janela extends JFrame {
         String telefone = telefoneCliente.getText().trim();
         String nif = nifCliente.getText().trim();
         String morada = moradaCliente.getText().trim();
-        String erro = Main.erroNome(nome);
+        String erro = Pessoa.erroNome(nome);
         if (erro == null) {
-            erro = Main.erroTelemovel(telefone);
+            erro = Pessoa.erroTelemovel(telefone);
         }
         if (erro == null) {
-            erro = Main.erroNif(nif);
+            erro = Cliente.erroNif(nif);
         }
         if (erro == null) {
             erro = Main.erroVazio(morada, "A morada não pode ficar vazia.");
@@ -511,7 +510,7 @@ public class Janela extends JFrame {
     /** Procura um cliente pelo telemóvel e mostra as suas reparações. */
     private void consultarPorTelemovel() {
         String texto = telefoneConsulta.getText().trim();
-        String erro = Main.erroTelemovel(texto);
+        String erro = Pessoa.erroTelemovel(texto);
         if (mostrarErro(erro)) {
             return;
         }
@@ -825,9 +824,9 @@ public class Janela extends JFrame {
         String telefone = telefoneTecnico.getText().trim();
         String especialidade = especialidadeTecnico.getText().trim();
         String preco = precoHoraTecnico.getText().trim();
-        String erro = Main.erroNome(nome);
+        String erro = Pessoa.erroNome(nome);
         if (erro == null) {
-            erro = Main.erroTelemovel(telefone);
+            erro = Pessoa.erroTelemovel(telefone);
         }
         if (erro == null) {
             erro = Main.erroVazio(especialidade, "A especialidade não pode ficar vazia.");
@@ -882,7 +881,12 @@ public class Janela extends JFrame {
         if (quantidade == null) {
             return;
         }
-        boolean alterou = baixar ? peca.baixar(quantidade) : peca.aumentar(quantidade);
+        boolean alterou;
+        if (baixar) {
+            alterou = peca.baixar(quantidade);
+        } else {
+            alterou = peca.aumentar(quantidade);
+        }
         if (!alterou) {
             if (baixar) {
                 avisar("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
@@ -975,7 +979,7 @@ public class Janela extends JFrame {
      */
     private Integer prazoCampo(String texto) {
         if (texto.equals("")) {
-            return Integer.valueOf(0);
+            return 0;
         }
         try {
             int valor = Integer.parseInt(texto);
@@ -983,7 +987,7 @@ public class Janela extends JFrame {
                 avisar("Tem de ser 0 ou mais.");
                 return null;
             }
-            return Integer.valueOf(valor);
+            return valor;
         } catch (NumberFormatException e) {
             avisar("Tem de ser um número inteiro.");
             return null;

@@ -61,6 +61,19 @@ public class Cliente extends Pessoa {
     }
 
     /**
+     * Diz o erro do NIF, ou null se servir.
+     *
+     * @param texto o que foi escrito
+     * @return a frase do erro, ou null se forem 9 dígitos
+     */
+    public static String erroNif(String texto) {
+        if (texto != null && digitosCertos(texto, 9)) {
+            return null;
+        }
+        return "O NIF tem de ter 9 dígitos.";
+    }
+
+    /**
      * Devolve a morada.
      *
      * @return morada

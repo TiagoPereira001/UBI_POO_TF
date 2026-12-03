@@ -202,47 +202,21 @@ public class Main {
     static String textoPecasMaisMenosUsadas() {
         StringBuilder texto = new StringBuilder();
         texto.append("Peças mais e menos usadas\n");
-        ArrayList<String> nomes = new ArrayList<String>();
-        ArrayList<Integer> quantidades = new ArrayList<Integer>();
-        for (int i = 0; i < pecas.size(); i++) {
-            nomes.add(pecas.get(i).getNome());
-            quantidades.add(Integer.valueOf(0));
-        }
-        for (int i = 0; i < reparacoes.size(); i++) {
-            ArrayList<String> usadas = reparacoes.get(i).getPecasUsadas();
-            for (int j = 0; j < usadas.size(); j++) {
-                String linha = usadas.get(j);
-                int sep = linha.indexOf(" x ");
-                if (sep <= 0) {
-                    continue;
-                }
-                int qtd;
-                try {
-                    qtd = Integer.parseInt(linha.substring(0, sep).trim());
-                } catch (NumberFormatException e) {
-                    continue;
-                }
-                String nome = linha.substring(sep + 3).trim();
-                int idx = indiceNome(nomes, nome);
-                if (idx < 0) {
-                    nomes.add(nome);
-                    quantidades.add(Integer.valueOf(qtd));
-                } else {
-                    quantidades.set(idx, Integer.valueOf(quantidades.get(idx).intValue() + qtd));
-                }
-            }
-        }
-        if (nomes.isEmpty()) {
+        if (pecas.isEmpty()) {
             texto.append("Ainda não há peças usadas nas reparações.\n");
             return texto.toString();
         }
-        ordenarPorQuantidade(nomes, quantidades);
+        Peca[] ordem = new Peca[pecas.size()];
+        for (int i = 0; i < pecas.size(); i++) {
+            ordem[i] = pecas.get(i);
+        }
+        ordenarPecas(ordem);
         texto.append("Mais usadas:\n");
         boolean algumaUsada = false;
-        for (int i = nomes.size() - 1; i >= 0; i--) {
-            if (quantidades.get(i).intValue() > 0) {
-                texto.append("- ").append(nomes.get(i)).append(": ")
-                    .append(quantidades.get(i)).append("\n");
+        for (int i = ordem.length - 1; i >= 0; i--) {
+            if (ordem[i].getVezesUsada() > 0) {
+                texto.append("- ").append(ordem[i].getNome()).append(": ")
+                    .append(ordem[i].getVezesUsada()).append("\n");
                 algumaUsada = true;
             }
         }
@@ -250,9 +224,9 @@ public class Main {
             texto.append("(nenhuma peça usada ainda)\n");
         }
         texto.append("Menos usadas (incluindo zero):\n");
-        for (int i = 0; i < nomes.size(); i++) {
-            texto.append("- ").append(nomes.get(i)).append(": ")
-                .append(quantidades.get(i)).append("\n");
+        for (int i = 0; i < ordem.length; i++) {
+            texto.append("- ").append(ordem[i].getNome()).append(": ")
+                .append(ordem[i].getVezesUsada()).append("\n");
         }
         return texto.toString();
     }
@@ -265,31 +239,33 @@ public class Main {
     static String textoClientesMaiorVolume() {
         StringBuilder texto = new StringBuilder();
         texto.append("Clientes com maior volume (custo das reparações)\n");
-        ArrayList<String> nomes = new ArrayList<String>();
-        ArrayList<Double> totais = new ArrayList<Double>();
-        for (int i = 0; i < clientes.size(); i++) {
-            nomes.add(clientes.get(i).getNome());
-            totais.add(Double.valueOf(0));
-        }
-        for (int i = 0; i < reparacoes.size(); i++) {
-            Reparacao r = reparacoes.get(i);
-            String nome = r.getNomeCliente();
-            int idx = indiceNome(nomes, nome);
-            if (idx < 0) {
-                nomes.add(nome);
-                totais.add(Double.valueOf(r.custo()));
-            } else {
-                totais.set(idx, Double.valueOf(totais.get(idx).doubleValue() + r.custo()));
-            }
-        }
-        if (nomes.isEmpty()) {
+        int capacidade = clientes.size() + reparacoes.size();
+        if (capacidade == 0) {
             texto.append("Ainda não há clientes nem reparações.\n");
             return texto.toString();
         }
-        ordenarPorTotal(nomes, totais);
-        for (int i = nomes.size() - 1; i >= 0; i--) {
-            texto.append("- ").append(nomes.get(i)).append(": ")
-                .append(String.format(Locale.US, "%.2f eur", totais.get(i))).append("\n");
+        String[] nomes = new String[capacidade];
+        double[] totais = new double[capacidade];
+        int n = clientes.size();
+        for (int i = 0; i < clientes.size(); i++) {
+            nomes[i] = clientes.get(i).getNome();
+            totais[i] = 0;
+        }
+        for (int i = 0; i < reparacoes.size(); i++) {
+            Reparacao r = reparacoes.get(i);
+            int idx = indiceNome(nomes, n, r.getNomeCliente());
+            if (idx < 0) {
+                nomes[n] = r.getNomeCliente();
+                totais[n] = r.custo();
+                n++;
+            } else {
+                totais[idx] = totais[idx] + r.custo();
+            }
+        }
+        ordenarPorTotal(nomes, totais, n);
+        for (int i = n - 1; i >= 0; i--) {
+            texto.append("- ").append(nomes[i]).append(": ")
+                .append(String.format(Locale.US, "%.2f eur", totais[i])).append("\n");
         }
         return texto.toString();
     }
@@ -383,15 +359,16 @@ public class Main {
     }
 
     /**
-     * Índice do nome na lista, ou -1.
+     * Índice do nome nos primeiros n lugares, ou -1.
      *
-     * @param nomes lista de nomes
+     * @param nomes nomes já preenchidos
+     * @param n quantos nomes estão preenchidos
      * @param nome nome a procurar
      * @return índice, ou -1
      */
-    private static int indiceNome(ArrayList<String> nomes, String nome) {
-        for (int i = 0; i < nomes.size(); i++) {
-            if (nomes.get(i).equals(nome)) {
+    private static int indiceNome(String[] nomes, int n, String nome) {
+        for (int i = 0; i < n; i++) {
+            if (nomes[i].equals(nome)) {
                 return i;
             }
         }
@@ -399,42 +376,40 @@ public class Main {
     }
 
     /**
-     * Ordena nomes e quantidades por quantidade crescente (bubble).
+     * Ordena as peças da menos usada para a mais usada.
+     * Não mexe na lista do stock.
      *
-     * @param nomes nomes das peças
-     * @param quantidades quantidades usadas
+     * @param ordem cópia das peças
      */
-    private static void ordenarPorQuantidade(ArrayList<String> nomes, ArrayList<Integer> quantidades) {
-        for (int i = 0; i < nomes.size() - 1; i++) {
-            for (int j = 0; j < nomes.size() - 1 - i; j++) {
-                if (quantidades.get(j).intValue() > quantidades.get(j + 1).intValue()) {
-                    Integer tmpQ = quantidades.get(j);
-                    quantidades.set(j, quantidades.get(j + 1));
-                    quantidades.set(j + 1, tmpQ);
-                    String tmpN = nomes.get(j);
-                    nomes.set(j, nomes.get(j + 1));
-                    nomes.set(j + 1, tmpN);
+    private static void ordenarPecas(Peca[] ordem) {
+        for (int i = 0; i < ordem.length - 1; i++) {
+            for (int j = 0; j < ordem.length - 1 - i; j++) {
+                if (ordem[j].getVezesUsada() > ordem[j + 1].getVezesUsada()) {
+                    Peca tmp = ordem[j];
+                    ordem[j] = ordem[j + 1];
+                    ordem[j + 1] = tmp;
                 }
             }
         }
     }
 
     /**
-     * Ordena nomes e totais por total crescente (bubble).
+     * Ordena os primeiros n nomes pelo total, do menor para o maior.
      *
      * @param nomes nomes dos clientes
      * @param totais totais em euros
+     * @param n quantos clientes há
      */
-    private static void ordenarPorTotal(ArrayList<String> nomes, ArrayList<Double> totais) {
-        for (int i = 0; i < nomes.size() - 1; i++) {
-            for (int j = 0; j < nomes.size() - 1 - i; j++) {
-                if (totais.get(j).doubleValue() > totais.get(j + 1).doubleValue()) {
-                    Double tmpT = totais.get(j);
-                    totais.set(j, totais.get(j + 1));
-                    totais.set(j + 1, tmpT);
-                    String tmpN = nomes.get(j);
-                    nomes.set(j, nomes.get(j + 1));
-                    nomes.set(j + 1, tmpN);
+    private static void ordenarPorTotal(String[] nomes, double[] totais, int n) {
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (totais[j] > totais[j + 1]) {
+                    double tmpT = totais[j];
+                    totais[j] = totais[j + 1];
+                    totais[j + 1] = tmpT;
+                    String tmpN = nomes[j];
+                    nomes[j] = nomes[j + 1];
+                    nomes[j + 1] = tmpN;
                 }
             }
         }
@@ -599,54 +574,77 @@ public class Main {
                 return;
             }
             if (opcao == 1) {
-                boolean feito = false;
-                while (!feito) {
-                    Integer qtd = lerInteiro("Quantidade a baixar: ");
-                    if (qtd == null) {
-                        break;
-                    }
-                    if (qtd <= 0) {
-                        outraVez("A quantidade tem de ser maior que zero.");
-                        continue;
-                    }
-                    if (!peca.baixar(qtd)) {
-                        outraVez("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
-                        continue;
-                    }
-                    feito = true;
-                }
-                if (feito) {
-                    gravar();
-                }
+                baixarStock(peca);
+            } else if (opcao == 2) {
+                aumentarStock(peca);
+            } else if (opcao == 3) {
+                mudarPrecoDaPeca(peca);
+            } else {
+                outraVez("Opção desconhecida.");
+            }
+        }
+    }
+
+    /**
+     * Baixa o stock da peça escolhida.
+     *
+     * @param peca peça a alterar
+     */
+    private static void baixarStock(Peca peca) {
+        boolean feito = false;
+        while (!feito) {
+            Integer qtd = lerInteiro("Quantidade a baixar: ");
+            if (qtd == null) {
+                break;
+            }
+            if (qtd <= 0) {
+                outraVez("A quantidade tem de ser maior que zero.");
                 continue;
             }
-            if (opcao == 2) {
-                boolean feito = false;
-                while (!feito) {
-                    Integer qtd = lerInteiro("Quantidade a aumentar: ");
-                    if (qtd == null) {
-                        break;
-                    }
-                    if (peca.aumentar(qtd)) {
-                        feito = true;
-                    } else {
-                        outraVez("A quantidade tem de ser maior que zero.");
-                    }
-                }
-                if (feito) {
-                    gravar();
-                }
+            if (!peca.baixar(qtd)) {
+                outraVez("Não pode ficar negativo. Stock atual: " + peca.getQuantidade() + ".");
                 continue;
             }
-            if (opcao == 3) {
-                Double preco = lerPreco("Novo preço: ");
-                if (preco != null) {
-                    peca.setPreco(preco);
-                    gravar();
-                }
-                continue;
+            feito = true;
+        }
+        if (feito) {
+            gravar();
+        }
+    }
+
+    /**
+     * Aumenta o stock da peça escolhida.
+     *
+     * @param peca peça a alterar
+     */
+    private static void aumentarStock(Peca peca) {
+        boolean feito = false;
+        while (!feito) {
+            Integer qtd = lerInteiro("Quantidade a aumentar: ");
+            if (qtd == null) {
+                break;
             }
-            outraVez("Opção desconhecida.");
+            if (peca.aumentar(qtd)) {
+                feito = true;
+            } else {
+                outraVez("A quantidade tem de ser maior que zero.");
+            }
+        }
+        if (feito) {
+            gravar();
+        }
+    }
+
+    /**
+     * Muda o preço da peça escolhida.
+     *
+     * @param peca peça a alterar
+     */
+    private static void mudarPrecoDaPeca(Peca peca) {
+        Double preco = lerPreco("Novo preço: ");
+        if (preco != null) {
+            peca.setPreco(preco);
+            gravar();
         }
     }
 
@@ -716,132 +714,181 @@ public class Main {
                 return;
             }
             if (opcao == 1) {
-                Double valor = lerPreco("Orçamento: ");
-                if (valor == null) {
-                    continue;
-                }
-                if (!r.definirOrcamento(valor)) {
-                    outraVez("O orçamento tem de ser maior que zero.");
-                    continue;
-                }
-                gravar();
-                continue;
-            }
-            if (opcao == 2) {
-                if (r.getOrcamento() <= 0) {
-                    System.out.println("Primeiro define o orçamento (opção 1).");
-                    continue;
-                }
-                while (true) {
-                    Integer dias = lerPrazo("Dias (0 ou mais, s para voltar): ");
-                    if (dias == null) {
-                        break;
-                    }
-                    Integer horas = lerPrazo("Horas (0 ou mais, s para voltar): ");
-                    if (horas == null) {
-                        break;
-                    }
-                    Integer minutos = lerPrazo("Minutos (0 ou mais, s para voltar): ");
-                    if (minutos == null) {
-                        break;
-                    }
-                    if (dias == 0 && horas == 0 && minutos == 0) {
-                        System.out.println("O prazo não pode ser 0 dias, 0 horas e 0 minutos.");
-                        continue;
-                    }
-                    if (r.autorizar(dias, horas, minutos)) {
-                        gravar();
-                        break;
-                    }
-                    outraVez("Não foi possível autorizar.");
-                }
-                continue;
-            }
-            if (opcao == 3) {
-                r.recusar();
-                gravar();
-                continue;
-            }
-            if (opcao == 4) {
-                if (tecnicos.isEmpty()) {
-                    System.out.println("Ainda não há técnicos. Adiciona um na opção 7.");
-                    continue;
-                }
-                listarTecnicos();
-                System.out.println("0. Voltar");
-                Integer numTec = lerIndice("Número do técnico: ", tecnicos.size(), "Esse número não existe.");
-                if (numTec == null) {
-                    continue;
-                }
-                r.atribuirTecnico(tecnicos.get(numTec - 1));
-                gravar();
-                continue;
-            }
-            if (opcao == 5) {
-                if (pecas.isEmpty()) {
-                    System.out.println("Ainda não há peças. Adiciona uma na opção 9.");
-                    continue;
-                }
-                listarPecas();
-                System.out.println("0. Voltar");
-                Integer numPeca = lerIndice("Número da peça: ", pecas.size(), "Esse número não existe.");
-                if (numPeca == null) {
-                    continue;
-                }
-                Peca peca = pecas.get(numPeca - 1);
-                boolean feito = false;
-                while (!feito) {
-                    Integer qtd = lerInteiro("Quantidade: ");
-                    if (qtd == null) {
-                        break;
-                    }
-                    if (qtd <= 0) {
-                        outraVez("A quantidade tem de ser maior que zero.");
-                        continue;
-                    }
-                    if (!r.usarPeca(peca, qtd)) {
-                        outraVez("Stock insuficiente. Pode fazer um pedido na opção 12 (Pedidos a fornecedores).");
-                        continue;
-                    }
-                    System.out.println("Peça usada. Total: "
-                        + String.format(Locale.US, "%.2f", r.getCustoMaterial()) + " eur.");
-                    feito = true;
-                }
-                if (feito) {
-                    gravar();
-                }
-                continue;
-            }
-            if (opcao == 6) {
-                boolean feito = false;
-                while (!feito) {
-                    Double h = lerDouble("Horas: ");
-                    if (h == null) {
-                        break;
-                    }
-                    if (r.adicionarHoras(h)) {
-                        System.out.println("Horas registadas. Total: "
-                            + String.format(Locale.US, "%.1f", r.getHoras()) + " h.");
-                        feito = true;
-                    } else {
-                        outraVez("As horas têm de ser maiores que zero.");
-                    }
-                }
-                if (feito) {
-                    gravar();
-                }
-                continue;
-            }
-            if (opcao == 7) {
+                definirOrcamento(r);
+            } else if (opcao == 2) {
+                autorizar(r);
+            } else if (opcao == 3) {
+                recusar(r);
+            } else if (opcao == 4) {
+                atribuirTecnico(r);
+            } else if (opcao == 5) {
+                usarPeca(r);
+            } else if (opcao == 6) {
+                registarHoras(r);
+            } else if (opcao == 7) {
                 mudarEstado(r);
-                continue;
+            } else if (opcao == 8) {
+                verCusto(r);
+            } else {
+                outraVez("Opção desconhecida.");
             }
-            if (opcao == 8) {
-                System.out.println(r.detalheCusto());
-                continue;
-            }
-            outraVez("Opção desconhecida.");
         }
+    }
+
+    /**
+     * Pede o orçamento da reparação.
+     *
+     * @param r reparação a alterar
+     */
+    private static void definirOrcamento(Reparacao r) {
+        Double valor = lerPreco("Orçamento: ");
+        if (valor == null) {
+            return;
+        }
+        if (!r.definirOrcamento(valor)) {
+            outraVez("O orçamento tem de ser maior que zero.");
+            return;
+        }
+        gravar();
+    }
+
+    /**
+     * Pede o prazo em dias, horas e minutos e autoriza.
+     *
+     * @param r reparação a alterar
+     */
+    private static void autorizar(Reparacao r) {
+        if (r.getOrcamento() <= 0) {
+            System.out.println("Primeiro define o orçamento (opção 1).");
+            return;
+        }
+        while (true) {
+            Integer dias = lerPrazo("Dias (0 ou mais, s para voltar): ");
+            if (dias == null) {
+                return;
+            }
+            Integer horas = lerPrazo("Horas (0 ou mais, s para voltar): ");
+            if (horas == null) {
+                return;
+            }
+            Integer minutos = lerPrazo("Minutos (0 ou mais, s para voltar): ");
+            if (minutos == null) {
+                return;
+            }
+            if (dias == 0 && horas == 0 && minutos == 0) {
+                System.out.println("O prazo não pode ser 0 dias, 0 horas e 0 minutos.");
+                continue;
+            }
+            if (r.autorizar(dias, horas, minutos)) {
+                gravar();
+                return;
+            }
+            outraVez("Não foi possível autorizar.");
+        }
+    }
+
+    /**
+     * Marca a reparação como não autorizada.
+     *
+     * @param r reparação a alterar
+     */
+    private static void recusar(Reparacao r) {
+        r.recusar();
+        gravar();
+    }
+
+    /**
+     * Atribui um técnico da lista à reparação.
+     *
+     * @param r reparação a alterar
+     */
+    private static void atribuirTecnico(Reparacao r) {
+        if (tecnicos.isEmpty()) {
+            System.out.println("Ainda não há técnicos. Adiciona um na opção 7.");
+            return;
+        }
+        listarTecnicos();
+        System.out.println("0. Voltar");
+        Integer numTec = lerIndice("Número do técnico: ", tecnicos.size(), "Esse número não existe.");
+        if (numTec == null) {
+            return;
+        }
+        r.atribuirTecnico(tecnicos.get(numTec - 1));
+        gravar();
+    }
+
+    /**
+     * Usa uma peça do stock na reparação.
+     *
+     * @param r reparação a alterar
+     */
+    private static void usarPeca(Reparacao r) {
+        if (pecas.isEmpty()) {
+            System.out.println("Ainda não há peças. Adiciona uma na opção 9.");
+            return;
+        }
+        listarPecas();
+        System.out.println("0. Voltar");
+        Integer numPeca = lerIndice("Número da peça: ", pecas.size(), "Esse número não existe.");
+        if (numPeca == null) {
+            return;
+        }
+        Peca peca = pecas.get(numPeca - 1);
+        boolean feito = false;
+        while (!feito) {
+            Integer qtd = lerInteiro("Quantidade: ");
+            if (qtd == null) {
+                break;
+            }
+            if (qtd <= 0) {
+                outraVez("A quantidade tem de ser maior que zero.");
+                continue;
+            }
+            if (!r.usarPeca(peca, qtd)) {
+                outraVez("Stock insuficiente. Pode fazer um pedido na opção 12 (Pedidos a fornecedores).");
+                continue;
+            }
+            System.out.println("Peça usada. Total: "
+                + String.format(Locale.US, "%.2f", r.getCustoMaterial()) + " eur.");
+            feito = true;
+        }
+        if (feito) {
+            gravar();
+        }
+    }
+
+    /**
+     * Soma horas de mão de obra à reparação.
+     *
+     * @param r reparação a alterar
+     */
+    private static void registarHoras(Reparacao r) {
+        boolean feito = false;
+        while (!feito) {
+            Double h = lerDouble("Horas: ");
+            if (h == null) {
+                break;
+            }
+            if (r.adicionarHoras(h)) {
+                System.out.println("Horas registadas. Total: "
+                    + String.format(Locale.US, "%.1f", r.getHoras()) + " h.");
+                feito = true;
+            } else {
+                outraVez("As horas têm de ser maiores que zero.");
+            }
+        }
+        if (feito) {
+            gravar();
+        }
+    }
+
+    /**
+     * Mostra o detalhe do custo da reparação.
+     *
+     * @param r reparação a ver
+     */
+    private static void verCusto(Reparacao r) {
+        System.out.println(r.detalheCusto());
     }
 
     /** Procura o cliente pelo telemóvel e lista as reparações dele. */
@@ -1043,67 +1090,6 @@ public class Main {
     }
 
     /**
-     * Diz se o nome só tem letras, espaços e hífen, e pelo menos uma letra.
-     *
-     * @param nome texto a ver
-     * @return true se só tiver letras, espaços e hífen, e pelo menos uma letra
-     */
-    private static boolean nomeValido(String nome) {
-        if (nome.equals("")) {
-            return false;
-        }
-        boolean temLetra = false;
-        for (int i = 0; i < nome.length(); i++) {
-            char c = nome.charAt(i);
-            if (Character.isLetter(c)) {
-                temLetra = true;
-            } else if (c != ' ' && c != '-') {
-                return false;
-            }
-        }
-        return temLetra;
-    }
-
-    /**
-     * Diz o erro do nome, ou null se servir.
-     *
-     * @param nome texto do nome
-     * @return a frase do erro, ou null se o nome servir
-     */
-    static String erroNome(String nome) {
-        if (nomeValido(nome)) {
-            return null;
-        }
-        return "O nome só pode ter letras, espaços e hífen.";
-    }
-
-    /**
-     * Diz o erro do telemóvel, ou null se servir.
-     *
-     * @param texto o que foi escrito
-     * @return a frase do erro, ou null se forem 9 dígitos sem zero à esquerda
-     */
-    static String erroTelemovel(String texto) {
-        if (texto != null && digitosCertos(texto, 9) && texto.charAt(0) != '0') {
-            return null;
-        }
-        return "O telemóvel só pode ter 9 números.";
-    }
-
-    /**
-     * Diz o erro do NIF, ou null se servir.
-     *
-     * @param texto o que foi escrito
-     * @return a frase do erro, ou null se forem 9 dígitos
-     */
-    static String erroNif(String texto) {
-        if (texto != null && digitosCertos(texto, 9)) {
-            return null;
-        }
-        return "O NIF tem de ter 9 dígitos.";
-    }
-
-    /**
      * Diz o erro se o texto estiver vazio.
      *
      * @param texto o que foi escrito
@@ -1188,25 +1174,6 @@ public class Main {
     }
 
     /**
-     * Diz se o texto tem só dígitos e o tamanho certo.
-     *
-     * @param texto texto a ver
-     * @param tamanho número de dígitos exigido
-     * @return true se forem só dígitos e o tamanho bater certo
-     */
-    private static boolean digitosCertos(String texto, int tamanho) {
-        if (texto.length() != tamanho) {
-            return false;
-        }
-        for (int i = 0; i < texto.length(); i++) {
-            if (!Character.isDigit(texto.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /**
      * Escreve o motivo e pede outra vez.
      *
      * @param motivo o que correu mal
@@ -1227,10 +1194,11 @@ public class Main {
             if (nome == null) {
                 return null;
             }
-            if (nomeValido(nome)) {
+            String erro = Pessoa.erroNome(nome);
+            if (erro == null) {
                 return nome;
             }
-            outraVez("O nome só pode ter letras, espaços e hífen.");
+            outraVez(erro);
         }
     }
 
@@ -1245,10 +1213,11 @@ public class Main {
             if (nif == null) {
                 return null;
             }
-            if (digitosCertos(nif, 9)) {
+            String erro = Cliente.erroNif(nif);
+            if (erro == null) {
                 return nif;
             }
-            outraVez("O NIF tem de ter 9 dígitos.");
+            outraVez(erro);
         }
     }
 
@@ -1361,7 +1330,7 @@ public class Main {
             if (texto == null) {
                 return null;
             }
-            String erro = erroTelemovel(texto);
+            String erro = Pessoa.erroTelemovel(texto);
             if (erro == null) {
                 return Long.parseLong(texto);
             }
@@ -1430,7 +1399,7 @@ public class Main {
             try {
                 int valor = Integer.parseInt(texto);
                 if (valor >= 0) {
-                    return Integer.valueOf(valor);
+                    return valor;
                 }
             } catch (NumberFormatException e) {
                 outraVez("Tem de ser um número inteiro.");

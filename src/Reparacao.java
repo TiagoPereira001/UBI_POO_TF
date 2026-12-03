@@ -322,6 +322,7 @@ public class Reparacao implements Serializable, Custeavel {
         if (!p.baixar(quantidade)) {
             return false;
         }
+        p.contarUso(quantidade);
         this.custoMaterial = this.custoMaterial + p.getPreco() * quantidade;
         this.pecasUsadas.add(quantidade + " x " + p.getNome());
         return true;

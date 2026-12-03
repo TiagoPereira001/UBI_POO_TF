@@ -4,7 +4,7 @@ import java.time.format.DateTimeFormatter;
 import org.junit.*;
 
 /**
- * Testes unitários das validações em {@link Main}.
+ * Testes unitários das validações de {@link Pessoa}, {@link Cliente} e {@link Main}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -16,18 +16,18 @@ public class ValidacoesTest {
     @Test
     public void testErroNifValidoEInvalido() {
         // 9 dígitos devolvem null; curto ou com letra devolve mensagem de erro
-        assertNull(Main.erroNif("123456789"));
-        assertNotNull(Main.erroNif("12345"));
-        assertNotNull(Main.erroNif("12345678a"));
+        assertNull(Cliente.erroNif("123456789"));
+        assertNotNull(Cliente.erroNif("12345"));
+        assertNotNull(Cliente.erroNif("12345678a"));
     }
 
     /** Testa validação de telemóvel (9 dígitos sem zero inicial). */
     @Test
     public void testErroTelemovelValidoEInvalido() {
         // 9 dígitos válidos devolvem null; zero à esquerda ou curto devolve erro
-        assertNull(Main.erroTelemovel("912345678"));
-        assertNotNull(Main.erroTelemovel("012345678"));
-        assertNotNull(Main.erroTelemovel("91234"));
+        assertNull(Pessoa.erroTelemovel("912345678"));
+        assertNotNull(Pessoa.erroTelemovel("012345678"));
+        assertNotNull(Pessoa.erroTelemovel("91234"));
     }
 
     /** Testa que uma data futura em dd-mm-aaaa é aceite. */

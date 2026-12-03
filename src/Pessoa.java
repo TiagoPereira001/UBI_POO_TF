@@ -54,6 +54,66 @@ public abstract class Pessoa implements Serializable {
         return telefone;
     }
 
+    /**
+     * Diz o erro do nome, ou null se servir.
+     * Cliente e técnico usam a mesma regra.
+     *
+     * @param nome texto do nome
+     * @return a frase do erro, ou null se o nome servir
+     */
+    public static String erroNome(String nome) {
+        if (nome == null || nome.equals("")) {
+            return "O nome só pode ter letras, espaços e hífen.";
+        }
+        boolean temLetra = false;
+        for (int i = 0; i < nome.length(); i++) {
+            char c = nome.charAt(i);
+            if (Character.isLetter(c)) {
+                temLetra = true;
+            } else if (c != ' ' && c != '-') {
+                return "O nome só pode ter letras, espaços e hífen.";
+            }
+        }
+        if (!temLetra) {
+            return "O nome só pode ter letras, espaços e hífen.";
+        }
+        return null;
+    }
+
+    /**
+     * Diz o erro do telemóvel, ou null se servir.
+     * Cliente e técnico usam a mesma regra.
+     *
+     * @param texto o que foi escrito
+     * @return a frase do erro, ou null se forem 9 dígitos sem zero à esquerda
+     */
+    public static String erroTelemovel(String texto) {
+        if (texto != null && digitosCertos(texto, 9) && texto.charAt(0) != '0') {
+            return null;
+        }
+        return "O telemóvel só pode ter 9 números.";
+    }
+
+    /**
+     * Diz se o texto tem só dígitos e o tamanho certo.
+     * O {@link Cliente} usa este método por herdar de Pessoa.
+     *
+     * @param texto texto a ver
+     * @param tamanho número de dígitos exigido
+     * @return true se forem só dígitos e o tamanho bater certo
+     */
+    protected static boolean digitosCertos(String texto, int tamanho) {
+        if (texto == null || texto.length() != tamanho) {
+            return false;
+        }
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // POO: METODO ABSTRATO
     /**
      * Devolve o tipo da pessoa (Cliente ou Técnico).

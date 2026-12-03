@@ -60,6 +60,16 @@ public class PecaTest {
         assertEquals(12.5, peca.getPreco(), 0.001);
     }
 
+    /** Testa que dois usos, de 1 e de 2, contam 3. */
+    @Test
+    public void testContarUsoSomaQuantidades() {
+        Reparacao reparacao = new Reparacao("Ecrã partido", "Telemóvel", "Ana", "31-12-2026");
+        // usar a peça duas vezes, quantidades 1 e 2, conta 3
+        assertTrue(reparacao.usarPeca(peca));
+        assertTrue(reparacao.usarPeca(peca, 2));
+        assertEquals(3, peca.getVezesUsada());
+    }
+
     /** Testa que setPreco recusa zero e negativos. */
     @Test
     public void testSetPrecoRecusaZeroOuNegativo() {

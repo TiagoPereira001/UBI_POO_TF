@@ -24,6 +24,8 @@ public class Peca implements Serializable {
     private double preco;
     /** Quantidade em stock. */
     private int quantidade;
+    /** Unidades já usadas em reparações. Ficheiros antigos abrem a 0. */
+    private int vezesUsada;
 
     /**
      * Cria uma peça.
@@ -64,6 +66,26 @@ public class Peca implements Serializable {
      */
     public int getQuantidade() {
         return quantidade;
+    }
+
+    /**
+     * Devolve quantas unidades já saíram para reparações.
+     *
+     * @return unidades usadas
+     */
+    public int getVezesUsada() {
+        return vezesUsada;
+    }
+
+    /**
+     * Soma unidades acabadas de usar numa reparação.
+     *
+     * @param quantidade unidades a somar
+     */
+    public void contarUso(int quantidade) {
+        if (quantidade > 0) {
+            vezesUsada = vezesUsada + quantidade;
+        }
     }
 
     /**
