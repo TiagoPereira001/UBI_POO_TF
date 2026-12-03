@@ -1,3 +1,5 @@
+package modelo;
+
 // FICHEIRO: Cliente.java
 
 // POO: HERANCA (extends Pessoa)
@@ -64,13 +66,28 @@ public class Cliente extends Pessoa {
      * Diz o erro do NIF, ou null se servir.
      *
      * @param texto o que foi escrito
-     * @return a frase do erro, ou null se forem 9 dígitos
+     * @return a frase do erro, ou null se o NIF for válido
      */
     public static String erroNif(String texto) {
-        if (texto != null && digitosCertos(texto, 9)) {
-            return null;
+        if (!digitosCertos(texto, 9)) {
+            return "O NIF tem de ter 9 dígitos.";
         }
-        return "O NIF tem de ter 9 dígitos.";
+        // regra oficial do NIF português: os 8 primeiros dígitos pesam de 9 até 2
+        int soma = 0;
+        for (int i = 0; i < 8; i++) {
+            int digito = texto.charAt(i) - '0';
+            soma = soma + digito * (9 - i);
+        }
+        int resto = soma % 11;
+        int controlo = 11 - resto;
+        if (controlo > 9) {
+            controlo = 0;
+        }
+        int ultimo = texto.charAt(8) - '0';
+        if (controlo != ultimo) {
+            return "O NIF não é válido (dígito de controlo errado).";
+        }
+        return null;
     }
 
     /**

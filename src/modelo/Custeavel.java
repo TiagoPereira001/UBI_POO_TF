@@ -1,3 +1,5 @@
+package modelo;
+
 import java.util.Locale;
 
 // FICHEIRO: Custeavel.java

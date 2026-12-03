@@ -1,4 +1,5 @@
 import static org.junit.Assert.*;
+import modelo.*;
 import org.junit.*;
 
 /**

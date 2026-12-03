@@ -1,7 +1,9 @@
 import static org.junit.Assert.*;
-import org.junit.*;
+import app.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import modelo.*;
+import org.junit.*;
 
 /**
  * Testes unitários de {@link Reparacao} e {@link Main#reparacoesEmCurso(Tecnico)}.

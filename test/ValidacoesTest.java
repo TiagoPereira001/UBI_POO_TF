@@ -1,10 +1,12 @@
 import static org.junit.Assert.*;
+import app.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import modelo.*;
 import org.junit.*;
 
 /**
- * Testes unitários das validações de {@link Pessoa}, {@link Cliente} e {@link Main}.
+ * Testes unitários das validações de {@link Pessoa}, {@link Cliente} e {@link Teclado}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -12,13 +14,14 @@ import org.junit.*;
  */
 public class ValidacoesTest {
 
-    /** Testa validação de NIF (9 dígitos). */
+    /** Testa o NIF: 9 dígitos e o dígito de controlo. */
     @Test
     public void testErroNifValidoEInvalido() {
-        // 9 dígitos devolvem null; curto ou com letra devolve mensagem de erro
+        // 123456789 passa; o controlo errado e o texto curto falham
         assertNull(Cliente.erroNif("123456789"));
-        assertNotNull(Cliente.erroNif("12345"));
-        assertNotNull(Cliente.erroNif("12345678a"));
+        assertEquals("O NIF não é válido (dígito de controlo errado).", Cliente.erroNif("123456788"));
+        assertEquals("O NIF tem de ter 9 dígitos.", Cliente.erroNif("12345"));
+        assertEquals("O NIF tem de ter 9 dígitos.", Cliente.erroNif("12345678a"));
     }
 
     /** Testa validação de telemóvel (9 dígitos sem zero inicial). */
@@ -37,22 +40,22 @@ public class ValidacoesTest {
         String amanha = LocalDate.now().plusDays(1).format(fmt);
 
         // data de amanhã é aceite (null)
-        assertNull(Main.erroData(amanha));
+        assertNull(Teclado.erroData(amanha));
     }
 
     /** Testa que uma data passada é recusada. */
     @Test
     public void testErroDataPassadaRecusada() {
         // data no passado devolve erro
-        assertNotNull(Main.erroData("01-01-2020"));
+        assertNotNull(Teclado.erroData("01-01-2020"));
     }
 
     /** Testa que datas mal formatadas ou impossíveis são recusadas. */
     @Test
     public void testErroDataFormatoErradoRecusada() {
         // ano-mês-dia, 31 de fevereiro e texto falham
-        assertNotNull(Main.erroData("2026-12-06"));
-        assertNotNull(Main.erroData("31-02-2026"));
-        assertNotNull(Main.erroData("texto"));
+        assertNotNull(Teclado.erroData("2026-12-06"));
+        assertNotNull(Teclado.erroData("31-02-2026"));
+        assertNotNull(Teclado.erroData("texto"));
     }
 }

@@ -1,3 +1,5 @@
+package modelo;
+
 // FICHEIRO: Tecnico.java
 
 // POO: HERANCA (extends Pessoa)

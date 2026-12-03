@@ -1,6 +1,8 @@
 import static org.junit.Assert.*;
+import app.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import modelo.*;
 import org.junit.*;
 
 /**
@@ -34,7 +36,7 @@ public class EstatisticasTest {
         assertTrue(r.usarPeca(bateria, 1));
         Main.reparacoes.add(r);
 
-        String texto = Main.textoPecasMaisMenosUsadas();
+        String texto = Estatisticas.textoPecasMaisMenosUsadas();
         assertTrue(texto.contains("Ecrã: 3"));
         assertTrue(texto.contains("Bateria: 1"));
     }
@@ -43,7 +45,7 @@ public class EstatisticasTest {
     @Test
     public void testClientesMaiorVolume() {
         Main.clientes.add(new Cliente("Ana", 912345678L, "123456789", "Rua A"));
-        Main.clientes.add(new Cliente("Bruno", 913456789L, "234567890", "Rua B"));
+        Main.clientes.add(new Cliente("Bruno", 913456789L, "234567899", "Rua B"));
         Reparacao ra = new Reparacao("A", "Telemóvel", "Ana", dataHoje());
         Tecnico t = new Tecnico("Carlos", 914567890L, "telemóveis", 10.0);
         ra.atribuirTecnico(t);
@@ -54,7 +56,7 @@ public class EstatisticasTest {
         assertTrue(rb.adicionarHoras(1));
         Main.reparacoes.add(rb);
 
-        String texto = Main.textoClientesMaiorVolume();
+        String texto = Estatisticas.textoClientesMaiorVolume();
         int posAna = texto.indexOf("Ana");
         int posBruno = texto.indexOf("Bruno");
         assertTrue(posAna >= 0 && posBruno >= 0);
@@ -70,10 +72,19 @@ public class EstatisticasTest {
         assertTrue(r.adicionarHoras(2));
         Main.reparacoes.add(r);
 
-        String texto = Main.textoFaturacaoPeriodos();
+        // o dia anterior à segunda não entra na semana; as datas são calculadas
+        LocalDate hoje = LocalDate.now();
+        LocalDate segunda = hoje.minusDays(hoje.getDayOfWeek().getValue() - 1);
+        Reparacao fora = new Reparacao("Fora", "Telemóvel", "Ana", dataDe(segunda.minusDays(1)));
+        fora.atribuirTecnico(t);
+        assertTrue(fora.adicionarHoras(1));
+        Main.reparacoes.add(fora);
+
+        String texto = Estatisticas.textoFaturacaoPeriodos();
         assertTrue(texto.contains("Hoje: 40,00 eur") || texto.contains("Hoje: 40.00 eur"));
-        assertTrue(texto.contains("Total (todas as reparações): 40,00 eur")
-            || texto.contains("Total (todas as reparações): 40.00 eur"));
+        assertTrue(texto.contains("Esta semana: 40,00 eur") || texto.contains("Esta semana: 40.00 eur"));
+        assertTrue(texto.contains("Total (todas as reparações): 60,00 eur")
+            || texto.contains("Total (todas as reparações): 60.00 eur"));
     }
 
     /** Contagem por estado. */
@@ -83,13 +94,23 @@ public class EstatisticasTest {
         assertTrue(r.setEstado("em reparação"));
         Main.reparacoes.add(r);
 
-        String texto = Main.textoReparacoesPorEstado();
+        String texto = Estatisticas.textoReparacoesPorEstado();
         assertTrue(texto.contains("em reparação: 1"));
         assertTrue(texto.contains("recebida: 0"));
     }
 
     /** Data limite em dd-mm-aaaa. */
     private String dataHoje() {
-        return LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+        return dataDe(LocalDate.now());
+    }
+
+    /**
+     * Formata uma data em dd-mm-aaaa.
+     *
+     * @param data dia a escrever
+     * @return a data no formato da oficina
+     */
+    private String dataDe(LocalDate data) {
+        return data.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
     }
 }

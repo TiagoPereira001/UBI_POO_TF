@@ -1,0 +1,44 @@
+package gui;
+
+import app.Estatisticas;
+import java.awt.BorderLayout;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.border.EmptyBorder;
+
+// FICHEIRO: PainelEstatisticas.java
+// MENU: separador Estatisticas
+
+/**
+ * Separador das estatísticas. O texto vem de {@link Estatisticas}.
+ *
+ * @author Tiago Bolota
+ * @author Tiago Pereira
+ * @version 1.0
+ * @since 2026-12-03
+ * @see Janela
+ */
+public class PainelEstatisticas extends JPanel {
+    /** Versão da classe gravada em ficheiro. */
+    private static final long serialVersionUID = 1L;
+
+    /** Texto das estatísticas (§1 + tema 8). */
+    private final JTextArea lista = Componentes.criarLista();
+
+    /** Monta o texto e o botão de atualizar. */
+    public PainelEstatisticas() {
+        super(new BorderLayout(8, 8));
+        setBorder(new EmptyBorder(10, 10, 10, 10));
+        JPanel caixa = Componentes.painelSecao("Estatísticas");
+        caixa.add(new JScrollPane(lista), BorderLayout.CENTER);
+        add(caixa, BorderLayout.CENTER);
+        add(Componentes.botao("Atualizar estatísticas", e -> atualizar()), BorderLayout.SOUTH);
+    }
+
+    /** Volta a escrever o texto das estatísticas. */
+    public void atualizar() {
+        lista.setText(Estatisticas.textoEstatisticas());
+        lista.setCaretPosition(0);
+    }
+}
