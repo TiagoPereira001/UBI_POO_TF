@@ -65,12 +65,12 @@ public class PainelTecnicos extends JPanel {
             for (int i = 0; i < Main.tecnicos.size(); i++) {
                 Tecnico tecnico = Main.tecnicos.get(i);
                 int quantidade = Main.reparacoesEmCurso(tecnico);
-                texto.append(i + 1).append(". ").append(tecnico).append(" (")
-                    .append(quantidade).append(" reparação");
-                if (quantidade != 1) {
-                    texto.append("s");
+                texto.append(i + 1).append(". ").append(tecnico).append(" (").append(quantidade);
+                if (quantidade == 1) {
+                    texto.append(" reparação em curso)\n");
+                } else {
+                    texto.append(" reparações em curso)\n");
                 }
-                texto.append(" em curso)\n");
             }
         }
         lista.setText(texto.toString());

@@ -53,7 +53,12 @@ public class MenuTecnicos {
         }
         for (int i = 0; i < Main.tecnicos.size(); i++) {
             Tecnico t = Main.tecnicos.get(i);
-            System.out.println((i + 1) + ". " + t + " (" + Main.reparacoesEmCurso(t) + " reparações em curso)");
+            int quantidade = Main.reparacoesEmCurso(t);
+            if (quantidade == 1) {
+                System.out.println((i + 1) + ". " + t + " (1 reparação em curso)");
+            } else {
+                System.out.println((i + 1) + ". " + t + " (" + quantidade + " reparações em curso)");
+            }
         }
     }
 }
