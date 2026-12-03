@@ -40,7 +40,7 @@
 
 \begin{document}
 
-% 1 — capa
+% 1: capa
 \begin{frame}[plain]
   \centering
   \vspace{.65cm}
@@ -57,7 +57,7 @@
   {\color{ubi}\small 1/12\par}
 \end{frame}
 
-% 2 — requisitos
+% 2: requisitos
 \begin{frame}{Requisitos do sistema (Tema 8)}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
@@ -79,7 +79,7 @@
   \end{columns}
 \end{frame}
 
-% 3 — arquitetura (4 pacotes)
+% 3: arquitetura (4 pacotes)
 \begin{frame}{Organização da aplicação (4 pacotes)}
   \centering
   \begin{tikzpicture}[font=\scriptsize, node distance=.45cm, box/.style={draw=ubi,thick,minimum height=0.95cm,align=center,inner sep=5pt}, arr/.style={-{Stealth[length=2.3mm]},thick,draw=ubi}]
@@ -96,7 +96,7 @@
   \scriptsize 22 classes em 4 pacotes (aula 8, slide 20) + \texttt{package-info.java} $\cdot$ \texttt{public} só entre pacotes $\cdot$ \texttt{protected} em \texttt{Pessoa.digitosCertos}.
 \end{frame}
 
-% 4 — menu da consola
+% 4: menu da consola
 \begin{frame}{Consola: menu 0 a 14 por grupos (\texttt{app})}
   \begin{columns}[T,onlytextwidth]
     \column{.56\textwidth}
@@ -118,7 +118,7 @@
   \end{columns}
 \end{frame}
 
-% 5 — janela Swing
+% 5: janela Swing
 \begin{frame}{Interface gráfica opcional (\texttt{gui}, Java Swing)}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
@@ -134,7 +134,7 @@
   \scriptsize \texttt{gui.Janela} (\texttt{JFrame}) + 5 painéis \texttt{extends JPanel} (\texttt{super(...)}) + \texttt{Componentes} $\cdot$ listas de \texttt{app.Main} e validações de \texttt{modelo}/\texttt{app.Teclado}.
 \end{frame}
 
-% 6 — UML
+% 6: UML
 \begin{frame}{Diagrama de classes (PlantUML4idea)}
   \centering
   \includegraphics[width=.96\textwidth,height=.75\textheight,keepaspectratio]{imagens/diagrama_classes.png}\par
@@ -142,7 +142,7 @@
   \scriptsize Fonte: \texttt{relatorio/imagens/diagrama\_classes.puml} $\cdot$ export PNG via PlantUML4idea
 \end{frame}
 
-% 7 — herança e classe abstrata
+% 7: herança e classe abstrata
 \begin{frame}[fragile]{Herança, classe abstrata e ligação dinâmica}
   \begin{columns}[T,onlytextwidth]
     \column{.38\textwidth}
@@ -175,7 +175,7 @@ public class Cliente extends Pessoa {
   \end{columns}
 \end{frame}
 
-% 8 — interface
+% 8: interface
 \begin{frame}[fragile]{Interface \texttt{modelo.Custeavel}}
   \begin{columns}[T,onlytextwidth]
     \column{.46\textwidth}
@@ -200,7 +200,7 @@ public interface Custeavel {
   \end{columns}
 \end{frame}
 
-% 9 — overloading e overriding
+% 9: overloading e overriding
 \begin{frame}[fragile]{Sobrecarga e sobreposição}
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
@@ -234,7 +234,7 @@ public double custo() {
   \end{columns}
 \end{frame}
 
-% 10 — persistência
+% 10: persistência
 \begin{frame}[fragile]{Persistência em \texttt{persistencia.Ficheiros}}
   \begin{columns}[T,onlytextwidth]
     \column{.57\textwidth}
@@ -259,7 +259,7 @@ private static void gravarUm(String caminho, Object lista) {
   \end{columns}
 \end{frame}
 
-% 11 — testes, JavaDoc e JAR
+% 11: testes, JavaDoc e JAR
 \begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
     \column{.52\textwidth}
@@ -292,7 +292,7 @@ java -jar ReparaSantos.jar
   \end{columns}
 \end{frame}
 
-% 12 — tabela enunciado -> código
+% 12: tabela enunciado -> código
 \begin{frame}{O que o enunciado pede e onde está}
   \centering
   \scriptsize

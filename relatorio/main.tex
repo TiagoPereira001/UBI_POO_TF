@@ -124,41 +124,20 @@ De acordo com a secção técnica do enunciado, o sistema deve cumprir:
 
 \section{Especificações Técnicas}
 
-\subsection{Ambiente de Desenvolvimento}
-\begin{itemize}
-    \item \textbf{Sistemas Operativos}: macOS (Tiago Pereira) e Windows (Tiago Bolota).
-    \item \textbf{Shell}: Terminal/\texttt{zsh} no macOS e PowerShell no Windows, para compilação, testes, JavaDoc e LaTeX.
-    \item \textbf{IDE / Editores}: IntelliJ IDEA e Cursor, com inspeções, reestruturação e integração com Git.
-    \item \textbf{Controlo de Versões}: Git, com commits pequenos no formato \texttt{tipo: descrição} e repositório remoto partilhado.
-\end{itemize}
-
 \subsection{Tecnologias e Bibliotecas}
-\begin{itemize}
-    \item \textbf{Linguagem}: Java~17, compilado com \texttt{--release 17} e \texttt{-Xlint:all} para correr nos nossos computadores e nos da \ac{UBI}.
-    \item \textbf{Consola}: \texttt{Scanner} em \texttt{app.Teclado} para o menu de texto (opções 0 a 14).
-    \item \textbf{Interface gráfica}: Java Swing (\texttt{JFrame}, cinco painéis \texttt{extends JPanel}, \texttt{JTextArea}, \texttt{JTextField}, \texttt{JComboBox}, \texttt{JButton}, \texttt{JOptionPane}).
-    \item \textbf{Persistência}: \texttt{File}, \texttt{FileOutputStream}, \texttt{FileInputStream}, \texttt{ObjectOutputStream} e \texttt{ObjectInputStream} em \texttt{persistencia.Ficheiros}.
-    \item \textbf{Testes}: JUnit~4.13.1 (\texttt{lib/junit-4.13.1.jar} e \texttt{lib/hamcrest-core-1.3.jar}).
-    \item \textbf{Documentação}: JavaDoc do \ac{JDK}, com \texttt{package-info.java} em cada pacote.
-    \item \textbf{Modelação UML}: PlantUML através da extensão PlantUML4idea do IntelliJ IDEA; diagrama exportado para SVG/PNG em \texttt{relatorio/imagens/}.
-    \item \textbf{Bibliotecas standard}: \texttt{java.util} (\texttt{Locale.US} para ponto decimal nos euros), \texttt{java.time} (\texttt{LocalDate}, \texttt{LocalDateTime}) e \texttt{java.awt.event} (listeners).
-\end{itemize}
+Usamos Java~17 e compilamos com \texttt{--release 17} e \texttt{-Xlint:all}, para o programa correr nos nossos computadores e nos da \ac{UBI}. O menu de texto (opções 0 a 14) lê o teclado com \texttt{Scanner}, em \texttt{app.Teclado}. A janela usa Java Swing: um \texttt{JFrame} com cinco painéis \texttt{extends JPanel}, e campos \texttt{JTextField}, \texttt{JComboBox}, \texttt{JButton}, \texttt{JTextArea} e \texttt{JOptionPane}.
+
+Gravamos os dados com \texttt{File}, \texttt{FileOutputStream}, \texttt{FileInputStream}, \texttt{ObjectOutputStream} e \texttt{ObjectInputStream}, em \texttt{persistencia.Ficheiros}. Os testes usam JUnit~4.13.1 (\texttt{lib/junit-4.13.1.jar} e \texttt{lib/hamcrest-core-1.3.jar}). A documentação é JavaDoc, com um \texttt{package-info.java} em cada pacote. Desenhámos o diagrama de classes em PlantUML, com a extensão PlantUML4idea do IntelliJ IDEA, e exportámo-lo para \texttt{relatorio/imagens/}. Das bibliotecas do Java usamos ainda \texttt{java.util} (\texttt{Locale.US} para o ponto decimal nos euros), \texttt{java.time} (\texttt{LocalDate} e \texttt{LocalDateTime}) e \texttt{java.awt.event} para os botões.
 
 \subsection{Práticas de Engenharia}
-\begin{itemize}
-    \item \textbf{Encapsulamento e pacotes}: atributos privados nos POJOs de \texttt{modelo}; visibilidade controlada entre os quatro pacotes.
-    \item \textbf{POO}: herança com \texttt{Pessoa} (abstrata), \texttt{Cliente} e \texttt{Tecnico}; interface \texttt{Custeavel} (método \texttt{default}); sobrecarga e \texttt{@Override}; ligação dinâmica em \texttt{MenuClientes.mostrar(Pessoa)}; painéis Swing com \texttt{extends JPanel} e \texttt{super(...)}.
-    \item \textbf{Validações partilhadas}: \texttt{Pessoa.erroNome}/\texttt{erroTelemovel} (\texttt{protected static digitosCertos}), \texttt{Cliente.erroNif} (algoritmo oficial português) e \texttt{Teclado.erro*} usados tanto na consola como na \texttt{Janela}.
-    \item \textbf{Testes e documentação}: JUnit~4 e JavaDoc alinhados com o código antes de fechar cada fase; comandos em \texttt{COMANDOS.md} para macOS e Windows.
-\end{itemize}
+Os atributos das classes de \texttt{modelo} são privados e só fica \texttt{public} o que outro pacote precisa de usar. A herança está em \texttt{Pessoa} (abstrata), \texttt{Cliente} e \texttt{Tecnico}, e nos painéis Swing (\texttt{extends JPanel} com \texttt{super(...)}). A interface \texttt{Custeavel} tem um método \texttt{default}. Temos sobrecarga e \texttt{@Override}, e ligação dinâmica em \texttt{MenuClientes.mostrar(Pessoa)}.
+
+As validações estão num só sítio e a consola e a \texttt{Janela} usam as mesmas: \texttt{Pessoa.erroNome} e \texttt{Pessoa.erroTelemovel} (com \texttt{protected static digitosCertos}), \texttt{Cliente.erroNif} (algoritmo oficial do NIF) e os métodos \texttt{Teclado.erro*}. Antes de fechar cada fase, confirmámos que os testes JUnit~4 e o JavaDoc batiam certo com o código. Os comandos para macOS e Windows estão em \texttt{COMANDOS.md}.
 
 \section{Utilização}
 
 \subsection{Requisitos Prévios}
-\begin{itemize}
-    \item \textbf{\ac{JDK} 17 ou superior}: necessário para compilar e executar.
-    \item \textbf{Linha de comandos}: Terminal (macOS) ou PowerShell (Windows).
-\end{itemize}
+É preciso o \ac{JDK} 17 ou superior e uma linha de comandos (Terminal no macOS ou PowerShell no Windows).
 
 \subsection{Compilação, Execução e Ficheiro .jar}
 Na raiz do projeto (\texttt{UBI\_POO\_TF/}), no macOS (no Windows trocar \texttt{/} por \texttt{\textbackslash} nos caminhos):
