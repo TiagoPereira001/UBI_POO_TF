@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 // FICHEIRO: Custeavel.java
 
 // POO: INTERFACE
@@ -27,6 +29,6 @@ public interface Custeavel {
      * @see #custo()
      */
     default String custoEmEuros() {
-        return String.format("%.2f eur", custo());
+        return String.format(Locale.US, "%.2f eur", custo());
     }
 }

@@ -1,5 +1,7 @@
 import static org.junit.Assert.*;
 import org.junit.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Testes unitários de {@link Reparacao} e {@link Main#reparacoesEmCurso(Tecnico)}.
@@ -79,6 +81,53 @@ public class ReparacaoTest {
         assertFalse(reparacao.adicionarHoras(0));
         assertTrue(reparacao.adicionarHoras(2.5));
         assertEquals(125.0, reparacao.custo(), 0.001);
+    }
+
+    /** Testa autorizar só com horas e minutos. */
+    @Test
+    public void testAutorizarHorasEMinutos() {
+        assertTrue(reparacao.definirOrcamento(10));
+        // 0 dias, 2 horas e 30 minutos chega; a data prevista traz a hora
+        assertTrue(reparacao.autorizar(0, 2, 30));
+        String prevista = reparacao.getDataPrevista();
+        assertTrue(prevista.matches("\\d{2}-\\d{2}-\\d{4} \\d{2}:\\d{2}"));
+        String agora = LocalDateTime.now().plusHours(2).plusMinutes(30)
+            .format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+        String antes = LocalDateTime.now().plusHours(2).plusMinutes(29)
+            .format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+        assertTrue(prevista.equals(agora) || prevista.equals(antes));
+    }
+
+    /** Testa que um prazo todo a zero é recusado. */
+    @Test
+    public void testAutorizarPrazoZeroRecusa() {
+        assertTrue(reparacao.definirOrcamento(10));
+        // 0 dias, 0 horas e 0 minutos não é um prazo
+        assertFalse(reparacao.autorizar(0, 0, 0));
+        assertFalse(reparacao.isAutorizada());
+    }
+
+    /** Testa que um valor negativo no prazo é recusado. */
+    @Test
+    public void testAutorizarNegativoRecusa() {
+        assertTrue(reparacao.definirOrcamento(10));
+        // horas negativas não autorizam
+        assertFalse(reparacao.autorizar(1, -1, 0));
+        assertFalse(reparacao.isAutorizada());
+    }
+
+    /** Testa o detalhe do custo e o aviso quando passa o orçamento. */
+    @Test
+    public void testDetalheCustoComAviso() {
+        Tecnico tecnico = new Tecnico("Rui Costa", 934567890L, "Telemóveis", 15.0);
+        reparacao.definirOrcamento(1);
+        reparacao.atribuirTecnico(tecnico);
+        reparacao.usarPeca(peca);
+        reparacao.adicionarHoras(2);
+        String detalhe = reparacao.detalheCusto();
+        // 25 de material + 2 h * 15 = 55.00, e passa o orçamento de 1.00
+        assertTrue(detalhe.contains("Total: 55.00 eur"));
+        assertTrue(detalhe.contains("Atenção: o custo já passa o orçamento de 1.00 eur."));
     }
 
     /** Testa a contagem de reparações em curso de um técnico. */

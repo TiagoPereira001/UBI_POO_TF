@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -99,8 +100,12 @@ public class Janela extends JFrame {
     private final JTextField numeroReparacao = new JTextField(4);
     /** Orçamento proposto ao cliente. */
     private final JTextField orcamento = new JTextField();
-    /** Dias até ao prazo previsto. */
+    /** Dias do prazo previsto. Vazio conta como zero. */
     private final JTextField diasPrevistos = new JTextField();
+    /** Horas do prazo previsto. Vazio conta como zero. */
+    private final JTextField horasPrevistas = new JTextField();
+    /** Minutos do prazo previsto. Vazio conta como zero. */
+    private final JTextField minutosPrevistos = new JTextField();
     /** Quantidade de peças a usar. */
     private final JTextField quantidadePeca = new JTextField();
     /** Horas de mão de obra a registar. */
@@ -229,6 +234,8 @@ public class Janela extends JFrame {
         numeroReparacao.setColumns(4);
         orcamento.setColumns(8);
         diasPrevistos.setColumns(4);
+        horasPrevistas.setColumns(4);
+        minutosPrevistos.setColumns(4);
         quantidadePeca.setColumns(4);
         horas.setColumns(4);
         JPanel camposGerir = new JPanel(new GridLayout(8, 1, 0, 2));
@@ -242,8 +249,13 @@ public class Janela extends JFrame {
         linha.add(botao("Definir orçamento", e -> definirOrcamento()));
         camposGerir.add(linha);
 
-        linha = novaLinha("Dias previstos:");
+        linha = novaLinha("Prazo previsto:");
+        linha.add(new JLabel("Dias"));
         linha.add(diasPrevistos);
+        linha.add(new JLabel("Horas"));
+        linha.add(horasPrevistas);
+        linha.add(new JLabel("Minutos"));
+        linha.add(minutosPrevistos);
         linha.add(botao("Autorizar", e -> autorizarReparacao()));
         linha.add(botao("Recusar", e -> recusarReparacao()));
         camposGerir.add(linha);
@@ -260,7 +272,7 @@ public class Janela extends JFrame {
         linha.add(botao("Usar peça", e -> usarPeca()));
         camposGerir.add(linha);
 
-        linha = novaLinha("Horas:");
+        linha = novaLinha("Horas a somar:");
         linha.add(horas);
         linha.add(botao("Registar horas", e -> registarHoras()));
         camposGerir.add(linha);
@@ -659,23 +671,34 @@ public class Janela extends JFrame {
         gravarEAtualizar();
     }
 
-    /** Autoriza a reparação com o prazo previsto indicado em dias. */
+    /** Autoriza a reparação com o prazo em dias, horas e minutos. Vazio conta como zero. */
     private void autorizarReparacao() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
             return;
         }
-        String texto = diasPrevistos.getText().trim();
-        Integer dias = quantidadeValidada(texto, "Os dias previstos têm de ser maiores que zero.");
+        Integer dias = prazoCampo(diasPrevistos.getText().trim());
         if (dias == null) {
+            return;
+        }
+        Integer horas = prazoCampo(horasPrevistas.getText().trim());
+        if (horas == null) {
+            return;
+        }
+        Integer minutos = prazoCampo(minutosPrevistos.getText().trim());
+        if (minutos == null) {
             return;
         }
         if (reparacao.getOrcamento() <= 0) {
             avisar("Ainda não há orçamento.");
             return;
         }
-        if (!reparacao.autorizar(dias)) {
-            avisar("Os dias previstos têm de ser maiores que zero.");
+        if (dias == 0 && horas == 0 && minutos == 0) {
+            avisar("O prazo não pode ser 0 dias, 0 horas e 0 minutos.");
+            return;
+        }
+        if (!reparacao.autorizar(dias, horas, minutos)) {
+            avisar("Não foi possível autorizar.");
             return;
         }
         gravarEAtualizar();
@@ -727,6 +750,9 @@ public class Janela extends JFrame {
             return;
         }
         gravarEAtualizar();
+        JOptionPane.showMessageDialog(this, "Peça usada. Total: "
+            + String.format(Locale.US, "%.2f", reparacao.getCustoMaterial()) + " eur.",
+            "Repara Santos", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /** Regista as horas de mão de obra na reparação selecionada. */
@@ -748,6 +774,9 @@ public class Janela extends JFrame {
             return;
         }
         gravarEAtualizar();
+        JOptionPane.showMessageDialog(this, "Horas registadas. Total: "
+            + String.format(Locale.US, "%.1f", reparacao.getHoras()) + " h.",
+            "Repara Santos", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /** Muda o estado da reparação selecionada. */
@@ -768,7 +797,7 @@ public class Janela extends JFrame {
     private void mostrarCusto() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao != null) {
-            JOptionPane.showMessageDialog(this, "Custo: " + reparacao.custoEmEuros(),
+            JOptionPane.showMessageDialog(this, reparacao.detalheCusto(),
                 "Custo da reparação", JOptionPane.INFORMATION_MESSAGE);
         }
     }
@@ -936,6 +965,29 @@ public class Janela extends JFrame {
             return;
         }
         gravarEAtualizar();
+    }
+
+    /**
+     * Lê um campo do prazo. Vazio vale zero; negativo ou texto não servem.
+     *
+     * @param texto texto do campo
+     * @return o número, ou null se não servir
+     */
+    private Integer prazoCampo(String texto) {
+        if (texto.equals("")) {
+            return Integer.valueOf(0);
+        }
+        try {
+            int valor = Integer.parseInt(texto);
+            if (valor < 0) {
+                avisar("Tem de ser 0 ou mais.");
+                return null;
+            }
+            return Integer.valueOf(valor);
+        } catch (NumberFormatException e) {
+            avisar("Tem de ser um número inteiro.");
+            return null;
+        }
     }
 
     /**

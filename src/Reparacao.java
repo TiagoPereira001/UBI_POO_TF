@@ -1,7 +1,8 @@
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Locale;
 
 // FICHEIRO: Reparacao.java
 // POO: INTERFACE (implements Custeavel) e SERIALIZACAO (implements Serializable)
@@ -34,8 +35,6 @@ public class Reparacao implements Serializable, Custeavel {
 
     /** Tipos de aparelho possíveis, por ordem. */
     public static final String[] TIPOS = {
-        "Automóvel",
-        "Mota",
         "Telemóvel",
         "Computador",
         "Eletrodoméstico",
@@ -56,7 +55,7 @@ public class Reparacao implements Serializable, Custeavel {
     private double orcamento;
     /** True se o cliente autorizou o conserto. */
     private boolean autorizada;
-    /** Data prevista de entrega (dd-mm-aaaa), ou null. */
+    /** Data prevista de entrega (dd-mm-aaaa HH:mm), ou null. */
     private String dataPrevista;
     /** Nome do técnico, ou null. */
     private String nomeTecnico;
@@ -246,18 +245,39 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
+    // POO: SOBRECARGA (so os dias; o prazo a serio e o outro autorizar)
     /**
-     * Autoriza o conserto e calcula a data prevista.
+     * Autoriza o conserto com o prazo só em dias.
      *
      * @param diasPrevistos dias até à entrega prevista
-     * @return false se não houver orçamento ou os dias forem inválidos
+     * @return false se não houver orçamento ou os dias não chegarem
+     * @see #autorizar(int, int, int)
      */
     public boolean autorizar(int diasPrevistos) {
-        if (orcamento <= 0 || diasPrevistos <= 0) {
+        return autorizar(diasPrevistos, 0, 0);
+    }
+
+    // POO: SOBRECARGA (dias, horas e minutos; cada um pode ser 0)
+    /**
+     * Autoriza o conserto e marca a data prevista em dias, horas e minutos.
+     * Cada valor pode ser zero, mas os três juntos não.
+     *
+     * @param dias dias até à entrega prevista
+     * @param horas horas até à entrega prevista
+     * @param minutos minutos até à entrega prevista
+     * @return false se não houver orçamento, se algum valor for negativo, ou se o prazo for todo zero
+     * @see #autorizar(int)
+     */
+    public boolean autorizar(int dias, int horas, int minutos) {
+        if (orcamento <= 0 || dias < 0 || horas < 0 || minutos < 0) {
             return false;
         }
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-        this.dataPrevista = LocalDate.now().plusDays(diasPrevistos).format(formato);
+        if (dias == 0 && horas == 0 && minutos == 0) {
+            return false;
+        }
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        this.dataPrevista = LocalDateTime.now()
+            .plusDays(dias).plusHours(horas).plusMinutes(minutos).format(formato);
         this.autorizada = true;
         return true;
     }
@@ -332,6 +352,40 @@ public class Reparacao implements Serializable, Custeavel {
         return custoMaterial + horas * precoHora;
     }
 
+    /**
+     * Explica o custo linha a linha: peças, material, mão de obra e total.
+     * Se o total passar o orçamento, avisa.
+     *
+     * @return várias linhas com o detalhe do custo
+     */
+    public String detalheCusto() {
+        String pecas;
+        if (pecasUsadas.isEmpty()) {
+            pecas = "Peças: nenhuma";
+        } else {
+            pecas = "Peças: " + pecasUsadas.get(0);
+            for (int i = 1; i < pecasUsadas.size(); i++) {
+                pecas = pecas + ", " + pecasUsadas.get(i);
+            }
+        }
+        String material = "Material: " + String.format(Locale.US, "%.2f eur", custoMaterial);
+        String mao;
+        if (nomeTecnico == null) {
+            mao = "Mão de obra: sem técnico";
+        } else {
+            mao = "Mão de obra: " + String.format(Locale.US, "%.1f", horas)
+                + " h x " + String.format(Locale.US, "%.2f", precoHora)
+                + " eur/h = " + String.format(Locale.US, "%.2f", horas * precoHora) + " eur";
+        }
+        String texto = pecas + "\n" + material + "\n" + mao + "\n"
+            + "Total: " + String.format(Locale.US, "%.2f eur", custo());
+        if (orcamento > 0 && custo() > orcamento) {
+            texto = texto + "\nAtenção: o custo já passa o orçamento de "
+                + String.format(Locale.US, "%.2f", orcamento) + " eur.";
+        }
+        return texto;
+    }
+
     // POO: SOBREPOSICAO (redefine Object.toString)
     /**
      * Devolve a reparação numa linha.
@@ -352,7 +406,7 @@ public class Reparacao implements Serializable, Custeavel {
             texto = texto + ", técnico " + nomeTecnico;
         }
         if (orcamento > 0) {
-            texto = texto + ", orçamento " + String.format("%.2f", orcamento) + " eur";
+            texto = texto + ", orçamento " + String.format(Locale.US, "%.2f", orcamento) + " eur";
             if (autorizada) {
                 texto = texto + ", autorizada";
                 if (dataPrevista != null) {

@@ -289,7 +289,7 @@ public class Main {
         ordenarPorTotal(nomes, totais);
         for (int i = nomes.size() - 1; i >= 0; i--) {
             texto.append("- ").append(nomes.get(i)).append(": ")
-                .append(String.format("%.2f eur", totais.get(i))).append("\n");
+                .append(String.format(Locale.US, "%.2f eur", totais.get(i))).append("\n");
         }
         return texto.toString();
     }
@@ -330,11 +330,11 @@ public class Main {
                 mes = mes + custo;
             }
         }
-        texto.append("- Hoje: ").append(String.format("%.2f eur", dia)).append("\n");
-        texto.append("- Esta semana: ").append(String.format("%.2f eur", semana)).append("\n");
-        texto.append("- Este mês: ").append(String.format("%.2f eur", mes)).append("\n");
+        texto.append("- Hoje: ").append(String.format(Locale.US, "%.2f eur", dia)).append("\n");
+        texto.append("- Esta semana: ").append(String.format(Locale.US, "%.2f eur", semana)).append("\n");
+        texto.append("- Este mês: ").append(String.format(Locale.US, "%.2f eur", mes)).append("\n");
         texto.append("- Total (todas as reparações): ")
-            .append(String.format("%.2f eur", total)).append("\n");
+            .append(String.format(Locale.US, "%.2f eur", total)).append("\n");
         return texto.toString();
     }
 
@@ -703,7 +703,7 @@ public class Main {
         while (true) {
             System.out.println(r);
             System.out.println("1. Definir orçamento");
-            System.out.println("2. Autorizar (prazo previsto em dias)");
+            System.out.println("2. Autorizar (prazo previsto)");
             System.out.println("3. Recusar");
             System.out.println("4. Atribuir técnico");
             System.out.println("5. Usar peça");
@@ -733,15 +733,27 @@ public class Main {
                     continue;
                 }
                 while (true) {
-                    Integer dias = lerInteiro("Dias previstos: ");
+                    Integer dias = lerPrazo("Dias (0 ou mais, s para voltar): ");
                     if (dias == null) {
                         break;
                     }
-                    if (r.autorizar(dias)) {
+                    Integer horas = lerPrazo("Horas (0 ou mais, s para voltar): ");
+                    if (horas == null) {
+                        break;
+                    }
+                    Integer minutos = lerPrazo("Minutos (0 ou mais, s para voltar): ");
+                    if (minutos == null) {
+                        break;
+                    }
+                    if (dias == 0 && horas == 0 && minutos == 0) {
+                        System.out.println("O prazo não pode ser 0 dias, 0 horas e 0 minutos.");
+                        continue;
+                    }
+                    if (r.autorizar(dias, horas, minutos)) {
                         gravar();
                         break;
                     }
-                    outraVez("Os dias previstos têm de ser maiores que zero.");
+                    outraVez("Não foi possível autorizar.");
                 }
                 continue;
             }
@@ -791,6 +803,8 @@ public class Main {
                         outraVez("Stock insuficiente. Pode fazer um pedido na opção 12 (Pedidos a fornecedores).");
                         continue;
                     }
+                    System.out.println("Peça usada. Total: "
+                        + String.format(Locale.US, "%.2f", r.getCustoMaterial()) + " eur.");
                     feito = true;
                 }
                 if (feito) {
@@ -806,6 +820,8 @@ public class Main {
                         break;
                     }
                     if (r.adicionarHoras(h)) {
+                        System.out.println("Horas registadas. Total: "
+                            + String.format(Locale.US, "%.1f", r.getHoras()) + " h.");
                         feito = true;
                     } else {
                         outraVez("As horas têm de ser maiores que zero.");
@@ -821,7 +837,7 @@ public class Main {
                 continue;
             }
             if (opcao == 8) {
-                System.out.println("Custo: " + r.custoEmEuros());
+                System.out.println(r.detalheCusto());
                 continue;
             }
             outraVez("Opção desconhecida.");
@@ -1395,6 +1411,32 @@ public class Main {
             } catch (NumberFormatException e) {
                 outraVez("Tem de ser um número inteiro.");
             }
+        }
+    }
+
+    /**
+     * Pede dias, horas ou minutos do prazo. O 0 conta; s ou sair voltam atrás.
+     *
+     * @param prompt pergunta no ecrã
+     * @return o número, 0 incluído, ou null se a pessoa voltar
+     */
+    private static Integer lerPrazo(String prompt) {
+        while (true) {
+            String texto = lerTexto(prompt);
+            if (texto.equalsIgnoreCase("s") || texto.equalsIgnoreCase("sair")) {
+                System.out.println("Voltaste ao menu.");
+                return null;
+            }
+            try {
+                int valor = Integer.parseInt(texto);
+                if (valor >= 0) {
+                    return Integer.valueOf(valor);
+                }
+            } catch (NumberFormatException e) {
+                outraVez("Tem de ser um número inteiro.");
+                continue;
+            }
+            outraVez("Tem de ser 0 ou mais.");
         }
     }
 
