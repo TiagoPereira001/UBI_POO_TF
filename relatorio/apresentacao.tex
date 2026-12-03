@@ -63,54 +63,55 @@
     \column{.48\textwidth}
       \textbf{Funcionais}
       \begin{itemize}
-        \item Clientes, aparelhos (tipo e avaria) e data limite.
-        \item Orçamento, autorização e prazo previsto.
+        \item Clientes (NIF oficial), aparelhos e data limite.
+        \item Orçamento, autorização e prazo (d/h/m).
         \item Consulta de andamento por telemóvel.
-        \item Técnicos, stock, custos e fornecedores.
+        \item Técnicos, stock, custos, fornecedores e estatísticas.
       \end{itemize}
     \column{.48\textwidth}
       \textbf{Técnicos}
       \begin{itemize}
         \item CLI obrigatória e GUI Swing opcional.
         \item Persistência só com \texttt{File} e \texttt{ObjectStreams}.
-        \item Herança, abstrata, interface, sobrecarga e sobreposição.
+        \item Pacotes por responsabilidade (aula 8) e POO.
         \item JavaDoc, JUnit 4, JAR e relatório (máx. 10 p.).
       \end{itemize}
   \end{columns}
 \end{frame}
 
-% 3 — arquitetura
-\begin{frame}{Organização da aplicação}
+% 3 — arquitetura (4 pacotes)
+\begin{frame}{Organização da aplicação (4 pacotes)}
   \centering
-  \begin{tikzpicture}[font=\small, node distance=.5cm, box/.style={draw=ubi,thick,minimum height=0.88cm,align=center,inner sep=6pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
-    \node[box,minimum width=4.2cm] (cli) {Consola (\texttt{Main})\\menu 0--14 e gravação};
-    \node[box,minimum width=4.2cm,right=1.8cm of cli] (gui) {Janela Swing (\texttt{Janela})\\5 separadores};
-    \node[box,minimum width=6.2cm,below=0.7cm of cli,xshift=3.0cm] (dados) {Domínio (7 classes)\\Pessoa $\cdot$ Cliente $\cdot$ Técnico $\cdot$ Custeável $\cdot$ Peça $\cdot$ Reparação $\cdot$ PedidoPeça};
-    \node[box,minimum width=6.2cm,below=0.7cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream $\cdot$ ObjectOutputStream};
-    \draw[arr] (cli) -- (dados);
-    \draw[arr] (gui) -- (dados);
-    \draw[arr] (dados) -- (ficheiros);
+  \begin{tikzpicture}[font=\scriptsize, node distance=.45cm, box/.style={draw=ubi,thick,minimum height=0.95cm,align=center,inner sep=5pt}, arr/.style={-{Stealth[length=2.3mm]},thick,draw=ubi}]
+    \node[box,minimum width=5.8cm] (app) {\textbf{Pacote} \texttt{app} (7 classes)\\\texttt{Main} $\cdot$ \texttt{Teclado} $\cdot$ \texttt{Menu*} (4) $\cdot$ \texttt{Estatisticas}};
+    \node[box,minimum width=5.8cm,right=0.8cm of app] (gui) {\textbf{Pacote} \texttt{gui} (7 classes)\\\texttt{Janela} (\texttt{JFrame}) $\cdot$ 5 \texttt{Painel*} (\texttt{JPanel}) $\cdot$ \texttt{Componentes}};
+    \node[box,minimum width=10.4cm,below=0.65cm of app,xshift=3.3cm] (modelo) {\textbf{Pacote} \texttt{modelo} (7 tipos, POJOs)\\\texttt{Pessoa} (abstrata) $\cdot$ \texttt{Cliente} $\cdot$ \texttt{Tecnico} $\cdot$ \texttt{Custeavel} (interface) $\cdot$ \texttt{Peca} $\cdot$ \texttt{Reparacao} $\cdot$ \texttt{PedidoPeca}};
+    \node[box,minimum width=10.4cm,below=0.65cm of modelo] (pers) {\textbf{Pacote} \texttt{persistencia} (1 classe: \texttt{Ficheiros})\\5 ficheiros \texttt{.dat} em \texttt{dados/} (\texttt{ObjectInputStream} $\cdot$ \texttt{ObjectOutputStream})};
+    \draw[arr] (app) -- (modelo);
+    \draw[arr] (gui) -- (modelo);
+    \draw[arr] (gui.west) -- (app.east);
+    \draw[arr] (modelo) -- (pers);
   \end{tikzpicture}
   \vfill
-  \small Decisões: 9 classes sem BD $\cdot$ validações em \texttt{Pessoa}/\texttt{Cliente}/\texttt{Main} $\cdot$ 1 \texttt{.dat} por lista.
+  \scriptsize 22 classes em 4 pacotes (aula 8, slide 20) + \texttt{package-info.java} $\cdot$ \texttt{public} só entre pacotes $\cdot$ \texttt{protected} em \texttt{Pessoa.digitosCertos}.
 \end{frame}
 
 % 4 — menu da consola
-\begin{frame}{Consola: menu 0 a 14 por grupos}
+\begin{frame}{Consola: menu 0 a 14 por grupos (\texttt{app})}
   \begin{columns}[T,onlytextwidth]
-    \column{.54\textwidth}
+    \column{.56\textwidth}
       \small
-      \textbf{Clientes:} 1 adicionar $\cdot$ 2 listar $\cdot$ 3 consultar por telemóvel\par\vspace{.16cm}
-      \textbf{Reparações:} 4 receber $\cdot$ 5 listar $\cdot$ 6 gerir (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 peça, 6 horas, 7 estado, 8 custo, 0 voltar)\par\vspace{.16cm}
-      \textbf{Técnicos:} 7 adicionar $\cdot$ 8 listar (reparações em curso)\par\vspace{.16cm}
-      \textbf{Peças e fornecedores:} 9 adicionar $\cdot$ 10 listar $\cdot$ 11 stock/preço $\cdot$ 12 pedidos\par\vspace{.16cm}
-      \textbf{Estatísticas:} 13 peças usadas, volume clientes, faturação, estados\par\vspace{.16cm}
-      \textbf{Outros:} 14 janela Swing $\cdot$ 0 sair
-    \column{.42\textwidth}
-      \textbf{Validação}
+      \textbf{Clientes} (\texttt{MenuClientes}): 1 adicionar $\cdot$ 2 listar $\cdot$ 3 consultar\par\vspace{.14cm}
+      \textbf{Reparações} (\texttt{MenuReparacoes}): 4 receber $\cdot$ 5 listar $\cdot$ 6 gerir (8 ações: orçamento, prazo d/h/m, recusar, técnico, peça, horas, estado, custo)\par\vspace{.14cm}
+      \textbf{Técnicos} (\texttt{MenuTecnicos}): 7 adicionar $\cdot$ 8 listar\par\vspace{.14cm}
+      \textbf{Peças} (\texttt{MenuPecas}): 9 adicionar $\cdot$ 10 listar $\cdot$ 11 stock/preço $\cdot$ 12 pedidos\par\vspace{.14cm}
+      \textbf{Estatísticas} (\texttt{Estatisticas}): 13 peças, volume, faturação (segunda-feira), estados\par\vspace{.14cm}
+      \textbf{Outros} (\texttt{Main}): 14 janela Swing $\cdot$ 0 sair
+    \column{.41\textwidth}
+      \textbf{Leituras e validação}
       \begin{itemize}
-        \item Erro repete a pergunta.
-        \item \texttt{try/catch} em números e datas.
+        \item \texttt{app.Teclado} lê e valida números/datas.
+        \item \texttt{modelo.Cliente.erroNif} aplica a regra oficial do NIF.
         \item Submenus abertos até \texttt{0}.
         \item \texttt{0} ou \texttt{sair} cancela sem gravar.
       \end{itemize}
@@ -118,25 +119,25 @@
 \end{frame}
 
 % 5 — janela Swing
-\begin{frame}{Interface gráfica opcional (Java Swing)}
+\begin{frame}{Interface gráfica opcional (\texttt{gui}, Java Swing)}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
       \centering
       \includegraphics[width=\textwidth,height=.54\textheight,keepaspectratio]{imagens/captura_janela_reparacoes.png}\par
-      \scriptsize Separador Reparações
+      \scriptsize \texttt{gui.PainelReparacoes}
     \column{.48\textwidth}
       \centering
       \includegraphics[width=\textwidth,height=.54\textheight,keepaspectratio]{imagens/captura_janela_estatisticas.png}\par
-      \scriptsize Separador Estatísticas
+      \scriptsize \texttt{gui.PainelEstatisticas}
   \end{columns}
   \vfill
-  \scriptsize 5 separadores (Clientes, Reparações, Técnicos, Peças e fornecedores, Estatísticas) $\cdot$ listas do \texttt{Main} e validações de \texttt{Pessoa}/\texttt{Cliente}/\texttt{Main} $\cdot$ opção 14.
+  \scriptsize \texttt{gui.Janela} (\texttt{JFrame}) + 5 painéis \texttt{extends JPanel} (\texttt{super(...)}) + \texttt{Componentes} $\cdot$ listas de \texttt{app.Main} e validações de \texttt{modelo}/\texttt{app.Teclado}.
 \end{frame}
 
 % 6 — UML
 \begin{frame}{Diagrama de classes (PlantUML4idea)}
   \centering
-  \includegraphics[width=.96\textwidth,height=.78\textheight,keepaspectratio]{imagens/diagrama_classes.png}\par
+  \includegraphics[width=.96\textwidth,height=.75\textheight,keepaspectratio]{imagens/diagrama_classes.png}\par
   \vspace{0.1cm}
   \scriptsize Fonte: \texttt{relatorio/imagens/diagrama\_classes.puml} $\cdot$ export PNG via PlantUML4idea
 \end{frame}
@@ -146,10 +147,10 @@
   \begin{columns}[T,onlytextwidth]
     \column{.38\textwidth}
       \begin{itemize}
-        \item \texttt{Pessoa} é \texttt{abstract}.
-        \item Guarda \texttt{nome}, \texttt{telefone} e \texttt{getTipo()} abstrato.
+        \item \texttt{modelo.Pessoa} é \texttt{abstract}.
+        \item Guarda \texttt{nome}, \texttt{telefone}, \texttt{getTipo()} abstrato e \texttt{protected digitosCertos}.
         \item \texttt{Cliente} e \texttt{Tecnico} fazem \texttt{extends Pessoa} e \texttt{super(...)}.
-        \item \texttt{Main.mostrar(Pessoa)} usa ligação dinâmica.
+        \item \texttt{MenuClientes.mostrar(Pessoa)} usa ligação dinâmica.
       \end{itemize}
     \column{.59\textwidth}
 \begin{lstlisting}[style=java]
@@ -170,12 +171,12 @@ public class Cliente extends Pessoa {
     public String getTipo() { return "Cliente"; }
 }
 \end{lstlisting}
-      \scriptsize\color{gray}Código em \texttt{src/Pessoa.java} e \texttt{src/Cliente.java}
+      \scriptsize\color{gray}Código em \texttt{src/modelo/Pessoa.java} e \texttt{src/modelo/Cliente.java}
   \end{columns}
 \end{frame}
 
 % 8 — interface
-\begin{frame}[fragile]{Interface Custeavel}
+\begin{frame}[fragile]{Interface \texttt{modelo.Custeavel}}
   \begin{columns}[T,onlytextwidth]
     \column{.46\textwidth}
       \begin{itemize}
@@ -192,7 +193,7 @@ public interface Custeavel {
     }
 }
 \end{lstlisting}
-      \scriptsize\color{gray}Código em \texttt{src/Custeavel.java}\par
+      \scriptsize\color{gray}Código em \texttt{src/modelo/Custeavel.java}\par
       \vspace{.15cm}\small\color{ink}
       \texttt{Reparacao.custo()}: material + horas x preço/hora\par
       \texttt{PedidoPeca.custo()}: quantidade x preço unitário
@@ -214,27 +215,27 @@ public boolean autorizar(int dias) {
 }
 public boolean autorizar(int dias, int horas, int minutos)
 \end{lstlisting}
-      \scriptsize\color{gray}Código em \texttt{src/Cliente.java} e \texttt{src/Reparacao.java}
+      \scriptsize\color{gray}Código em \texttt{src/modelo/Cliente.java} e \texttt{src/modelo/Reparacao.java}
     \column{.49\textwidth}
       \textbf{Sobreposição (overriding)}\par
       \texttt{@Override} em \texttt{getTipo()}, \texttt{toString()} e \texttt{custo()}.
 \begin{lstlisting}[style=java]
-// em Tecnico
+// em modelo.Tecnico
 @Override
 public String getTipo() { return "Técnico"; }
 
-// em Reparacao
+// em modelo.Reparacao
 @Override
 public double custo() {
     return custoMaterial + horas * precoHora;
 }
 \end{lstlisting}
-      \scriptsize\color{gray}Código em \texttt{src/Tecnico.java} e \texttt{src/Reparacao.java}
+      \scriptsize\color{gray}Código em \texttt{src/modelo/Tecnico.java} e \texttt{src/modelo/Reparacao.java}
   \end{columns}
 \end{frame}
 
 % 10 — persistência
-\begin{frame}[fragile]{Persistência com File e ObjectStreams}
+\begin{frame}[fragile]{Persistência em \texttt{persistencia.Ficheiros}}
   \begin{columns}[T,onlytextwidth]
     \column{.57\textwidth}
 \begin{lstlisting}[style=java]
@@ -247,13 +248,13 @@ private static void gravarUm(String caminho, Object lista) {
     }
 }
 \end{lstlisting}
-      \scriptsize\color{gray}Código em \texttt{src/Main.java}
+      \scriptsize\color{gray}Código em \texttt{src/persistencia/Ficheiros.java}
     \column{.40\textwidth}
       \begin{itemize}
         \item 5 ficheiros em \texttt{dados/} (sem SQL/NoSQL).
         \item \textit{try-with-resources} fecha o stream.
         \item \texttt{serialVersionUID} (\texttt{Cliente} 3L, \texttt{Reparacao} 2L).
-        \item Trata \texttt{IOException} e \texttt{ClassNotFoundException}.
+        \item Trata \texttt{IOException} e \texttt{ClassNotFoundException} (classes \texttt{modelo.*}).
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -261,7 +262,7 @@ private static void gravarUm(String caminho, Object lista) {
 % 11 — testes, JavaDoc e JAR
 \begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
-    \column{.55\textwidth}
+    \column{.52\textwidth}
       \textbf{33 testes JUnit 4} (\texttt{OK (33 tests)})\par
 \begin{lstlisting}[style=java]
 @Test
@@ -274,15 +275,17 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 \end{lstlisting}
       \scriptsize\color{gray}Código em \texttt{test/PessoaTest.java}\par\color{ink}
       \scriptsize \texttt{PecaTest} (7) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5) $\cdot$ \texttt{EstatisticasTest} (4)
-    \column{.42\textwidth}
+    \column{.45\textwidth}
       \textbf{JavaDoc e JAR (Java 17)}\par
-      \scriptsize \texttt{javadoc -private -d doc src/*.java} (0 avisos; \texttt{@param}, \texttt{@return}, \texttt{@see}, \texttt{@author}).\par
+      \scriptsize \texttt{javadoc -private -sourcepath src} com \texttt{-subpackages app:modelo:gui:persistencia -d doc} (0 avisos).\par
 \begin{lstlisting}[style=java]
-Main-Class: Main
+Main-Class: app.Main
 \end{lstlisting}
       \scriptsize\color{gray}Ficheiro \texttt{MANIFEST.MF}\par\color{ink}
 \begin{lstlisting}[style=java,language={}]
-javac --release 17 -d out src/*.java
+javac --release 17 -Xlint:all -d out \
+  src/app/*.java src/modelo/*.java \
+  src/gui/*.java src/persistencia/*.java
 jar cfm ReparaSantos.jar MANIFEST.MF -C out .
 java -jar ReparaSantos.jar
 \end{lstlisting}
@@ -293,19 +296,19 @@ java -jar ReparaSantos.jar
 \begin{frame}{O que o enunciado pede e onde está}
   \centering
   \scriptsize
-  \renewcommand{\arraystretch}{1.15}
+  \renewcommand{\arraystretch}{1.12}
   \begin{tabular}{ll}
     \textbf{Requisito do enunciado} & \textbf{Onde está no código / projeto} \\ \hline
-    Secção~1 (produtos, encomendas, entidades, stock) & Peças, \texttt{PedidoPeca}, clientes (1--3), estados da reparação \\
-    CLI obrigatória + GUI Swing opcional & \texttt{Main.java} (opções 0--14) $\cdot$ \texttt{Janela.java} (opção 14) \\
-    Persistência só com File e ObjectStreams & \texttt{Main.gravar/carregar} (\textit{try-with-resources}) $\cdot$ \texttt{dados/*.dat} \\
-    Herança e classe abstrata & \texttt{Pessoa} (abstrata): \texttt{Cliente}, \texttt{Tecnico} \\
-    Interface (com método \texttt{default}) & \texttt{Custeavel}: \texttt{Reparacao}, \texttt{PedidoPeca} \\
+    Pacotes e POJOs (aula 8) & \texttt{app}, \texttt{modelo} (POJOs), \texttt{gui}, \texttt{persistencia} (22 classes) \\
+    CLI obrigatória + GUI Swing opcional & \texttt{app.Main} + \texttt{Menu*} (0--14) $\cdot$ \texttt{gui.Janela} + 5 \texttt{Painel*} \\
+    Persistência só com File e ObjectStreams & \texttt{persistencia.Ficheiros} (\textit{try-with-resources}) $\cdot$ \texttt{dados/*.dat} \\
+    Herança e classe abstrata & \texttt{modelo.Pessoa} (abstrata): \texttt{Cliente}, \texttt{Tecnico} $\cdot$ \texttt{Painel*} (\texttt{JPanel}) \\
+    Interface (com método \texttt{default}) & \texttt{modelo.Custeavel}: \texttt{Reparacao}, \texttt{PedidoPeca} \\
     Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca}, \texttt{autorizar} $\cdot$ \texttt{@Override} \\
-    Orçamento, autorização e prazo & \texttt{definirOrcamento}, \texttt{autorizar(d,h,m)}, \texttt{recusar} (opção 6) \\
-    Consulta por telefone e histórico & \texttt{Main} opção 3 (procura por telemóvel) \\
-    Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{custo()}/\texttt{detalheCusto()}, \texttt{PedidoPeca} (7--12) \\
-    Estatísticas (§1 + tema 8) & Opção 13 / separador Estatísticas: peças, volume, faturação, estados \\
+    Orçamento, autorização e prazo & \texttt{app.MenuReparacoes} (opção 6) $\cdot$ \texttt{modelo.Reparacao} \\
+    Consulta por telefone e NIF oficial & \texttt{app.MenuClientes} (opção 3) $\cdot$ \texttt{modelo.Cliente.erroNif} \\
+    Técnicos, stock, custos e fornecedores & \texttt{MenuTecnicos} (7--8) $\cdot$ \texttt{MenuPecas} (9--12) $\cdot$ \texttt{detalheCusto()} \\
+    Estatísticas (§1 + tema 8) & \texttt{app.Estatisticas} (opção 13) $\cdot$ \texttt{gui.PainelEstatisticas} \\
     JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (33 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
   \end{tabular}
 \end{frame}

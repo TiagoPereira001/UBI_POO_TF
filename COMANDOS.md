@@ -19,33 +19,35 @@ export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 
 ## Compilar
 
-Depois de mudar algum `.java`, compilar outra vez antes de iniciar. Compilamos com `--release 17` para correr em Java 17 nos nossos computadores e nos da UBI.
+Depois de mudar algum `.java`, compilar outra vez antes de iniciar. Compilamos com `--release 17` e `-Xlint:all` para correr em Java 17 nos nossos computadores e nos da UBI, sem avisos do compilador.
 
 No Mac (Terminal):
 
 ```bash
 mkdir -p out
-javac --release 17 -encoding UTF-8 -d out src/*.java
+javac --release 17 -encoding UTF-8 -Xlint:all -d out src/app/*.java src/modelo/*.java src/gui/*.java src/persistencia/*.java
 ```
 
 No Windows (PowerShell):
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
-javac --release 17 -encoding UTF-8 -d out src\*.java
+javac --release 17 -encoding UTF-8 -Xlint:all -d out src\app\*.java src\modelo\*.java src\gui\*.java src\persistencia\*.java
 ```
 
-Os `.class` ficam em `out/`. Essa pasta não vai para o git.
+Os `.class` ficam em `out/`, organizados por pacote (`out/app/`, `out/modelo/`, `out/gui/`, `out/persistencia/`). Essa pasta não vai para o git.
 
 ## Iniciar
 
 No Mac e no Windows:
 
 ```bash
-java -cp out Main
+java -cp out app.Main
 ```
 
 Ao abrir, lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/reparacoes.dat`, `dados/tecnicos.dat` e `dados/pedidos.dat`. Se algum ficheiro não existir, a lista começa vazia.
+
+Nota: ficheiros `.dat` gravados antes da divisão em pacotes deixam de abrir, porque os nomes das classes passaram a `modelo.Cliente`, `modelo.Peca`, etc. Se houver `.dat` antigos em `dados/`, apagar a pasta `dados/` antes de arrancar.
 
 ## Ficheiro `.jar` executável
 
@@ -56,18 +58,18 @@ jar cfm ReparaSantos.jar MANIFEST.MF -C out .
 java -jar ReparaSantos.jar
 ```
 
-O `MANIFEST.MF` na raiz tem `Main-Class: Main` e uma linha final em branco.
+O `MANIFEST.MF` na raiz tem `Main-Class: app.Main` e uma linha final em branco.
 
 ## Testes unitários (JUnit 4)
 
-As bibliotecas estão em `lib/junit-4.13.1.jar` e `lib/hamcrest-core-1.3.jar`.
+As bibliotecas estão em `lib/junit-4.13.1.jar` e `lib/hamcrest-core-1.3.jar`. Os testes ficam em `test/` no pacote por omissão, com `import` dos pacotes de `src/`.
 
 No Mac (separador de classpath `:`):
 
 ```bash
 mkdir -p out_test
 javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test test/*.java
-java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
+java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore EstatisticasTest PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
 ```
 
 No Windows, no PowerShell (separador de classpath `;`):
@@ -75,7 +77,7 @@ No Windows, no PowerShell (separador de classpath `;`):
 ```powershell
 New-Item -ItemType Directory -Force -Path out_test | Out-Null
 javac --release 17 -encoding UTF-8 -cp "out;lib\junit-4.13.1.jar" -d out_test test\*.java
-java -cp "out;out_test;lib\junit-4.13.1.jar;lib\hamcrest-core-1.3.jar" org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
+java -cp "out;out_test;lib\junit-4.13.1.jar;lib\hamcrest-core-1.3.jar" org.junit.runner.JUnitCore EstatisticasTest PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
 ```
 
 ## Parar
@@ -115,7 +117,7 @@ Outros:
 0   sair
 ```
 
-Os submenus ficam abertos até escrever `0` (voltar). Dentro de qualquer pergunta, `0` ou `sair` cancela sem gravar o que ficou a meio.
+Os submenus ficam abertos até escrever `0` (voltar). Dentro de qualquer pergunta, `0` ou `sair` cancela sem gravar o que ficou a meio. Nos dias, horas e minutos do prazo, `0` conta como valor e `s` ou `sair` volta atrás.
 
 ## Limpar
 
@@ -137,18 +139,12 @@ Apagar os dados gravados (da próxima vez o menu abre vazio): `rm -rf dados` no 
 
 ## JavaDoc
 
-Gera o HTML para a pasta `doc/` (não vai para o git).
+Gera o HTML para a pasta `doc/` (não vai para o git), com os quatro pacotes e os respetivos `package-info.java`.
 
-No Mac:
+No Mac e no Windows (PowerShell):
 
 ```bash
-javadoc -encoding UTF-8 -private -d doc src/*.java
-```
-
-No Windows (PowerShell):
-
-```powershell
-javadoc -encoding UTF-8 -private -d doc src\*.java
+javadoc -encoding UTF-8 -private -sourcepath src -subpackages app:modelo:gui:persistencia -d doc
 ```
 
 Abrir `doc/index.html`.
@@ -157,13 +153,13 @@ Abrir `doc/index.html`.
 
 Fonte: `relatorio/imagens/diagrama_classes.puml`.
 
-**No IntelliJ (PlantUML4idea)** — o que o relatório descreve:
+No IntelliJ (PlantUML4idea), como descrito no relatório:
 
-1. Plugins → instalar **PlantUML integration** (PlantUML4idea).
+1. Plugins -> instalar **PlantUML integration** (PlantUML4idea).
 2. Abrir `relatorio/imagens/diagrama_classes.puml` (pré-visualização à direita).
-3. Exportar: botão direito no preview → **Export Diagram** → PNG e/ou SVG para a mesma pasta (`diagrama_classes.png` / `.svg`).
+3. Exportar: botão direito no preview -> **Export Diagram** -> PNG e/ou SVG para a mesma pasta (`diagrama_classes.png` / `.svg`).
 
-**Na linha de comandos** (alternativa, com Graphviz):
+Na linha de comandos (alternativa, com Graphviz):
 
 ```bash
 brew install plantuml

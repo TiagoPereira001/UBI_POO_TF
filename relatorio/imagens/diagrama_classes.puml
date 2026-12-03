@@ -1,127 +1,207 @@
 @startuml diagrama_classes
 !theme plain
-skinparam classAttributeIconSize 0
+left to right direction
+
 skinparam shadowing false
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 26
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam packageFontStyle bold
+skinparam packageBorderColor Black
+skinparam packageBackgroundColor White
 skinparam class {
   BackgroundColor White
   BorderColor Black
-  FontName Arial
+  ArrowColor Black
 }
-skinparam stereotypeFontSize 11
+skinparam stereotypeFontSize 9
 title Repara Santos: diagrama de classes
 
-abstract class Pessoa {
-  - nome: String
-  - telefone: long
-  + Pessoa(nome, telefone)
-  + getNome(): String
-  + {abstract} getTipo(): String
-  + toString(): String
+package "app" as app {
+  class Main {
+    {static} + clientes: ArrayList<Cliente>
+    {static} + pecas: ArrayList<Peca>
+    {static} + reparacoes: ArrayList<Reparacao>
+    {static} + tecnicos: ArrayList<Tecnico>
+    {static} + pedidos: ArrayList<PedidoPeca>
+    {static} + main(args): void
+    {static} + reparacoesEmCurso(t): int
+  }
+  class Teclado {
+    {static} ~ lerOpcaoMenu(): int
+    {static} ~ lerTelemovel(): Long
+    {static} + erroPreco(texto): String
+  }
+  class MenuClientes {
+    {static} ~ adicionar(): void
+    {static} ~ listar(): void
+    {static} ~ consultarPorTelemovel(): void
+  }
+  class MenuReparacoes {
+    {static} ~ adicionar(): void
+    {static} ~ listar(): void
+    {static} ~ gerir(): void
+  }
+  class MenuTecnicos {
+    {static} ~ adicionar(): void
+    {static} ~ listar(): void
+  }
+  class MenuPecas {
+    {static} ~ adicionar(): void
+    {static} ~ stockEPreco(): void
+    {static} ~ pedidos(): void
+  }
+  class Estatisticas {
+    {static} + textoEstatisticas(): String
+    {static} + textoFaturacaoPeriodos(): String
+    {static} + textoReparacoesPorEstado(): String
+  }
 }
 
-class Cliente {
-  - nif: String
-  - morada: String
-  + Cliente(nome, telefone, nif, morada)
-  + Cliente(outro: Cliente)
-  + getTipo(): String
-  + toString(): String
+package "modelo" as modelo {
+  abstract class Pessoa {
+    - nome: String
+    - telefone: long
+    + getNome(): String
+    + getTelefone(): long
+    {abstract} + getTipo(): String
+  }
+  class Cliente {
+    - nif: String
+    - morada: String
+    + Cliente(nome, telefone, nif, morada)
+    + Cliente(outro: Cliente)
+    {static} + erroNif(texto): String
+  }
+  class Tecnico {
+    - especialidade: String
+    - precoHora: double
+    + getEspecialidade(): String
+    + getPrecoHora(): double
+    + getTipo(): String
+  }
+  interface Custeavel {
+    + custo(): double
+    + custoEmEuros(): String
+  }
+  class Peca {
+    - nome: String
+    - preco: double
+    - quantidade: int
+    - vezesUsada: int
+    + baixar(qtd): boolean
+    + aumentar(qtd): boolean
+    + contarUso(qtd): void
+  }
+  class Reparacao {
+    - aparelho: String
+    - tipoAparelho: String
+    - nomeCliente: String
+    - estado: String
+    - orcamento: double
+    - autorizada: boolean
+    + definirOrcamento(valor): boolean
+    + autorizar(dias): boolean
+    + autorizar(dias, horas, minutos): boolean
+    + usarPeca(peca, quantidade): boolean
+    + custo(): double
+  }
+  class PedidoPeca {
+    - nomePeca: String
+    - quantidade: int
+    - fornecedor: String
+    - precoUnitario: double
+    - recebido: boolean
+    + receber(peca): boolean
+    + custo(): double
+  }
 }
 
-class Tecnico {
-  - especialidade: String
-  - precoHora: double
-  + Tecnico(nome, telefone, especialidade, precoHora)
-  + getEspecialidade(): String
-  + getPrecoHora(): double
-  + getTipo(): String
-  + toString(): String
+package "gui" as gui {
+  class Janela {
+    + Janela()
+    {static} + abrir(): void
+    - atualizarSeparador(): void
+  }
+  class Componentes {
+    {static} ~ botao(texto, acao): JButton
+    {static} ~ adicionarCampo(painel, texto, campo): void
+    {static} ~ painelSecao(titulo): JPanel
+  }
+  class PainelClientes {
+    + PainelClientes()
+    + atualizar(): void
+  }
+  class PainelReparacoes {
+    + PainelReparacoes()
+    + atualizar(): void
+  }
+  class PainelTecnicos {
+    + PainelTecnicos()
+    + atualizar(): void
+  }
+  class PainelPecas {
+    + PainelPecas()
+    + atualizar(): void
+  }
+  class PainelEstatisticas {
+    + PainelEstatisticas()
+    + atualizar(): void
+  }
 }
 
-interface Custeavel {
-  + custo(): double
-  + custoEmEuros(): String {default}
+package "persistencia" as persistencia {
+  class Ficheiros {
+    {static} + carregar(): void
+    {static} + gravar(): void
+  }
 }
 
-class Peca {
-  - nome: String
-  - preco: double
-  - quantidade: int
-  + baixar(qtd: int): boolean
-  + aumentar(qtd: int): boolean
-  + setPreco(preco: double): boolean
-  + getQuantidade(): int
-}
-
-class Reparacao {
-  - aparelho: String
-  - tipoAparelho: String
-  - nomeCliente: String
-  - estado: String
-  - dataLimite: String
-  - orcamento: double
-  - autorizada: boolean
-  - nomeTecnico: String
-  - precoHora: double
-  - horas: double
-  - custoMaterial: double
-  + Reparacao(aparelho, [tipo,] cliente, data)
-  + definirOrcamento(v): void
-  + autorizar(dias): boolean
-  + usarPeca(p): boolean
-  + usarPeca(p, qtd): boolean
-  + custo(): double
-}
-
-class PedidoPeca {
-  - nomePeca: String
-  - fornecedor: String
-  - quantidade: int
-  - precoUnitario: double
-  + receber(p: Peca): boolean
-  + custo(): double
-  + toString(): String
-}
-
-class Main {
-  {static} - clientes: ArrayList
-  {static} - tecnicos: ArrayList
-  {static} - pecas: ArrayList
-  {static} - reparacoes: ArrayList
-  {static} - pedidos: ArrayList
-  {static} + main(args): void
-  {static} + mostrar(p: Pessoa): void
-  {static} + textoEstatisticas(): String
-  {static} + gravar(): void
-}
-
-class Janela {
-  - separadores: JTabbedPane
-  {static} + abrir(): void
-  - atualizarListas(): void
-}
-
+' Relações do modelo
 Pessoa <|-- Cliente
 Pessoa <|-- Tecnico
 Custeavel <|.. Reparacao
 Custeavel <|.. PedidoPeca
+Cliente "1" <-- "0..*" Reparacao : cliente
+Tecnico "0..1" <-- "0..*" Reparacao : técnico
+Peca "0..*" <-- Reparacao : peças usadas
+Peca <-- PedidoPeca : receber
 
-Cliente "1" <-- "0..*" Reparacao : nomeCliente
-Tecnico "0..1" <-- "0..*" Reparacao : técnico atribuído
-Peca "1" <-- "0..*" Reparacao : peças usadas
-Peca <-- PedidoPeca : receber aumenta stock
+' A janela contém os cinco painéis Swing.
+Janela --|> JFrame
+PainelClientes --|> JPanel
+PainelReparacoes --|> JPanel
+PainelTecnicos --|> JPanel
+PainelPecas --|> JPanel
+PainelEstatisticas --|> JPanel
+Janela *-- PainelClientes
+Janela *-- PainelReparacoes
+Janela *-- PainelTecnicos
+Janela *-- PainelPecas
+Janela *-- PainelEstatisticas
 
-Main o-- Cliente
-Main o-- Tecnico
-Main o-- Peca
-Main o-- Reparacao
-Main o-- PedidoPeca
-Janela ..> Main : usa as mesmas listas
-Janela --|> javax.swing.JFrame
+' Dependências entre pacotes e componentes principais.
+Main ..> Ficheiros : carregar / gravar
+Main ..> Janela
+Main ..> MenuClientes
+Main ..> MenuReparacoes
+Main ..> MenuTecnicos
+Main ..> MenuPecas
+Main ..> Estatisticas
 
-note bottom of Main
-  CLI opções 0--14
-  (13 estatísticas, 14 Janela)
-end note
+app -[hidden]right-> modelo
+app -[hidden]down-> gui
+modelo -[hidden]down-> persistencia
+app ..> modelo : menus usam
+gui ..> modelo : painéis usam
+Main -[hidden]right-> Pessoa
+Main -[hidden]down-> Janela
+Pessoa -[hidden]down-> Ficheiros
+Janela -[hidden]right-> Ficheiros
 
 @enduml

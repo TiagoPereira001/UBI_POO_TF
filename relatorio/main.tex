@@ -28,7 +28,7 @@
 
 \newcommand{\preencher}[1]{\textcolor{red}{[A preencher: #1]}}
 
-\setlist{itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\setlist{itemsep=1.2pt,topsep=2pt,parsep=0pt}
 
 \lstset{
     language=Java,
@@ -84,24 +84,24 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Neste relatório descrevemos o sistema da oficina Repara Santos, tema~8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção~13, janela Swing opcional na opção~14, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 33 testes unitários em JUnit~4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
+Neste relatório descrevemos o sistema da oficina Repara Santos, tema~8 de Programação Orientada a Objetos. Organizámos o código em quatro pacotes (\texttt{app}, \texttt{modelo}, \texttt{gui} e \texttt{persistencia}, 22 classes), com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção~13, janela Swing opcional na opção~14, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 33 testes unitários em JUnit~4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
 
 \section*{Palavras-chave e \textit{Keywords}}
-Java; CLI; Swing; GUI; Programação Orientada a Objetos; Persistência de Dados; Serialização; JUnit; Javadoc.
+Java; CLI; Swing; GUI; Programação Orientada a Objetos; Pacotes; Persistência de Dados; Serialização; JUnit; Javadoc.
 
 \section{Introdução}
 \subsection{Âmbito, enquadramento e motivação}
 
 Este documento descreve o trabalho prático de Programação Orientada a Objetos (2026/2027) para a oficina de manutenção Repara Santos (tema~8). A aplicação gere clientes, técnicos, stock de peças, reparações sob orçamento e pedidos a fornecedores, com interface de consola obrigatória, janela Swing opcional e gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}.
 
-Os módulos centrais da secção~1 do enunciado aplicam-se ao tema~8 assim: produtos e preços às peças (\texttt{Peca}, opções 9--11); encomendas aos pedidos a fornecedores (\texttt{PedidoPeca}, opção~12) e ao ciclo de cada reparação; logística à receção desses pedidos e aos estados da reparação; entidades e histórico aos clientes e à consulta por telemóvel (opções 1--3); stock a \texttt{Peca.baixar}/\texttt{aumentar}; análise estatística na opção~13 (\texttt{Main.textoEstatisticas}), com peças usadas, volume por cliente e faturação por período.
+Os módulos centrais da secção~1 do enunciado aplicam-se ao tema~8 assim: produtos e preços às peças (\texttt{modelo.Peca}, opções 9--11); encomendas aos pedidos a fornecedores (\texttt{modelo.PedidoPeca}, opção~12) e ao ciclo de cada reparação; logística à receção desses pedidos e aos estados da reparação; entidades e histórico aos clientes e à consulta por telemóvel (opções 1--3); stock a \texttt{Peca.baixar}/\texttt{aumentar}; análise estatística na opção~13 (\texttt{app.Estatisticas}), com peças usadas, volume por cliente e faturação por período.
 
 \section{Especificação de Requisitos}
 
 \subsection{Requisitos Funcionais}
 De acordo com o tema~8 do enunciado, o sistema deve:
 \begin{itemize}
-    \item Registar e listar clientes com nome, telemóvel, NIF e morada, mantendo o histórico associado.
+    \item Registar e listar clientes com nome, telemóvel, NIF válido e morada, mantendo o histórico associado.
     \item Registar e listar aparelhos entregues para reparação sob orçamento, indicando o tipo de aparelho e a data limite.
     \item Registar a autorização do conserto pelo cliente e atribuir uma previsão de prazo em dias, horas e minutos (\texttt{dd-MM-yyyy HH:mm}).
     \item Consultar o andamento de uma reparação por telefone.
@@ -117,7 +117,7 @@ De acordo com a secção técnica do enunciado, o sistema deve cumprir:
 \begin{itemize}
     \item Ter uma interface em modo texto (\ac{CLI}) obrigatória, podendo incluir uma \ac{GUI} opcional em Swing.
     \item Guardar os dados só com serialização nativa de Java (\texttt{File} e \texttt{ObjectStreams}), sem bases de dados SQL ou NoSQL.
-    \item Compilar e correr em Java~17 (\ac{JDK} 17 ou compatível).
+    \item Compilar e correr em Java~17 (\ac{JDK} 17 ou compatível), organizado em pacotes por responsabilidade.
     \item Demonstrar herança, classes abstratas, interfaces, sobrecarga (\textit{overloading}) e sobreposição (\textit{overriding}).
     \item Incluir documentação JavaDoc completa, testes unitários JUnit e distribuição em ficheiro \texttt{.jar} executável.
 \end{itemize}
@@ -134,22 +134,21 @@ De acordo com a secção técnica do enunciado, o sistema deve cumprir:
 
 \subsection{Tecnologias e Bibliotecas}
 \begin{itemize}
-    \item \textbf{Linguagem}: Java~17, compilado com \texttt{--release 17} para correr nos nossos computadores e nos da \ac{UBI}.
-    \item \textbf{Consola}: \texttt{Scanner} para o menu de texto (opções 0 a 14).
-    \item \textbf{Interface gráfica}: Java Swing (\texttt{JFrame}, \texttt{JPanel}, \texttt{JTextArea}, \texttt{JTextField}, \texttt{JComboBox}, \texttt{JButton}, \texttt{JOptionPane}).
-    \item \textbf{Persistência}: \texttt{File}, \texttt{FileOutputStream}, \texttt{FileInputStream}, \texttt{ObjectOutputStream} e \texttt{ObjectInputStream}.
+    \item \textbf{Linguagem}: Java~17, compilado com \texttt{--release 17} e \texttt{-Xlint:all} para correr nos nossos computadores e nos da \ac{UBI}.
+    \item \textbf{Consola}: \texttt{Scanner} em \texttt{app.Teclado} para o menu de texto (opções 0 a 14).
+    \item \textbf{Interface gráfica}: Java Swing (\texttt{JFrame}, cinco painéis \texttt{extends JPanel}, \texttt{JTextArea}, \texttt{JTextField}, \texttt{JComboBox}, \texttt{JButton}, \texttt{JOptionPane}).
+    \item \textbf{Persistência}: \texttt{File}, \texttt{FileOutputStream}, \texttt{FileInputStream}, \texttt{ObjectOutputStream} e \texttt{ObjectInputStream} em \texttt{persistencia.Ficheiros}.
     \item \textbf{Testes}: JUnit~4.13.1 (\texttt{lib/junit-4.13.1.jar} e \texttt{lib/hamcrest-core-1.3.jar}).
-    \item \textbf{Documentação}: JavaDoc do \ac{JDK}.
+    \item \textbf{Documentação}: JavaDoc do \ac{JDK}, com \texttt{package-info.java} em cada pacote.
     \item \textbf{Modelação UML}: PlantUML através da extensão PlantUML4idea do IntelliJ IDEA; diagrama exportado para SVG/PNG em \texttt{relatorio/imagens/}.
     \item \textbf{Bibliotecas standard}: \texttt{java.util} (\texttt{Locale.US} para ponto decimal nos euros), \texttt{java.time} (\texttt{LocalDate}, \texttt{LocalDateTime}) e \texttt{java.awt.event} (listeners).
 \end{itemize}
 
 \subsection{Práticas de Engenharia}
 \begin{itemize}
-    \item \textbf{Encapsulamento}: atributos privados nas classes de domínio; alterações só pelos métodos da própria classe.
-    \item \textbf{POO}: herança com \texttt{Pessoa} (abstrata), \texttt{Cliente} e \texttt{Tecnico}; interface \texttt{Custeavel} (método \texttt{default}); sobrecarga e \texttt{@Override}; ligação dinâmica em \texttt{Main.mostrar(Pessoa)}.
-    \item \textbf{Programação orientada a eventos}: \textit{listeners} nos botões da janela Swing.
-    \item \textbf{Validações por encapsulamento}: \texttt{Pessoa.erroNome}/\texttt{erroTelemovel} (\texttt{protected static digitosCertos}), \texttt{Cliente.erroNif} e leituras de números/datas no \texttt{Main}, partilhados pela consola e \texttt{Janela}.
+    \item \textbf{Encapsulamento e pacotes}: atributos privados nos POJOs de \texttt{modelo}; visibilidade controlada entre os quatro pacotes.
+    \item \textbf{POO}: herança com \texttt{Pessoa} (abstrata), \texttt{Cliente} e \texttt{Tecnico}; interface \texttt{Custeavel} (método \texttt{default}); sobrecarga e \texttt{@Override}; ligação dinâmica em \texttt{MenuClientes.mostrar(Pessoa)}; painéis Swing com \texttt{extends JPanel} e \texttt{super(...)}.
+    \item \textbf{Validações partilhadas}: \texttt{Pessoa.erroNome}/\texttt{erroTelemovel} (\texttt{protected static digitosCertos}), \texttt{Cliente.erroNif} (algoritmo oficial português) e \texttt{Teclado.erro*} usados tanto na consola como na \texttt{Janela}.
     \item \textbf{Testes e documentação}: JUnit~4 e JavaDoc alinhados com o código antes de fechar cada fase; comandos em \texttt{COMANDOS.md} para macOS e Windows.
 \end{itemize}
 
@@ -162,58 +161,61 @@ De acordo com a secção técnica do enunciado, o sistema deve cumprir:
 \end{itemize}
 
 \subsection{Compilação, Execução e Ficheiro .jar}
-Na raiz do projeto (\texttt{UBI\_POO\_TF/}), no macOS (no Windows trocar \texttt{src/*.java} por \texttt{src\textbackslash *.java}):
+Na raiz do projeto (\texttt{UBI\_POO\_TF/}), no macOS (no Windows trocar \texttt{/} por \texttt{\textbackslash} nos caminhos):
 \begin{verbatim}
 mkdir -p out
-javac --release 17 -encoding UTF-8 -d out src/*.java
+javac --release 17 -encoding UTF-8 -Xlint:all -d out \
+  src/app/*.java src/modelo/*.java src/gui/*.java src/persistencia/*.java
 jar cfm ReparaSantos.jar MANIFEST.MF -C out .
 java -jar ReparaSantos.jar
 \end{verbatim}
-Também podemos correr direto com \texttt{java -cp out Main}. O \texttt{MANIFEST.MF} tem \texttt{Main-Class: Main}. No menu, a opção \texttt{13} mostra as estatísticas, a opção \texttt{14} abre a janela Swing e a opção \texttt{0} grava os cinco ficheiros e fecha o programa.
+Também podemos correr direto com \texttt{java -cp out app.Main}. O \texttt{MANIFEST.MF} tem \texttt{Main-Class: app.Main}. No menu, a opção \texttt{13} mostra as estatísticas, a opção \texttt{14} abre a janela Swing e a opção \texttt{0} grava os cinco ficheiros e fecha o programa.
 
 \subsection{Execução de Testes Unitários}
-No macOS (no Windows usar \texttt{;} em vez de \texttt{:} no classpath):
+No macOS (no Windows usar \texttt{;} em vez de \texttt{:} no classpath e \texttt{\textbackslash} nos caminhos):
 \begin{verbatim}
 mkdir -p out_test
 javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test test/*.java
 java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" \
-  org.junit.runner.JUnitCore PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest EstatisticasTest
+  org.junit.runner.JUnitCore EstatisticasTest PecaTest PessoaTest \
+  ReparacaoTest PedidoPecaTest ValidacoesTest
 \end{verbatim}
 
 \subsection{Geração de Documentação JavaDoc}
-Na raiz do projeto (no Windows trocar \texttt{src/*.java} por \texttt{src\textbackslash *.java}):
+Na raiz do projeto (igual em macOS e Windows):
 \begin{verbatim}
-javadoc -encoding UTF-8 -private -d doc src/*.java
+javadoc -encoding UTF-8 -private -sourcepath src \
+  -subpackages app:modelo:gui:persistencia -d doc
 \end{verbatim}
 O HTML fica em \texttt{doc/index.html} e gera sem erros nem avisos.
 
 \section{Estrutura da Solução Construída}
 
 \subsection{Visão Geral}
-Temos nove classes em \texttt{src/} e seis classes de teste em \texttt{test/}. A arquitetura tem três partes: a interface (\texttt{Main} e \texttt{Janela}), o domínio (\texttt{Pessoa}/\texttt{Cliente}/\texttt{Tecnico}, \texttt{Custeavel}, \texttt{Reparacao}, \texttt{PedidoPeca}, \texttt{Peca}) e a gravação (\texttt{gravar}/\texttt{carregar} em \texttt{Main}). Consola e janela partilham as mesmas cinco listas.
+Temos 22 classes em \texttt{src/} divididas por quatro pacotes (\texttt{app}, \texttt{modelo}, \texttt{gui} e \texttt{persistencia}, cada um com \texttt{package-info.java}) e seis classes de teste em \texttt{test/} no pacote por omissão com \texttt{import}. Consola (\texttt{app}) e janela (\texttt{gui}) partilham as cinco listas públicas de \texttt{app.Main}, trabalham sobre os POJOs de \texttt{modelo} e gravam através de \texttt{persistencia.Ficheiros}.
 
-A árvore versionada no GitHub (e no ZIP de entrega) é:
 \dirtree{%
 .1 UBI\_POO\_TF/.
-.2 src/ (9 classes Java).
-.2 test/ (6 classes JUnit 4).
-.2 lib/ (junit e hamcrest).
-.2 relatorio/ (LaTeX, PDF, imagens, exemplo).
-.2 enunciado/.
-.2 README.md \ldots{} COMANDOS.md \ldots{} MANIFEST.MF \ldots{} .gitignore.
+.2 src/ (22 classes + 4 package-info.java).
+.3 app/ (Main, Teclado, MenuClientes, MenuReparacoes, MenuTecnicos, MenuPecas, Estatisticas).
+.3 modelo/ (Pessoa, Cliente, Tecnico, Custeavel, Peca, Reparacao, PedidoPeca).
+.3 gui/ (Janela, 5 Painel*, Componentes).
+.3 persistencia/ (Ficheiros).
+.2 test/ (6 classes, 33 testes) \ldots{} lib/ \ldots{} relatorio/ \ldots{} enunciado/.
+.2 README.md \ldots{} COMANDOS.md \ldots{} MANIFEST.MF \ldots{} Dockerfile \ldots{} .gitignore.
 }
 
-\subsection{Detalhamento dos Ficheiros}
+\subsection{Organização em Pacotes e Visibilidade}
+Seguindo a aula~8 de POO (modularização, slide~20), deixámos o pacote por omissão porque não serve para aplicações reais e criámos um pacote por responsabilidade: \texttt{modelo} guarda os POJOs (\textit{Plain Old Java Objects}), \texttt{app} trata da consola e das estatísticas, \texttt{gui} da interface Swing e \texttt{persistencia} da gravação em disco.
+
+Com pacotes, a visibilidade controla o que cada parte expõe: marcámos \texttt{public} só o que outros pacotes chamam (as cinco listas e \texttt{reparacoesEmCurso} em \texttt{Main}, as validações \texttt{erro*} de \texttt{Teclado}, os métodos de \texttt{Estatisticas}, \texttt{Ficheiros.gravar}/\texttt{carregar}, \texttt{Janela.abrir} e os POJOs de \texttt{modelo}). O método \texttt{Pessoa.digitosCertos} é \texttt{protected static} para \texttt{Cliente} o herdar sem o abrir fora da hierarquia. Métodos internos de um pacote ficam sem modificador (acesso de pacote), como os métodos de \texttt{Menu*}, as leituras \texttt{ler*} de \texttt{Teclado} e os auxiliares de \texttt{Componentes}.
+
+\subsection{Detalhamento por Pacote}
 \begin{itemize}[leftmargin=15pt]
-    \item \texttt{src/Pessoa.java}: classe abstrata serializável com nome, telemóvel, \texttt{getTipo()} abstrato, \texttt{erroNome}, \texttt{erroTelemovel} e \texttt{protected static digitosCertos}.
-    \item \texttt{src/Cliente.java}: estende \texttt{Pessoa}; NIF, morada, \texttt{erroNif} (usa \texttt{digitosCertos} por herança), construtor de cópia e \texttt{@Override} de \texttt{getTipo()} e \texttt{toString()}.
-    \item \texttt{src/Tecnico.java}: estende \texttt{Pessoa}; especialidade e preço por hora.
-    \item \texttt{src/Custeavel.java}: interface com \texttt{custo()} e método \texttt{default custoEmEuros()}.
-    \item \texttt{src/Peca.java}: nome, preço, stock e contador \texttt{vezesUsada} (\texttt{contarUso}); \texttt{baixar}, \texttt{aumentar} e \texttt{setPreco}.
-    \item \texttt{src/Reparacao.java}: \texttt{Serializable} e \texttt{Custeavel}; aparelho, tipo (\texttt{Telemóvel}, \texttt{Computador}, \texttt{Eletrodoméstico}, \texttt{Outro}), estados, orçamento, autorização em dias/horas/minutos (\texttt{dd-MM-yyyy HH:mm}), técnico, horas, peças, custo e \texttt{detalheCusto()}; construtores, \texttt{usarPeca} e \texttt{autorizar} sobrecarregados.
-    \item \texttt{src/PedidoPeca.java}: pedido a fornecedor; \texttt{receber(Peca)} aumenta o stock uma só vez.
-    \item \texttt{src/Main.java}: menu 0--14 (um método por opção nos submenus), estatísticas (\texttt{vezesUsada} e arrays simples), \texttt{mostrar(Pessoa)}, \texttt{reparacoesEmCurso}, validações de teclado e gravação em \texttt{dados/}.
-    \item \texttt{src/Janela.java}: Swing opcional (opção~14), cinco separadores incluindo Estatísticas.
+    \item \texttt{src/modelo/} (7 tipos): \texttt{Pessoa} (classe abstrata serializável com \texttt{getTipo()}, \texttt{erroNome}, \texttt{erroTelemovel} e \texttt{protected static digitosCertos}); \texttt{Cliente} (\texttt{extends Pessoa}, NIF com algoritmo oficial em \texttt{erroNif}, morada, construtor de cópia, \texttt{@Override}); \texttt{Tecnico} (\texttt{extends Pessoa}, especialidade e preço/hora); \texttt{Custeavel} (interface com \texttt{custo()} e \texttt{default custoEmEuros()}); \texttt{Peca} (stock, preço e contador \texttt{vezesUsada}); \texttt{Reparacao} (\texttt{Serializable} e \texttt{Custeavel}, \texttt{TIPOS}, \texttt{ESTADOS}, orçamento, \texttt{autorizar} sobrecarregado em dias/horas/minutos, \texttt{usarPeca} sobrecarregado, \texttt{detalheCusto()} com aviso de orçamento); \texttt{PedidoPeca} (\texttt{receber(Peca)}).
+    \item \texttt{src/app/} (7 classes): \texttt{Main} (menu 0--14, cinco listas \texttt{public} e \texttt{reparacoesEmCurso}); \texttt{Teclado} (leituras e \texttt{erroVazio}, \texttt{erroPreco}, \texttt{erroQuantidade}, \texttt{erroData}); \texttt{MenuClientes} (opções 1--3 e \texttt{mostrar(Pessoa)}); \texttt{MenuReparacoes} (opções 4--6 e um método por cada uma das 8 ações); \texttt{MenuTecnicos} (opções 7--8); \texttt{MenuPecas} (opções 9--12); \texttt{Estatisticas} (opção~13, semana a começar à segunda-feira).
+    \item \texttt{src/gui/} (7 classes): \texttt{Janela} (\texttt{extends JFrame}, 5 separadores e \texttt{ChangeListener}); \texttt{PainelClientes}, \texttt{PainelReparacoes} (calendário e prazo em dias/horas/minutos), \texttt{PainelTecnicos}, \texttt{PainelPecas} e \texttt{PainelEstatisticas} (todos \texttt{extends JPanel} com \texttt{super(...)}); \texttt{Componentes} (botões, linhas, secções e avisos).
+    \item \texttt{src/persistencia/} (1 classe): \texttt{Ficheiros} (\texttt{gravar} e \texttt{carregar} com \textit{try-with-resources} nos cinco \texttt{.dat} de \texttt{dados/}).
     \item \texttt{test/*.java}, \texttt{lib/*.jar}, \texttt{MANIFEST.MF}: 33 testes JUnit~4 e empacotamento executável.
 \end{itemize}
 
@@ -226,63 +228,63 @@ Escrevemos 33 testes unitários em JUnit~4 divididos por seis classes em \texttt
     \item \texttt{PessoaTest} (3): ligação dinâmica e construtor de cópia.
     \item \texttt{ReparacaoTest} (11): estados, autorização (dias/horas/minutos, prazo zero e negativo), \texttt{usarPeca}, custo, \texttt{detalheCusto()} com aviso de orçamento e reparações em curso.
     \item \texttt{PedidoPecaTest} (3): custo e receção de pedido.
-    \item \texttt{ValidacoesTest} (5): NIF, telemóvel e data.
-    \item \texttt{EstatisticasTest} (4): peças usadas, volume, faturação do dia e estados.
+    \item \texttt{ValidacoesTest} (5): NIF oficial (9 dígitos e dígito de controlo), telemóvel e data em \texttt{Teclado.erroData}.
+    \item \texttt{EstatisticasTest} (4): peças usadas, volume, faturação (semana desde segunda-feira) e estados.
 \end{itemize}
 
 \subsection{Documentação JavaDoc}
-Comentários \texttt{/** ... */} em todas as classes de \texttt{src/}, com \texttt{@author}, \texttt{@version}, \texttt{@since}, \texttt{@param} e \texttt{@return}. O comando \texttt{javadoc -private} gera \texttt{doc/index.html} sem avisos.
+Comentários \texttt{/** ... */} em todas as classes de \texttt{src/} e nos quatro \texttt{package-info.java}, com \texttt{@author}, \texttt{@version}, \texttt{@since}, \texttt{@param} e \texttt{@return}. O comando \texttt{javadoc -private -sourcepath src} com \texttt{-subpackages app:modelo:gui:persistencia} gera \texttt{doc/index.html} sem avisos.
 
 \section{Funcionalidades Implementadas}
 
 \subsection{Gestão de Clientes e Técnicos}
-Adicionamos e listamos clientes (opções 1--2) e técnicos (opções 7--8, com \texttt{reparacoesEmCurso}). Validamos nome, telemóvel, NIF, morada, especialidade e preço por hora. A opção~3 consulta reparações pelo telemóvel (histórico).
+Adicionamos e listamos clientes (\texttt{MenuClientes}, opções 1--2) e técnicos (\texttt{MenuTecnicos}, opções 7--8, com \texttt{reparacoesEmCurso}). Validamos nome, telemóvel, NIF oficial, morada, especialidade e preço por hora. A opção~3 consulta reparações pelo telemóvel (histórico).
 
 \subsection{Gestão de Peças e Pedidos a Fornecedores}
-Opções 9--11: peças e stock sem valores negativos. Opção~12: criar, listar e receber pedidos a fornecedores (\texttt{PedidoPeca}).
+Em \texttt{MenuPecas}: opções 9--11 tratam de peças, stock sem valores negativos e preços; a opção~12 cria, lista e recebe pedidos a fornecedores (\texttt{PedidoPeca}).
 
 \subsection{Gestão de Reparações}
-Opção~4: receber aparelho (tipo escolhido em \texttt{Reparacao.TIPOS}: Telemóvel, Computador, Eletrodoméstico ou Outro; cliente; data limite). Opção~5: listar. Opção~6: submenu com orçamento, autorizar em dias, horas e minutos (\texttt{dd-MM-yyyy HH:mm}), recusar, técnico, usar peças e registar horas (somam ao total acumulado), estado e detalhe do custo (\texttt{detalheCusto()}, com Peças, Material, Mão de obra, Total em ponto decimal via \texttt{Locale.US} e aviso se passar o orçamento).
+Em \texttt{MenuReparacoes}: opção~4 recebe o aparelho (tipo escolhido em \texttt{Reparacao.TIPOS}: Telemóvel, Computador, Eletrodoméstico ou Outro; cliente; data limite); opção~5 lista; opção~6 abre o submenu com orçamento, autorizar em dias, horas e minutos (\texttt{dd-MM-yyyy HH:mm}), recusar, técnico, usar peças e registar horas (somam ao total acumulado), estado e detalhe do custo (\texttt{detalheCusto()}, com Peças, Material, Mão de obra, Total em ponto decimal via \texttt{Locale.US} e aviso se passar o orçamento).
 
 \subsection{Estatísticas}
-Opção~13 (e separador Estatísticas): peças mais/menos usadas, clientes com maior volume, faturação hoje/semana/mês (pela data limite) e reparações por estado --- respostas da secção~1 do enunciado no contexto do tema~8.
+Em \texttt{app.Estatisticas} (opção~13 e separador Estatísticas): peças mais/menos usadas, clientes com maior volume, faturação hoje/semana/mês (pela data limite, com a semana a começar sempre à segunda-feira via \texttt{hoje.minusDays(hoje.getDayOfWeek().getValue() - 1)}) e reparações por estado.
 
 \subsection{Persistência, Validações e Janela Swing}
-Leitura/gravação dos cinco \texttt{.dat} em \texttt{dados/}. Validações partilhadas por \texttt{Pessoa}, \texttt{Cliente} e \texttt{Main}. A janela (opção~14) tem cinco separadores. A Figura~\ref{fig:janela} mostra o das reparações e a Figura~\ref{fig:estatisticas} o das estatísticas (secção~1 do enunciado aplicada ao tema~8).
+\texttt{persistencia.Ficheiros} lê e grava os cinco \texttt{.dat} em \texttt{dados/}. As validações são partilhadas por \texttt{modelo.Pessoa}, \texttt{modelo.Cliente} e \texttt{app.Teclado}. A \texttt{gui.Janela} (opção~14) junta os cinco painéis. A Figura~\ref{fig:janela} mostra o das reparações e a Figura~\ref{fig:estatisticas} o das estatísticas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth,keepaspectratio]{imagens/captura_janela_reparacoes.png}
-    \caption{Separador Reparações da janela Swing}
+    \includegraphics[width=0.66\textwidth,keepaspectratio]{imagens/captura_janela_reparacoes.png}
+    \caption{Separador Reparações da janela Swing (\texttt{gui.PainelReparacoes})}
     \label{fig:janela}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth,keepaspectratio]{imagens/captura_janela_estatisticas.png}
-    \caption{Separador Estatísticas da janela Swing}
+    \includegraphics[width=0.66\textwidth,keepaspectratio]{imagens/captura_janela_estatisticas.png}
+    \caption{Separador Estatísticas da janela Swing (\texttt{gui.PainelEstatisticas})}
     \label{fig:estatisticas}
 \end{figure}
 
 \section{Diagrama de Classes}
 
 \subsection{Ferramenta Utilizada}
-Desenhámos o diagrama de classes com a extensão \textbf{PlantUML4idea} do IntelliJ IDEA (PlantUML). O fonte está em \texttt{relatorio/imagens/diagrama\_classes.puml}; a extensão permite pré-visualizar e exportar para SVG/PNG. Incluímos em \texttt{relatorio/imagens/} o \texttt{diagrama\_classes.svg} e a imagem \texttt{diagrama\_classes.png} usada neste relatório.
+Desenhámos o diagrama de classes com a extensão \textbf{PlantUML4idea} do IntelliJ IDEA (PlantUML). O fonte está em \texttt{relatorio/imagens/diagrama\_classes.puml}; com a extensão pré-visualizamos e exportamos o \texttt{diagrama\_classes.svg} e o \texttt{diagrama\_classes.png} usado neste relatório.
 
 \subsection{Descrição do Diagrama}
-A Figura~\ref{fig:diagrama_classes} mostra a hierarquia \texttt{Pessoa} (abstrata) com \texttt{Cliente} e \texttt{Tecnico}, a interface \texttt{Custeavel} implementada por \texttt{Reparacao} e \texttt{PedidoPeca}, e a ligação com \texttt{Peca}, \texttt{Main} e \texttt{Janela}.
+A Figura~\ref{fig:diagrama_classes} mostra os quatro pacotes (\texttt{modelo}, \texttt{app}, \texttt{gui} e \texttt{persistencia}): a hierarquia \texttt{Pessoa} com \texttt{Cliente} e \texttt{Tecnico}, a interface \texttt{Custeavel} em \texttt{Reparacao} e \texttt{PedidoPeca}, \texttt{Peca}, os controladores de consola em \texttt{app}, os painéis Swing em \texttt{gui} e \texttt{Ficheiros} em \texttt{persistencia}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth,keepaspectratio]{imagens/diagrama_classes.png}
+    \includegraphics[width=0.88\textwidth,keepaspectratio]{imagens/diagrama_classes.png}
     \caption{Diagrama de Classes UML da Oficina Repara Santos}
     \label{fig:diagrama_classes}
 \end{figure}
 
 \section{Implementação de Funcionalidades}
 
-\subsection{Herança e Classe Abstrata (Pessoa e Cliente)}
-\begin{lstlisting}[caption={Herança e método abstrato em Pessoa.java e Cliente.java}]
+\subsection{Herança e Classe Abstrata (modelo.Pessoa e modelo.Cliente)}
+\begin{lstlisting}[caption={Herança e método abstrato em src/modelo/Pessoa.java e src/modelo/Cliente.java}]
 public abstract class Pessoa implements Serializable {
     private String nome;
     private long telefone;
@@ -297,8 +299,8 @@ public class Cliente extends Pessoa {
 }
 \end{lstlisting}
 
-\subsection{Interface Custeavel}
-\begin{lstlisting}[caption={Interface com método default em Custeavel.java}]
+\subsection{Interface modelo.Custeavel}
+\begin{lstlisting}[caption={Interface com método default em src/modelo/Custeavel.java}]
 public interface Custeavel {
     double custo();
     default String custoEmEuros() {
@@ -307,21 +309,21 @@ public interface Custeavel {
 }
 \end{lstlisting}
 
-\subsection{Persistência em Main}
-\begin{lstlisting}[caption={Gravação por serialização em Main.java}]
-static void gravar() {
+\subsection{Persistência em persistencia.Ficheiros}
+\begin{lstlisting}[caption={Gravação por serialização em src/persistencia/Ficheiros.java}]
+public static void gravar() {
     new File("dados").mkdir();
-    gravarUm(FICHEIRO_CLIENTES, clientes);
-    gravarUm(FICHEIRO_PECAS, pecas);
-    gravarUm(FICHEIRO_REPARACOES, reparacoes);
-    gravarUm(FICHEIRO_TECNICOS, tecnicos);
-    gravarUm(FICHEIRO_PEDIDOS, pedidos);
+    gravarUm(FICHEIRO_CLIENTES, Main.clientes);
+    gravarUm(FICHEIRO_PECAS, Main.pecas);
+    gravarUm(FICHEIRO_REPARACOES, Main.reparacoes);
+    gravarUm(FICHEIRO_TECNICOS, Main.tecnicos);
+    gravarUm(FICHEIRO_PEDIDOS, Main.pedidos);
 }
 private static void gravarUm(String caminho, Object lista) {
     try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(caminho))) {
         out.writeObject(lista);
     } catch (IOException e) {
-        System.out.println("Nao consegui gravar " + caminho + ".");
+        System.out.println("Não consegui gravar " + caminho + ".");
     }
 }
 \end{lstlisting}
@@ -339,29 +341,26 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 \section{Considerações de Implementação}
 
 \subsection{Encapsulamento e Conceitos de POO}
-Atributos privados; herança com \texttt{Pessoa}; interface \texttt{Custeavel}; sobrecarga em \texttt{Cliente(Cliente)}, construtores de \texttt{Reparacao}, \texttt{usarPeca} e \texttt{autorizar(dias)}/\texttt{autorizar(dias, horas, minutos)}; \texttt{@Override} nos métodos redefinidos.
+Atributos privados nos POJOs de \texttt{modelo}; herança com \texttt{Pessoa} e nos cinco painéis \texttt{extends JPanel}; interface \texttt{Custeavel}; sobrecarga em \texttt{Cliente(Cliente)}, construtores de \texttt{Reparacao}, \texttt{usarPeca} e \texttt{autorizar(dias)}/\texttt{autorizar(dias, horas, minutos)}; \texttt{@Override} nos métodos redefinidos.
 
-\subsection{Validação de Dados de Entrada}
-Por encapsulamento, as regras das pessoas vivem nas próprias classes: \texttt{Pessoa.erroNome} e \texttt{Pessoa.erroTelemovel} (partilhadas por cliente e técnico) e \texttt{Cliente.erroNif}, que usa \texttt{protected static Pessoa.digitosCertos} por herança. No \texttt{Main} ficam \texttt{erroPreco}, \texttt{erroQuantidade}, \texttt{erroData} e \texttt{erroVazio}. Consola e \texttt{Janela} chamam os mesmos métodos.
+\subsection{Validação de Dados de Entrada e Algoritmo Oficial do NIF}
+Por encapsulamento, \texttt{Pessoa.erroNome} e \texttt{Pessoa.erroTelemovel} vivem em \texttt{modelo.Pessoa} e \texttt{Cliente.erroNif} em \texttt{modelo.Cliente} (usa \texttt{protected static Pessoa.digitosCertos}). O \texttt{erroNif} verifica 9 dígitos e aplica a regra oficial do NIF português: soma ponderada \texttt{d1*9 + ... + d8*2}, dígito de controlo \texttt{11 - (soma \% 11)} (passa a \texttt{0} se for maior que 9) comparado com \texttt{d9}; por exemplo, \texttt{123456789} e \texttt{234567899} são válidos, mas \texttt{234567890} é recusado. Em \texttt{app.Teclado} ficam \texttt{erroPreco}, \texttt{erroQuantidade}, \texttt{erroData} e \texttt{erroVazio}. Consola e \texttt{gui} chamam os mesmos métodos.
 
 \subsection{Gestão de Stock}
-\texttt{Peca.baixar} recusa stock negativo; \texttt{aumentar} só valores positivos. \texttt{Reparacao.usarPeca} desconta stock, chama \texttt{Peca.contarUso} e soma material; \texttt{PedidoPeca.receber} aumenta stock uma só vez.
+\texttt{Peca.baixar} recusa stock negativo; \texttt{aumentar} só aceita positivos. \texttt{Reparacao.usarPeca} desconta stock, chama \texttt{Peca.contarUso} e soma material; \texttt{PedidoPeca.receber} aumenta stock uma só vez.
 
-\subsection{Persistência e Identificadores}
-Uma lista por ficheiro em \texttt{dados/}, com \texttt{ObjectOutputStream} e \textit{try-with-resources}. O número no ecrã é a posição na lista mais um.
-
-\subsection{Sincronização entre Componentes}
-Consola e Swing usam as mesmas listas. A janela atualiza-se ao mudar de separador (\texttt{ChangeListener}).
+\subsection{Persistência, Identificadores e Sincronização}
+Uma lista por ficheiro em \texttt{dados/}, gravada em \texttt{persistencia.Ficheiros} com \texttt{ObjectOutputStream} e \textit{try-with-resources}. Com a passagem para o pacote \texttt{modelo}, ficheiros \texttt{.dat} antigos deixam de abrir porque o nome completo das classes mudou para \texttt{modelo.Cliente}, etc. O número no ecrã é a posição na lista mais um. Consola e Swing partilham as listas de \texttt{app.Main} e os separadores atualizam-se com \texttt{ChangeListener}.
 
 \section{Conclusão}
 
-Concluímos a oficina Repara Santos com menu 0--14, estatísticas do enunciado aplicadas ao tema~8, janela Swing, persistência com \textit{try-with-resources}, conceitos obrigatórios de POO, 33 testes JUnit~4, JavaDoc sem avisos, diagrama PlantUML4idea e \texttt{ReparaSantos.jar}.
+Concluímos a oficina Repara Santos organizada em quatro pacotes (22 classes), com menu 0--14, estatísticas do enunciado aplicadas ao tema~8, janela Swing, persistência com \textit{try-with-resources}, validação oficial do NIF, conceitos obrigatórios de POO, 33 testes JUnit~4, JavaDoc sem avisos, diagrama PlantUML4idea e \texttt{ReparaSantos.jar}.
 
 \section{Referências Bibliográficas}
 \begin{itemize}
     \item Schildt, Herbert. \textit{Java: A Beginner's Guide}. 6th ed., McGraw-Hill Education, 2014.
     \item Enunciado do Trabalho Prático 2026/2027, Programação Orientada a Objetos, Informática Web, UBI.
-    \item Crocker, Paul. \textit{Slides das aulas teóricas de Programação Orientada a Objetos}, UBI.
+    \item Crocker, Paul. \textit{Slides das aulas teóricas de Programação Orientada a Objetos} (incluindo aula~8, modularização e pacotes), UBI.
     \item Oracle Corporation. \textit{The Java Tutorials: Creating a GUI With Swing} e \textit{Java Object Serialization Specification}. \url{https://docs.oracle.com/en/java/}
     \item JUnit Team. \textit{JUnit 4 Documentation}. \url{https://junit.org/junit4/}
     \item PlantUML / PlantUML4idea. Documentação da extensão IntelliJ IDEA para diagramas UML.
@@ -369,11 +368,12 @@ Concluímos a oficina Repara Santos com menu 0--14, estatísticas do enunciado a
 
 \section*{Acrónimos}
 \addcontentsline{toc}{section}{Acrónimos}
-\begin{acronym}[CRUD]
+\begin{acronym}[POJO]
     \acro{UBI}{Universidade da Beira Interior}
     \acro{CLI}{Command-Line Interface}
     \acro{GUI}{Graphical User Interface}
     \acro{POO}{Programação Orientada a Objetos}
+    \acro{POJO}{Plain Old Java Object}
     \acro{JDK}{Java Development Kit}
     \acro{API}{Application Programming Interface}
     \acro{UML}{Unified Modeling Language}
