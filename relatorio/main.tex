@@ -84,7 +84,7 @@
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Neste relatório descrevemos o sistema da oficina Repara Santos, tema~8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção~13, janela Swing opcional na opção~14, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 28 testes unitários em JUnit~4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
+Neste relatório descrevemos o sistema da oficina Repara Santos, tema~8 de Programação Orientada a Objetos. Fizemos o menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção~13, janela Swing opcional na opção~14, gravação em ficheiro com \texttt{File} e \texttt{ObjectStreams}, hierarquia de herança com classe abstrata (\texttt{Pessoa}, \texttt{Cliente}, \texttt{Tecnico}), interface própria (\texttt{Custeavel}), sobrecarga, sobreposição com \texttt{@Override}, 32 testes unitários em JUnit~4, JavaDoc sem avisos e o executável \texttt{ReparaSantos.jar}.
 
 \section*{Palavras-chave e \textit{Keywords}}
 Java; CLI; Swing; GUI; Programação Orientada a Objetos; Persistência de Dados; Serialização; JUnit; Javadoc.
@@ -103,7 +103,7 @@ De acordo com o tema~8 do enunciado, o sistema deve:
 \begin{itemize}
     \item Registar e listar clientes com nome, telemóvel, NIF e morada, mantendo o histórico associado.
     \item Registar e listar aparelhos entregues para reparação sob orçamento, indicando o tipo de aparelho e a data limite.
-    \item Registar a autorização do conserto pelo cliente e atribuir uma previsão de prazo.
+    \item Registar a autorização do conserto pelo cliente e atribuir uma previsão de prazo em dias, horas e minutos (\texttt{dd-MM-yyyy HH:mm}).
     \item Consultar o andamento de uma reparação por telefone.
     \item Controlar o stock de peças (adicionar, listar, baixar sem ficar negativo, aumentar e alterar preço).
     \item Distribuir reparações pelos técnicos de manutenção.
@@ -141,7 +141,7 @@ De acordo com a secção técnica do enunciado, o sistema deve cumprir:
     \item \textbf{Testes}: JUnit~4.13.1 (\texttt{lib/junit-4.13.1.jar} e \texttt{lib/hamcrest-core-1.3.jar}).
     \item \textbf{Documentação}: JavaDoc do \ac{JDK}.
     \item \textbf{Modelação UML}: PlantUML através da extensão PlantUML4idea do IntelliJ IDEA; diagrama exportado para SVG/PNG em \texttt{relatorio/imagens/}.
-    \item \textbf{Bibliotecas standard}: \texttt{java.util}, \texttt{java.time} (\texttt{LocalDate}) e \texttt{java.awt.event} (listeners).
+    \item \textbf{Bibliotecas standard}: \texttt{java.util} (\texttt{Locale.US} para ponto decimal nos euros), \texttt{java.time} (\texttt{LocalDate}, \texttt{LocalDateTime}) e \texttt{java.awt.event} (listeners).
 \end{itemize}
 
 \subsection{Práticas de Engenharia}
@@ -210,21 +210,21 @@ A árvore versionada no GitHub (e no ZIP de entrega) é:
     \item \texttt{src/Tecnico.java}: estende \texttt{Pessoa}; especialidade e preço por hora.
     \item \texttt{src/Custeavel.java}: interface com \texttt{custo()} e método \texttt{default custoEmEuros()}.
     \item \texttt{src/Peca.java}: nome, preço e stock; \texttt{baixar}, \texttt{aumentar} e \texttt{setPreco}.
-    \item \texttt{src/Reparacao.java}: \texttt{Serializable} e \texttt{Custeavel}; aparelho, tipo, estados, orçamento, autorização, técnico, horas, peças e custo; construtores e \texttt{usarPeca} sobrecarregados.
+    \item \texttt{src/Reparacao.java}: \texttt{Serializable} e \texttt{Custeavel}; aparelho, tipo (\texttt{Telemóvel}, \texttt{Computador}, \texttt{Eletrodoméstico}, \texttt{Outro}), estados, orçamento, autorização em dias/horas/minutos (\texttt{dd-MM-yyyy HH:mm}), técnico, horas, peças, custo e \texttt{detalheCusto()}; construtores, \texttt{usarPeca} e \texttt{autorizar} sobrecarregados.
     \item \texttt{src/PedidoPeca.java}: pedido a fornecedor; \texttt{receber(Peca)} aumenta o stock uma só vez.
     \item \texttt{src/Main.java}: menu 0--14, estatísticas, \texttt{mostrar(Pessoa)}, \texttt{reparacoesEmCurso}, validações \texttt{erro*} e gravação em \texttt{dados/}.
     \item \texttt{src/Janela.java}: Swing opcional (opção~14), cinco separadores incluindo Estatísticas.
-    \item \texttt{test/*.java}, \texttt{lib/*.jar}, \texttt{MANIFEST.MF}: 28 testes JUnit~4 e empacotamento executável.
+    \item \texttt{test/*.java}, \texttt{lib/*.jar}, \texttt{MANIFEST.MF}: 32 testes JUnit~4 e empacotamento executável.
 \end{itemize}
 
 \section{Testes e Documentação}
 
 \subsection{Testes Unitários}
-Escrevemos 28 testes unitários em JUnit~4 divididos por seis classes em \texttt{test/}, cada método a testar uma só ideia, todos a passar (\texttt{OK (28 tests)}):
+Escrevemos 32 testes unitários em JUnit~4 divididos por seis classes em \texttt{test/}, cada método a testar uma só ideia, todos a passar (\texttt{OK (32 tests)}):
 \begin{itemize}
     \item \texttt{PecaTest} (6): stock e preço.
     \item \texttt{PessoaTest} (3): ligação dinâmica e construtor de cópia.
-    \item \texttt{ReparacaoTest} (7): estados, autorização, \texttt{usarPeca}, custo e reparações em curso.
+    \item \texttt{ReparacaoTest} (11): estados, autorização (dias/horas/minutos, prazo zero e negativo), \texttt{usarPeca}, custo, \texttt{detalheCusto()} com aviso de orçamento e reparações em curso.
     \item \texttt{PedidoPecaTest} (3): custo e receção de pedido.
     \item \texttt{ValidacoesTest} (5): NIF, telemóvel e data.
     \item \texttt{EstatisticasTest} (4): peças usadas, volume, faturação do dia e estados.
@@ -242,7 +242,7 @@ Adicionamos e listamos clientes (opções 1--2) e técnicos (opções 7--8, com 
 Opções 9--11: peças e stock sem valores negativos. Opção~12: criar, listar e receber pedidos a fornecedores (\texttt{PedidoPeca}).
 
 \subsection{Gestão de Reparações}
-Opção~4: receber aparelho (tipo, cliente, data limite). Opção~5: listar. Opção~6: submenu (orçamento, autorizar/recusar, técnico, peças, horas, estado, custo).
+Opção~4: receber aparelho (tipo escolhido em \texttt{Reparacao.TIPOS}: Telemóvel, Computador, Eletrodoméstico ou Outro; cliente; data limite). Opção~5: listar. Opção~6: submenu com orçamento, autorizar em dias, horas e minutos (\texttt{dd-MM-yyyy HH:mm}), recusar, técnico, usar peças e registar horas (somam ao total acumulado), estado e detalhe do custo (\texttt{detalheCusto()}, com Peças, Material, Mão de obra, Total em ponto decimal via \texttt{Locale.US} e aviso se passar o orçamento).
 
 \subsection{Estatísticas}
 Opção~13 (e separador Estatísticas): peças mais/menos usadas, clientes com maior volume, faturação hoje/semana/mês (pela data limite) e reparações por estado --- respostas da secção~1 do enunciado no contexto do tema~8.
@@ -302,7 +302,7 @@ public class Cliente extends Pessoa {
 public interface Custeavel {
     double custo();
     default String custoEmEuros() {
-        return String.format("%.2f eur", custo());
+        return String.format(Locale.US, "%.2f eur", custo());
     }
 }
 \end{lstlisting}
@@ -339,7 +339,7 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 \section{Considerações de Implementação}
 
 \subsection{Encapsulamento e Conceitos de POO}
-Atributos privados; herança com \texttt{Pessoa}; interface \texttt{Custeavel}; sobrecarga em \texttt{Cliente(Cliente)}, construtores de \texttt{Reparacao} e \texttt{usarPeca}; \texttt{@Override} nos métodos redefinidos.
+Atributos privados; herança com \texttt{Pessoa}; interface \texttt{Custeavel}; sobrecarga em \texttt{Cliente(Cliente)}, construtores de \texttt{Reparacao}, \texttt{usarPeca} e \texttt{autorizar(dias)}/\texttt{autorizar(dias, horas, minutos)}; \texttt{@Override} nos métodos redefinidos.
 
 \subsection{Validação de Dados de Entrada}
 Nome, telemóvel, NIF, preços, stock e data limite (\texttt{dd-mm-aaaa}). Os métodos \texttt{erro*} estão em \texttt{Main} e a \texttt{Janela} reutiliza-os, para a consola e a GUI darem os mesmos erros.
@@ -355,7 +355,7 @@ Consola e Swing usam as mesmas listas. A janela atualiza-se ao mudar de separado
 
 \section{Conclusão}
 
-Concluímos a oficina Repara Santos com menu 0--14, estatísticas do enunciado aplicadas ao tema~8, janela Swing, persistência com \textit{try-with-resources}, conceitos obrigatórios de POO, 28 testes JUnit~4, JavaDoc sem avisos, diagrama PlantUML4idea e \texttt{ReparaSantos.jar}.
+Concluímos a oficina Repara Santos com menu 0--14, estatísticas do enunciado aplicadas ao tema~8, janela Swing, persistência com \textit{try-with-resources}, conceitos obrigatórios de POO, 32 testes JUnit~4, JavaDoc sem avisos, diagrama PlantUML4idea e \texttt{ReparaSantos.jar}.
 
 \section{Referências Bibliográficas}
 \begin{itemize}

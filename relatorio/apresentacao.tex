@@ -84,7 +84,7 @@
   \centering
   \begin{tikzpicture}[font=\small, node distance=.5cm, box/.style={draw=ubi,thick,minimum height=0.88cm,align=center,inner sep=6pt}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=ubi}]
     \node[box,minimum width=4.2cm] (cli) {Consola (\texttt{Main})\\menu 0--14 e validações};
-    \node[box,minimum width=4.2cm,right=1.8cm of cli] (gui) {Janela Swing (\texttt{Janela})\\4 separadores};
+    \node[box,minimum width=4.2cm,right=1.8cm of cli] (gui) {Janela Swing (\texttt{Janela})\\5 separadores};
     \node[box,minimum width=6.2cm,below=0.7cm of cli,xshift=3.0cm] (dados) {Domínio (7 classes)\\Pessoa $\cdot$ Cliente $\cdot$ Técnico $\cdot$ Custeável $\cdot$ Peça $\cdot$ Reparação $\cdot$ PedidoPeça};
     \node[box,minimum width=6.2cm,below=0.7cm of dados] (ficheiros) {5 ficheiros em \texttt{dados/}\\ObjectInputStream $\cdot$ ObjectOutputStream};
     \draw[arr] (cli) -- (dados);
@@ -188,7 +188,7 @@ public class Cliente extends Pessoa {
 public interface Custeavel {
     double custo();
     default String custoEmEuros() {
-        return String.format("%.2f eur", custo());
+        return String.format(Locale.US, "%.2f eur", custo());
     }
 }
 \end{lstlisting}
@@ -204,17 +204,15 @@ public interface Custeavel {
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
       \textbf{Sobrecarga (overloading)}\par
-      Construtor de cópia em \texttt{Cliente}, construtores em \texttt{Reparacao} (\texttt{this(...)}) e \texttt{usarPeca}.
+      \texttt{Cliente(Cliente)}, construtores de \texttt{Reparacao}, \texttt{usarPeca} e \texttt{autorizar}.
 \begin{lstlisting}[style=java]
-public Cliente(Cliente outro) {
-    super(outro.getNome(), outro.getTelefone());
-    this.nif = outro.nif;
-    this.morada = outro.morada;
-}
-public boolean usarPeca(Peca p) {
-    return usarPeca(p, 1);
-}
+public Cliente(Cliente outro) { ... }
+public boolean usarPeca(Peca p) { return usarPeca(p, 1); }
 public boolean usarPeca(Peca p, int quantidade)
+public boolean autorizar(int dias) {
+    return autorizar(dias, 0, 0);
+}
+public boolean autorizar(int dias, int horas, int minutos)
 \end{lstlisting}
       \scriptsize\color{gray}Código em \texttt{src/Cliente.java} e \texttt{src/Reparacao.java}
     \column{.49\textwidth}
@@ -264,7 +262,7 @@ private static void gravarUm(String caminho, Object lista) {
 \begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
     \column{.55\textwidth}
-      \textbf{28 testes JUnit 4} (\texttt{OK (28 tests)})\par
+      \textbf{32 testes JUnit 4} (\texttt{OK (32 tests)})\par
 \begin{lstlisting}[style=java]
 @Test
 public void testGetTipoDeClienteComReferenciaPessoa() {
@@ -275,7 +273,7 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 }
 \end{lstlisting}
       \scriptsize\color{gray}Código em \texttt{test/PessoaTest.java}\par\color{ink}
-      \scriptsize \texttt{PecaTest} (6) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (7) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5)
+      \scriptsize \texttt{PecaTest} (6) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5) $\cdot$ \texttt{EstatisticasTest} (4)
     \column{.42\textwidth}
       \textbf{JavaDoc e JAR (Java 17)}\par
       \scriptsize \texttt{javadoc -private -d doc src/*.java} (0 avisos; \texttt{@param}, \texttt{@return}, \texttt{@see}, \texttt{@author}).\par
@@ -303,12 +301,12 @@ java -jar ReparaSantos.jar
     Persistência só com File e ObjectStreams & \texttt{Main.gravar/carregar} (\textit{try-with-resources}) $\cdot$ \texttt{dados/*.dat} \\
     Herança e classe abstrata & \texttt{Pessoa} (abstrata): \texttt{Cliente}, \texttt{Tecnico} \\
     Interface (com método \texttt{default}) & \texttt{Custeavel}: \texttt{Reparacao}, \texttt{PedidoPeca} \\
-    Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca} $\cdot$ \texttt{@Override} \\
-    Orçamento, autorização e prazo previsto & \texttt{Reparacao.definirOrcamento}, \texttt{autorizar}, \texttt{recusar} (opção 6) \\
+    Sobrecarga e sobreposição & \texttt{Cliente(Cliente)}, \texttt{Reparacao}, \texttt{usarPeca}, \texttt{autorizar} $\cdot$ \texttt{@Override} \\
+    Orçamento, autorização e prazo & \texttt{definirOrcamento}, \texttt{autorizar(d,h,m)}, \texttt{recusar} (opção 6) \\
     Consulta por telefone e histórico & \texttt{Main} opção 3 (procura por telemóvel) \\
-    Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{Reparacao.custo()}, \texttt{PedidoPeca} (opções 7--12) \\
+    Técnicos, stock, custos e fornecedores & \texttt{Tecnico}, \texttt{Peca}, \texttt{custo()}/\texttt{detalheCusto()}, \texttt{PedidoPeca} (7--12) \\
     Estatísticas (§1 + tema 8) & Opção 13 / separador Estatísticas: peças, volume, faturação, estados \\
-    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (28 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
+    JavaDoc, JUnit 4, JAR e requisitos & \texttt{doc/} (0 avisos) $\cdot$ \texttt{test/} (32 testes) $\cdot$ \texttt{ReparaSantos.jar} $\cdot$ relatório \\
   \end{tabular}
 \end{frame}
 

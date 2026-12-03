@@ -93,9 +93,9 @@ Clientes:
   3   consultar reparações por telemóvel
 
 Reparações:
-  4   receber aparelho
+  4   receber aparelho (tipo: Telemóvel, Computador, Eletrodoméstico ou Outro)
   5   listar reparações
-  6   gerir uma reparação (1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver custo, 0 voltar)
+  6   gerir uma reparação (1 orçamento, 2 autorizar em dias/horas/minutos, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver detalhe do custo, 0 voltar)
 
 Técnicos:
   7   adicionar técnico

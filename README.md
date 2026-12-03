@@ -6,7 +6,7 @@ Trabalho prático de Programação Orientada a Objetos, UBI, 2026/2027. Tema 8, 
 
 Tiago Bolota (54254) e Tiago Pereira (55019).
 
-Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção 13, janela Swing opcional na opção 14, gravação em ficheiro com `File` e `ObjectStreams`, 28 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
+Aplicação de gestão de oficina em Java 17 com menu de consola obrigatório (opções 0 a 14 por grupos), estatísticas na opção 13, janela Swing opcional na opção 14, gravação em ficheiro com `File` e `ObjectStreams`, 32 testes unitários em JUnit 4, JavaDoc e executável `ReparaSantos.jar`.
 
 ## Estrutura das pastas
 
@@ -68,7 +68,7 @@ Clientes:
 Reparações:
 4. Receber aparelho
 5. Listar reparações
-6. Gerir uma reparação (submenu aberto até 0: 1 orçamento, 2 autorizar, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver custo, 0 voltar)
+6. Gerir uma reparação (submenu aberto até 0: 1 orçamento, 2 autorizar em dias/horas/minutos, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver detalhe do custo, 0 voltar)
 
 Técnicos:
 7. Adicionar técnico
@@ -97,7 +97,7 @@ Também dá para correr a consola em Docker, como alternativa: `docker build -t 
 - `src/Cliente.java`: estende `Pessoa`, guarda NIF e morada, tem construtor de cópia (sobrecarga) e `@Override` de `getTipo()` e `toString()`
 - `src/Tecnico.java`: estende `Pessoa`, guarda especialidade e preço por hora, com `@Override` de `getTipo()` e `toString()`
 - `src/Custeavel.java`: interface com `custo()` e método `default custoEmEuros()`
-- `src/Reparacao.java`: implementa `Serializable` e `Custeavel`; gere aparelho, tipo, estado, data limite, orçamento, autorização, data prevista, técnico, peças usadas, horas e custo total; sobrecarga nos construtores e em `usarPeca`
+- `src/Reparacao.java`: implementa `Serializable` e `Custeavel`; gere aparelho, tipo (`Telemóvel`, `Computador`, `Eletrodoméstico`, `Outro`), estado, data limite, orçamento, autorização com prazo em dias, horas e minutos (`dd-MM-yyyy HH:mm`), técnico, peças usadas, horas, custo total (com `Locale.US`) e `detalheCusto()` com aviso se passar o orçamento; sobrecarga nos construtores, em `usarPeca` e em `autorizar`
 - `src/PedidoPeca.java`: implementa `Serializable` e `Custeavel`; gere pedidos a fornecedores e `receber(Peca)` aumenta o stock
 - `src/Peca.java`: nome, preço e stock; `baixar` não deixa o stock negativo, `aumentar` soma e `setPreco` recusa valores menores ou iguais a zero
 - `src/Main.java`: menu 0 a 14 por grupos, estatísticas (`textoEstatisticas`), método `mostrar(Pessoa)` (ligação dinâmica), `reparacoesEmCurso(Tecnico)`, validações `erro*` e gravação com `try-with-resources`
