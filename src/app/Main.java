@@ -76,6 +76,10 @@ public class Main {
             System.out.println("13. Ver estatísticas");
             System.out.println("Outros");
             System.out.println("14. Abrir janela");
+            System.out.println("Apagar");
+            System.out.println("15. Apagar cliente");
+            System.out.println("16. Apagar reparação");
+            System.out.println("17. Apagar técnico");
             System.out.println(" 0. Sair");
             int opcao = Teclado.lerOpcaoMenu();
 
@@ -112,6 +116,12 @@ public class Main {
                     Janela.abrir();
                     System.out.println("A janela abriu. O menu continua.");
                 }
+            } else if (opcao == 15) {
+                MenuClientes.apagar();
+            } else if (opcao == 16) {
+                MenuReparacoes.apagar();
+            } else if (opcao == 17) {
+                MenuTecnicos.apagar();
             } else if (opcao == 0) {
                 Ficheiros.gravar();
                 sair = true;
@@ -140,5 +150,37 @@ public class Main {
             }
         }
         return n;
+    }
+
+    /**
+     * Apaga o cliente, mas só se não tiver reparações.
+     * Assim nenhuma reparação fica com um cliente que já não existe.
+     *
+     * @param c cliente a apagar
+     * @return null se apagou, ou a frase com o motivo
+     */
+    public static String apagarCliente(Cliente c) {
+        for (int i = 0; i < reparacoes.size(); i++) {
+            if (reparacoes.get(i).getNomeCliente().equals(c.getNome())) {
+                return "Esse cliente tem reparações. Apaga primeiro as reparações dele.";
+            }
+        }
+        clientes.remove(c);
+        return null;
+    }
+
+    /**
+     * Apaga o técnico, mas só se não tiver reparações em curso.
+     * As reparações já entregues ficam com o nome dele.
+     *
+     * @param t técnico a apagar
+     * @return null se apagou, ou a frase com o motivo
+     */
+    public static String apagarTecnico(Tecnico t) {
+        if (reparacoesEmCurso(t) > 0) {
+            return "Esse técnico tem reparações em curso. Atribui-as a outro técnico primeiro.";
+        }
+        tecnicos.remove(t);
+        return null;
     }
 }

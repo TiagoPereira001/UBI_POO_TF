@@ -4,7 +4,7 @@ import modelo.Tecnico;
 import persistencia.Ficheiros;
 
 /**
- * As opções 7 e 8 do menu, as dos técnicos.
+ * As opções 7, 8 e 17 do menu, as dos técnicos.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -57,5 +57,26 @@ public class MenuTecnicos {
                 System.out.println((i + 1) + ". " + t + " (" + quantidade + " reparações em curso)");
             }
         }
+    }
+
+    /** Apaga um técnico sem reparações em curso. O 0 volta ao menu. */
+    static void apagar() {
+        if (Main.tecnicos.isEmpty()) {
+            System.out.println("Ainda não há técnicos.");
+            return;
+        }
+        listar();
+        System.out.println("0. Voltar");
+        Integer numero = Teclado.lerIndice("Número do técnico a apagar: ", Main.tecnicos.size(), "Esse número não existe.");
+        if (numero == null) {
+            return;
+        }
+        String erro = Main.apagarTecnico(Main.tecnicos.get(numero - 1));
+        if (erro != null) {
+            System.out.println(erro);
+            return;
+        }
+        System.out.println("Técnico apagado.");
+        Ficheiros.gravar();
     }
 }

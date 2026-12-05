@@ -5,7 +5,7 @@ import modelo.Pessoa;
 import persistencia.Ficheiros;
 
 /**
- * As opções 1 a 3 do menu, as dos clientes.
+ * As opções 1 a 3 e 15 do menu, as dos clientes.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -84,6 +84,27 @@ public class MenuClientes {
         if (!alguma) {
             System.out.println("Esse cliente ainda não tem reparações.");
         }
+    }
+
+    /** Apaga um cliente sem reparações. O 0 volta ao menu. */
+    static void apagar() {
+        if (Main.clientes.isEmpty()) {
+            System.out.println("Ainda não há clientes.");
+            return;
+        }
+        listar();
+        System.out.println("0. Voltar");
+        Integer numero = Teclado.lerIndice("Número do cliente a apagar: ", Main.clientes.size(), "Esse número não existe.");
+        if (numero == null) {
+            return;
+        }
+        String erro = Main.apagarCliente(Main.clientes.get(numero - 1));
+        if (erro != null) {
+            System.out.println(erro);
+            return;
+        }
+        System.out.println("Cliente apagado.");
+        Ficheiros.gravar();
     }
 
     // ligação dinâmica: p pode ser Cliente ou Tecnico, o Java chama o toString certo

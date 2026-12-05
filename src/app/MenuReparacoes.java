@@ -6,7 +6,7 @@ import modelo.Reparacao;
 import persistencia.Ficheiros;
 
 /**
- * As opções 4 a 6 do menu. A 6 abre um submenu com tudo o que
+ * As opções 4 a 6 e 16 do menu. A 6 abre um submenu com tudo o que
  * se faz a uma reparação.
  *
  * @author Tiago Bolota
@@ -67,6 +67,23 @@ public class MenuReparacoes {
         for (int i = 0; i < Main.reparacoes.size(); i++) {
             System.out.println((i + 1) + ". " + Main.reparacoes.get(i));
         }
+    }
+
+    /** Apaga uma reparação. O stock das peças já usadas não volta. O 0 volta ao menu. */
+    static void apagar() {
+        if (Main.reparacoes.isEmpty()) {
+            System.out.println("Ainda não há reparações.");
+            return;
+        }
+        listar();
+        System.out.println("0. Voltar");
+        Integer numero = Teclado.lerIndice("Número da reparação a apagar: ", Main.reparacoes.size(), "Esse número não existe.");
+        if (numero == null) {
+            return;
+        }
+        Main.reparacoes.remove(numero - 1);
+        System.out.println("Reparação apagada.");
+        Ficheiros.gravar();
     }
 
     /** Na reparação escolhida, trata orçamento, autorização, técnico, peças, horas e estado. Fica no submenu até 0. */
