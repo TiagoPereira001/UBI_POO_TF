@@ -4,7 +4,7 @@ Tudo isto corre na pasta raiz do projeto (`UBI_POO_TF`). O programa é um menu n
 
 ## Java
 
-O Tiago Pereira usa macOS (`zsh`). O Tiago Bolota usa Windows (PowerShell). Os dois precisam de JDK 17 (ou superior). Confirmar com:
+O Tiago Pereira usa macOS e o Tiago Bolota usa Windows. Os comandos correm no Terminal dos dois (no Windows o Terminal abre o PowerShell, por isso alguns comandos são diferentes). Os dois precisam de JDK 17 (ou superior). Confirmar com:
 
 ```bash
 java -version
@@ -28,7 +28,7 @@ mkdir -p out
 javac --release 17 -encoding UTF-8 -Xlint:all -d out src/app/*.java src/modelo/*.java src/gui/*.java src/persistencia/*.java
 ```
 
-No Windows (PowerShell):
+No Windows (Terminal):
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
@@ -82,7 +82,7 @@ javac --release 17 -encoding UTF-8 -cp "out:lib/junit-4.13.1.jar" -d out_test te
 java -cp "out:out_test:lib/junit-4.13.1.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore EstatisticasTest PecaTest PessoaTest ReparacaoTest PedidoPecaTest ValidacoesTest
 ```
 
-No Windows, no PowerShell (separador de classpath `;`):
+No Windows (Terminal, separador de classpath `;`):
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out_test | Out-Null
@@ -139,19 +139,19 @@ No Mac:
 rm -rf out out_test ReparaSantos.jar
 ```
 
-No Windows (PowerShell):
+No Windows (Terminal):
 
 ```powershell
 Remove-Item -Recurse -Force out, out_test, ReparaSantos.jar -ErrorAction SilentlyContinue
 ```
 
-Apagar os dados gravados (da próxima vez o menu abre vazio): `rm -rf dados` no Mac ou `Remove-Item -Recurse -Force dados` no PowerShell.
+Apagar os dados gravados (da próxima vez o menu abre vazio): `rm -rf dados` no Mac ou `Remove-Item -Recurse -Force dados` no Windows.
 
 ## JavaDoc
 
 Gera o HTML para a pasta `doc/` (não vai para o git), com os quatro pacotes e os respetivos `package-info.java`.
 
-No Mac e no Windows (PowerShell):
+No Mac e no Windows:
 
 ```bash
 javadoc -encoding UTF-8 -private -sourcepath src -subpackages app:modelo:gui:persistencia -d doc
@@ -189,7 +189,7 @@ docker build -t repara-santos .
 docker run -it --rm -v "$PWD/dados:/app/dados" repara-santos
 ```
 
-No Windows (PowerShell), o segundo comando fica:
+No Windows, o segundo comando fica:
 
 ```powershell
 docker run -it --rm -v "${PWD}/dados:/app/dados" repara-santos

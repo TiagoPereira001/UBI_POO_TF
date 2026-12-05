@@ -52,7 +52,7 @@ javac --release 17 -encoding UTF-8 -Xlint:all -d out src/app/*.java src/modelo/*
 java -cp out app.Main
 ```
 
-Compilar e correr no Windows (PowerShell):
+Compilar e correr no Windows (Terminal):
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
