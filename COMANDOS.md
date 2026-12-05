@@ -108,7 +108,7 @@ No menu, a opção `0` grava os cinco ficheiros, fecha a janela Swing (se estive
 
 `Ctrl+C` mata o processo. O que já tinha sido gravado depois de cada alteração fica no disco. A gravação do sair não chega a correr.
 
-## Menu (opções 0 a 14, por grupos)
+## Menu (opções 0 a 17, por grupos)
 
 ```text
 Clientes:
@@ -136,6 +136,12 @@ Estatísticas:
 
 Outros:
   14  abrir janela Swing
+
+Apagar:
+  15  apagar cliente (só se não tiver reparações)
+  16  apagar reparação
+  17  apagar técnico (só se não tiver reparações em curso)
+
 0   sair
 ```
 

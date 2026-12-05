@@ -97,7 +97,7 @@
 \end{frame}
 
 % 4: menu da consola
-\begin{frame}{Consola: menu 0 a 14 por grupos}
+\begin{frame}{Consola: menu 0 a 17 por grupos}
   \begin{columns}[T,onlytextwidth]
     \column{.54\textwidth}
       \small
@@ -106,7 +106,8 @@
       \textbf{Técnicos:} 7 adicionar $\cdot$ 8 listar, com as reparações em curso\par\vspace{.16cm}
       \textbf{Peças e fornecedores:} 9 adicionar $\cdot$ 10 listar $\cdot$ 11 stock e preço $\cdot$ 12 pedidos\par\vspace{.16cm}
       \textbf{Estatísticas:} 13\par\vspace{.16cm}
-      \textbf{Outros:} 14 abre a janela $\cdot$ 0 sai
+      \textbf{Outros:} 14 abre a janela $\cdot$ 0 sai\par\vspace{.16cm}
+      \textbf{Apagar:} 15 cliente $\cdot$ 16 reparação $\cdot$ 17 técnico
     \column{.42\textwidth}
       \textbf{Quando se escreve mal}
       \begin{itemize}
@@ -265,7 +266,7 @@ private static void gravarUm(String caminho, Object lista) {
 \begin{frame}[fragile]{Testes JUnit 4, JavaDoc e JAR}
   \begin{columns}[T,onlytextwidth]
     \column{.55\textwidth}
-      \textbf{33 testes, todos a passar} (\texttt{OK (33 tests)})\par
+      \textbf{35 testes, todos a passar} (\texttt{OK (35 tests)})\par
 \begin{lstlisting}[style=java]
 @Test
 public void testGetTipoDeClienteComReferenciaPessoa() {
@@ -276,7 +277,7 @@ public void testGetTipoDeClienteComReferenciaPessoa() {
 }
 \end{lstlisting}
       \scriptsize\color{gray}\texttt{test/PessoaTest.java}\par\color{ink}
-      \scriptsize \texttt{PecaTest} (7) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (5) $\cdot$ \texttt{EstatisticasTest} (4)
+      \scriptsize \texttt{PecaTest} (7) $\cdot$ \texttt{PessoaTest} (3) $\cdot$ \texttt{ReparacaoTest} (11) $\cdot$ \texttt{PedidoPecaTest} (3) $\cdot$ \texttt{ValidacoesTest} (7) $\cdot$ \texttt{EstatisticasTest} (4)
     \column{.42\textwidth}
       \textbf{JavaDoc e JAR}\par
       \scriptsize JavaDoc em todas as classes e pacotes, sem avisos.\par
@@ -309,7 +310,7 @@ java -jar ReparaSantos.jar
     Consulta pelo telefone & opção 3 $\cdot$ \texttt{MenuClientes} \\
     Técnicos, stock, custos e fornecedores & opções 7 a 12 $\cdot$ \texttt{Reparacao.custo()} \\
     Estatísticas & opção 13 e separador da janela $\cdot$ \texttt{Estatisticas} \\
-    JavaDoc, testes e JAR & \texttt{doc/} $\cdot$ 33 testes em \texttt{test/} $\cdot$ \texttt{ReparaSantos.jar} \\
+    JavaDoc, testes e JAR & \texttt{doc/} $\cdot$ 35 testes em \texttt{test/} $\cdot$ \texttt{ReparaSantos.jar} \\
   \end{tabular}
 \end{frame}
 

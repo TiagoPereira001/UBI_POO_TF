@@ -194,7 +194,7 @@ Com os pacotes passou a fazer sentido pensar na visibilidade. Só pusemos \textt
 \section{Testes e Documentação}
 
 \subsection{Testes Unitários}
-Escrevemos 33 testes em JUnit~4, divididos por seis classes. Cada teste verifica uma só ideia. Testámos sobretudo as regras que, se falhassem, davam valores errados: o stock que não pode ficar negativo, o orçamento antes da autorização, a soma do custo, o NIF, as datas e as estatísticas. Também há um teste que guarda um \texttt{Cliente} numa variável do tipo \texttt{Pessoa}, para confirmar a ligação dinâmica. Os 33 testes passam.
+Escrevemos 35 testes em JUnit~4, divididos por seis classes. Cada teste verifica uma só ideia. Testámos sobretudo as regras que, se falhassem, davam valores errados: o stock que não pode ficar negativo, o orçamento antes da autorização, a soma do custo, o NIF, as datas, as estatísticas e as regras para apagar clientes e técnicos. Também há um teste que guarda um \texttt{Cliente} numa variável do tipo \texttt{Pessoa}, para confirmar a ligação dinâmica. Os 35 testes passam.
 
 \subsection{Documentação JavaDoc}
 Todas as classes e os quatro pacotes têm JavaDoc, com autor, versão, parâmetros e valores devolvidos. Usamos a opção \texttt{-private} para os métodos privados também aparecerem na documentação. O \texttt{javadoc} corre sem avisos.
@@ -209,6 +209,9 @@ As opções 9 a 11 servem para adicionar e listar peças e para mudar o stock ou
 
 \subsection{Gestão de Reparações}
 A opção~4 recebe um aparelho. O tipo (telemóvel, computador, eletrodoméstico ou outro) e o cliente escolhem-se de uma lista, para não haver erros de escrita. A opção~5 lista as reparações e a opção~6 abre um submenu onde se define o orçamento, se autoriza ou recusa o conserto, se atribui o técnico, se usam peças, se registam horas, se muda o estado e se vê o custo.
+
+\subsection{Apagar Clientes, Reparações e Técnicos}
+As opções 15 a 17 apagam um cliente, uma reparação ou um técnico. Um cliente só se apaga se não tiver reparações, para nenhuma reparação ficar com um cliente que já não existe. Um técnico só se apaga se não tiver reparações em curso, e as que já foram entregues guardam o nome dele. Por agora, estas três opções só existem na consola.
 
 \subsection{Estatísticas}
 A opção~13 mostra as peças mais e menos usadas, os clientes que gastaram mais, o valor faturado hoje, nesta semana e neste mês, e quantas reparações há em cada estado. A faturação conta pela data limite, porque não guardamos a data da fatura.

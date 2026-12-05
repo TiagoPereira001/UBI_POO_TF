@@ -31,6 +31,8 @@ package "app" as app {
     {static} + pedidos: ArrayList<PedidoPeca>
     {static} + main(args): void
     {static} + reparacoesEmCurso(t): int
+    {static} + apagarCliente(c): String
+    {static} + apagarTecnico(t): String
   }
   class Teclado {
     {static} ~ lerOpcaoMenu(): int
@@ -41,15 +43,18 @@ package "app" as app {
     {static} ~ adicionar(): void
     {static} ~ listar(): void
     {static} ~ consultarPorTelemovel(): void
+    {static} ~ apagar(): void
   }
   class MenuReparacoes {
     {static} ~ adicionar(): void
     {static} ~ listar(): void
     {static} ~ gerir(): void
+    {static} ~ apagar(): void
   }
   class MenuTecnicos {
     {static} ~ adicionar(): void
     {static} ~ listar(): void
+    {static} ~ apagar(): void
   }
   class MenuPecas {
     {static} ~ adicionar(): void
