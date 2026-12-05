@@ -22,7 +22,7 @@ import javax.swing.SwingUtilities;
  * @see PainelPecas
  * @see PainelEstatisticas
  */
-public class Janela extends JFrame {
+public final class Janela extends JFrame {
     /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 

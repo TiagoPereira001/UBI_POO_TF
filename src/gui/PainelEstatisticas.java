@@ -18,7 +18,7 @@ import javax.swing.border.EmptyBorder;
  * @since 2026-12-03
  * @see Janela
  */
-public class PainelEstatisticas extends JPanel {
+public final class PainelEstatisticas extends JPanel {
     /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 

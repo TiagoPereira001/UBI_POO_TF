@@ -38,7 +38,7 @@ import persistencia.Ficheiros;
  * @since 2026-12-03
  * @see Janela
  */
-public class PainelReparacoes extends JPanel {
+public final class PainelReparacoes extends JPanel {
     /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
