@@ -39,11 +39,23 @@ Os `.class` ficam em `out/`, organizados por pacote (`out/app/`, `out/modelo/`, 
 
 ## Iniciar
 
-No Mac e no Windows:
+Há duas formas, as duas no Terminal (Mac e Windows), na pasta do projeto.
+
+Pelo jar, que é o que se entrega (ver como se cria na secção "Ficheiro `.jar` executável"):
+
+```bash
+java -jar ReparaSantos.jar
+```
+
+Pelas classes compiladas em `out/`:
 
 ```bash
 java -cp out app.Main
 ```
+
+O jar não abre com duplo clique, nem no Finder nem no Explorador do Windows. Assim abre sem terminal, o menu não tem onde ler as opções e o programa fecha logo (no Mac aparece "Java Application launch failed"). Tem de ser sempre pelo Terminal.
+
+O jar também funciona sozinho, noutra pasta qualquer: a pasta `dados/` é criada na pasta onde se corre o comando.
 
 Ao abrir, lê `dados/clientes.dat`, `dados/pecas.dat`, `dados/reparacoes.dat`, `dados/tecnicos.dat` e `dados/pedidos.dat`. Se algum ficheiro não existir, a lista começa vazia.
 
