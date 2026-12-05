@@ -2,9 +2,10 @@ package modelo;
 
 import java.util.Locale;
 
-// interface aqui
+// interface: só diz que métodos tem de haver
 /**
- * Tudo o que tem um custo em euros: a {@link Reparacao} e o {@link PedidoPeca}.
+ * Para tudo o que tem um custo em euros.
+ * Usamos na {@link Reparacao} e no {@link PedidoPeca}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -21,7 +22,7 @@ public interface Custeavel {
      */
     double custo();
 
-    // método default aqui
+    // método default: já vem feito, quem implementa não precisa de o escrever
     /**
      * Devolve o custo formatado em euros.
      *

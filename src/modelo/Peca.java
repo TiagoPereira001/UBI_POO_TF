@@ -2,10 +2,10 @@ package modelo;
 
 import java.io.Serializable;
 
-// serialização aqui
+// serialização: Serializable para poder ir para o ficheiro
 /**
- * Peça do stock da oficina.
- * O preço e a quantidade só mudam nos métodos desta classe.
+ * Uma peça do stock. O preço e a quantidade só mudam pelos métodos daqui,
+ * que não deixam pôr valores errados.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -17,6 +17,7 @@ public class Peca implements Serializable {
     /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 1L;
 
+    // encapsulamento: tudo private, só muda pelos métodos que validam
     /** Nome da peça. */
     private String nome;
     /** Preço em euros. */
@@ -129,7 +130,6 @@ public class Peca implements Serializable {
         return true;
     }
 
-    // sobreposição aqui
     /**
      * Devolve a peça numa linha.
      *

@@ -15,8 +15,10 @@ import modelo.Pessoa;
 import modelo.Reparacao;
 import persistencia.Ficheiros;
 
+// herança: o painel é um JPanel
 /**
- * Separador dos clientes: lista, novo cliente e consulta pelo telemóvel.
+ * Separador dos clientes. Dá para ver a lista, juntar um cliente novo
+ * e procurar pelo telemóvel.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

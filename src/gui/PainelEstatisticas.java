@@ -7,8 +7,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
+// herança: o painel é um JPanel
 /**
- * Separador das estatísticas. O texto vem de {@link Estatisticas}.
+ * Separador das estatísticas. Mostra o mesmo texto da opção 13,
+ * que vem de {@link Estatisticas}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

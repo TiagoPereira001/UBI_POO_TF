@@ -17,8 +17,8 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Pedaços de ecrã que os separadores usam todos.
- * Assim o botão, a linha e a secção não ficam copiados em cada painel.
+ * Botões, linhas e caixas que usamos em todos os separadores.
+ * Pusemo-los aqui para não repetir o mesmo código em cada painel.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -26,7 +26,7 @@ import javax.swing.border.EmptyBorder;
  * @since 2026-12-03
  */
 public class Componentes {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private Componentes() {
     }
 
@@ -97,6 +97,7 @@ public class Componentes {
         return lista;
     }
 
+    // varargs: aceita quantos campos quisermos
     /**
      * Apaga o texto dos campos.
      *

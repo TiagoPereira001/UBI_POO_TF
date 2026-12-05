@@ -1,6 +1,6 @@
 /**
- * Os dados da oficina: pessoas, peças, reparações e pedidos.
- * Estas classes são gravadas nos ficheiros e usadas pelo menu e pela janela.
+ * Os dados da oficina: clientes, técnicos, peças, reparações e pedidos.
+ * São estas classes que gravamos nos ficheiros.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

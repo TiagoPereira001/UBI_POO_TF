@@ -13,8 +13,10 @@ import modelo.Pessoa;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
+// herança: o painel é um JPanel
 /**
- * Separador dos técnicos: lista, com as reparações em curso, e novo técnico.
+ * Separador dos técnicos. Mostra quantas reparações cada um tem em curso
+ * e deixa juntar técnicos novos.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

@@ -1,9 +1,9 @@
 package modelo;
 
-// herança aqui
+// herança: o Tecnico também é uma Pessoa
 /**
- * Técnico de manutenção da oficina.
- * Herda nome e telemóvel de {@link Pessoa} e guarda especialidade e preço por hora.
+ * Um técnico da oficina. O nome e o telemóvel vêm da {@link Pessoa},
+ * aqui juntamos a especialidade e o preço por hora.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -54,7 +54,6 @@ public class Tecnico extends Pessoa {
         return precoHora;
     }
 
-    // sobreposição aqui
     /**
      * Devolve o tipo Técnico.
      *
@@ -65,7 +64,6 @@ public class Tecnico extends Pessoa {
         return "Técnico";
     }
 
-    // sobreposição aqui
     /**
      * Devolve o técnico numa linha.
      *

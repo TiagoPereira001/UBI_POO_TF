@@ -5,7 +5,7 @@ import modelo.Pessoa;
 import persistencia.Ficheiros;
 
 /**
- * Opções de clientes do menu (1 a 3).
+ * As opções 1 a 3 do menu, as dos clientes.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -15,7 +15,7 @@ import persistencia.Ficheiros;
  * @see Cliente
  */
 public class MenuClientes {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private MenuClientes() {
     }
 
@@ -86,7 +86,7 @@ public class MenuClientes {
         }
     }
 
-    // ligação dinâmica aqui
+    // ligação dinâmica: p pode ser Cliente ou Tecnico, o Java chama o toString certo
     /**
      * Escreve uma pessoa. A ligação dinâmica chama o toString real.
      *

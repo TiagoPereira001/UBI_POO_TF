@@ -27,8 +27,10 @@ import modelo.Reparacao;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
+// herança: o painel é um JPanel
 /**
- * Separador das reparações: receber aparelho, calendário e as ações de gerir.
+ * Separador das reparações. Dá para receber um aparelho, escolher a data
+ * num calendário e fazer tudo o que o submenu gerir faz.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

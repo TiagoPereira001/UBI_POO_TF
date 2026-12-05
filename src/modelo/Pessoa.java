@@ -2,10 +2,11 @@ package modelo;
 
 import java.io.Serializable;
 
-// classe abstrata aqui
+// classe abstrata: não se faz new Pessoa
 /**
- * Pessoa da oficina, com nome e telemóvel.
- * O {@link Cliente} e o {@link Tecnico} herdam daqui e cada um diz o seu {@link #getTipo()}.
+ * O que um cliente e um técnico têm em comum: o nome e o telemóvel.
+ * É abstrata porque na oficina ninguém é só uma pessoa.
+ * O {@link Cliente} e o {@link Tecnico} herdam daqui.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -55,7 +56,7 @@ public abstract class Pessoa implements Serializable {
     }
 
     /**
-     * Diz o erro do nome, ou null se servir.
+     * Vê se o nome está bem escrito.
      * Cliente e técnico usam a mesma regra.
      *
      * @param nome texto do nome
@@ -81,7 +82,7 @@ public abstract class Pessoa implements Serializable {
     }
 
     /**
-     * Diz o erro do telemóvel, ou null se servir.
+     * Vê se o telemóvel tem 9 dígitos e não começa por zero.
      * Cliente e técnico usam a mesma regra.
      *
      * @param texto o que foi escrito
@@ -94,6 +95,7 @@ public abstract class Pessoa implements Serializable {
         return "O telemóvel só pode ter 9 números.";
     }
 
+    // protected: o Cliente pode usar porque herda da Pessoa
     /**
      * Diz se o texto tem só dígitos e o tamanho certo.
      * O {@link Cliente} usa-o no NIF.
@@ -114,7 +116,7 @@ public abstract class Pessoa implements Serializable {
         return true;
     }
 
-    // método abstrato aqui
+    // método abstrato: não tem corpo, o Cliente e o Tecnico é que o escrevem
     /**
      * Devolve o tipo da pessoa (Cliente ou Técnico).
      *
@@ -122,7 +124,6 @@ public abstract class Pessoa implements Serializable {
      */
     public abstract String getTipo();
 
-    // sobreposição aqui
     /**
      * Devolve a pessoa numa linha.
      *

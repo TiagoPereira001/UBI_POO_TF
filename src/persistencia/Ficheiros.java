@@ -10,8 +10,8 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
 /**
- * Grava e lê as cinco listas do {@link app.Main}.
- * Cada lista fica no seu ficheiro em dados/.
+ * Grava e lê os dados da oficina.
+ * Cada lista do {@link app.Main} fica no seu ficheiro, na pasta dados/.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -31,7 +31,7 @@ public class Ficheiros {
     /** Caminho do ficheiro dos pedidos. */
     private static final String FICHEIRO_PEDIDOS = "dados/pedidos.dat";
 
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private Ficheiros() {
     }
 
@@ -50,7 +50,7 @@ public class Ficheiros {
         gravarUm(FICHEIRO_PEDIDOS, Main.pedidos);
     }
 
-    // serialização aqui
+    // serialização com try-with-resources: grava a lista inteira de uma vez
     /**
      * Grava uma lista.
      *
@@ -74,7 +74,7 @@ public class Ficheiros {
         Main.pedidos = lerLista(FICHEIRO_PEDIDOS);
     }
 
-    // serialização aqui
+    // serialização e genéricos: o mesmo método lê qualquer uma das 5 listas
     /**
      * Lê uma lista gravada.
      *

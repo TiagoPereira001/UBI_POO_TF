@@ -5,7 +5,7 @@ import modelo.PedidoPeca;
 import persistencia.Ficheiros;
 
 /**
- * Opções de peças, stock e pedidos do menu (9 a 12).
+ * As opções 9 a 12 do menu: peças, stock e pedidos aos fornecedores.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -16,7 +16,7 @@ import persistencia.Ficheiros;
  * @see PedidoPeca
  */
 public class MenuPecas {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private MenuPecas() {
     }
 

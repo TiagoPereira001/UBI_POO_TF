@@ -6,7 +6,8 @@ import modelo.Reparacao;
 import persistencia.Ficheiros;
 
 /**
- * Opções de reparações do menu (4 a 6), incluindo as 8 ações de gerir.
+ * As opções 4 a 6 do menu. A 6 abre um submenu com tudo o que
+ * se faz a uma reparação.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -16,7 +17,7 @@ import persistencia.Ficheiros;
  * @see Reparacao
  */
 public class MenuReparacoes {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private MenuReparacoes() {
     }
 

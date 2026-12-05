@@ -9,8 +9,8 @@ import java.time.format.ResolverStyle;
 import java.util.Locale;
 
 /**
- * As contas da opção 13: peças mais usadas, clientes que gastam mais,
- * faturação e reparações por estado.
+ * Aqui fazemos as contas da opção 13: as peças mais usadas, os clientes
+ * que gastam mais, quanto se faturou e quantas reparações há em cada estado.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -20,7 +20,7 @@ import java.util.Locale;
  * @see Reparacao
  */
 public class Estatisticas {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private Estatisticas() {
     }
 

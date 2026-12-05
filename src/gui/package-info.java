@@ -1,6 +1,6 @@
 /**
- * A janela da oficina, com um separador por grupo do menu.
- * Cada painel trata das suas operações. A janela só junta os separadores.
+ * A janela do programa. Cada separador é um painel com as suas operações
+ * e a Janela só os junta.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

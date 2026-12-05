@@ -6,11 +6,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Locale;
 
-// interface e serialização aqui
+// interface e serialização: vai para o ficheiro e tem custo
 
 /**
- * Reparação de um aparelho na oficina.
- * O custo é o material mais as horas vezes o preço do técnico.
+ * Uma reparação, desde que o aparelho chega até ser entregue.
+ * O custo é o material mais as horas vezes o preço por hora do técnico.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -69,7 +69,7 @@ public class Reparacao implements Serializable, Custeavel {
     /** Peças usadas, uma linha por peça. */
     private ArrayList<String> pecasUsadas;
 
-    // sobrecarga aqui
+    // sobrecarga: dois construtores, este chama o de baixo com this(...)
     /**
      * Cria a reparação já recebida, sem tipo de aparelho indicado.
      *
@@ -82,7 +82,6 @@ public class Reparacao implements Serializable, Custeavel {
         this(aparelho, "não indicado", nomeCliente, dataLimite);
     }
 
-    // sobrecarga aqui
     /**
      * Cria a reparação já recebida, com o tipo de aparelho.
      *
@@ -246,7 +245,7 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
-    // sobrecarga aqui
+    // sobrecarga: dois autorizar, um só com dias, o outro com dias, horas e minutos
     /**
      * Autoriza o conserto com o prazo só em dias.
      *
@@ -258,7 +257,6 @@ public class Reparacao implements Serializable, Custeavel {
         return autorizar(diasPrevistos, 0, 0);
     }
 
-    // sobrecarga aqui
     /**
      * Autoriza o conserto e marca a data prevista em dias, horas e minutos.
      * Cada valor pode ser zero, mas os três juntos não.
@@ -298,7 +296,7 @@ public class Reparacao implements Serializable, Custeavel {
         this.precoHora = t.getPrecoHora();
     }
 
-    // sobrecarga aqui
+    // sobrecarga: dois usarPeca, um gasta 1 unidade, o outro as que quisermos
     /**
      * Usa uma unidade da peça.
      *
@@ -310,7 +308,6 @@ public class Reparacao implements Serializable, Custeavel {
         return usarPeca(p, 1);
     }
 
-    // sobrecarga aqui
     /**
      * Usa várias unidades da peça e soma ao custo do material.
      *
@@ -343,7 +340,6 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
-    // sobreposição aqui
     /**
      * Devolve o custo total (material mais mão de obra).
      *
@@ -388,7 +384,6 @@ public class Reparacao implements Serializable, Custeavel {
         return texto;
     }
 
-    // sobreposição aqui
     /**
      * Devolve a reparação numa linha.
      *

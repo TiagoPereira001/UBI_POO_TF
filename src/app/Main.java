@@ -10,11 +10,11 @@ import modelo.Tecnico;
 import persistencia.Ficheiros;
 
 /**
- * Menu da oficina Repara Santos.
- * Lê as cinco listas ao arrancar e grava quando uma alteração é aceite.
- * O menu está agrupado por clientes, reparações, técnicos, peças e estatísticas.
- * A opção 13 abre as estatísticas; a 14 abre a {@link Janela}. O 0 fecha o programa.
- * Dentro de uma opção ou submenu, 0 volta ao menu sem gravar.
+ * Classe principal do programa.
+ * Ao arrancar lemos os dados dos ficheiros e depois mostramos o menu.
+ * Sempre que alguma coisa muda, gravamos logo.
+ * A opção 14 abre a {@link Janela} e o 0 sai do programa.
+ * Dentro de uma opção, o 0 volta atrás sem gravar.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -29,6 +29,7 @@ import persistencia.Ficheiros;
  * @see persistencia.Ficheiros
  */
 public class Main {
+    // static: as listas são da classe, a consola e a janela usam as mesmas
     /** Clientes gravados em dados/clientes.dat. A janela usa a mesma lista. */
     public static ArrayList<Cliente> clientes = new ArrayList<Cliente>();
     /** Peças gravadas em dados/pecas.dat. */
@@ -40,7 +41,7 @@ public class Main {
     /** Pedidos gravados em dados/pedidos.dat. */
     public static ArrayList<PedidoPeca> pedidos = new ArrayList<PedidoPeca>();
 
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private Main() {
     }
 

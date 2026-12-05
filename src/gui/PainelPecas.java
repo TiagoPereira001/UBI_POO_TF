@@ -15,8 +15,10 @@ import modelo.Peca;
 import modelo.PedidoPeca;
 import persistencia.Ficheiros;
 
+// herança: o painel é um JPanel
 /**
- * Separador das peças: stock, preço, nova peça e pedidos a fornecedores.
+ * Separador das peças. Aqui mexemos no stock e no preço, juntamos
+ * peças novas e tratamos dos pedidos aos fornecedores.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

@@ -2,10 +2,10 @@ package modelo;
 
 import java.io.Serializable;
 
-// interface aqui
+// interface: também tem custo, por isso implementa Custeavel
 /**
- * Pedido de peças a um fornecedor.
- * Implementa {@link Custeavel} e aumenta o stock da {@link Peca} ao receber.
+ * Um pedido de peças a um fornecedor.
+ * Quando o recebemos, o stock da {@link Peca} aumenta.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -110,7 +110,6 @@ public class PedidoPeca implements Serializable, Custeavel {
         return true;
     }
 
-    // sobreposição aqui
     /**
      * Devolve o custo do pedido.
      *
@@ -122,7 +121,6 @@ public class PedidoPeca implements Serializable, Custeavel {
         return quantidade * precoUnitario;
     }
 
-    // sobreposição aqui
     /**
      * Devolve o pedido numa linha.
      *

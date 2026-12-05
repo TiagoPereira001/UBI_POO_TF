@@ -9,8 +9,9 @@ import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
 /**
- * Leituras do teclado e validações de números e datas.
- * O 0 ou sair cancelam a pergunta, exceto nos dias, horas e minutos do prazo.
+ * Tudo o que lemos do teclado passa por aqui.
+ * Se a pessoa escrever 0 ou sair, cancela. No prazo é diferente:
+ * aí o 0 conta como número.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -22,12 +23,12 @@ public class Teclado {
     /** Leitor do teclado. Não é fechado, para o menu poder continuar. */
     private static Scanner scanner = new Scanner(System.in);
 
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private Teclado() {
     }
 
     /**
-     * Diz o erro se o texto estiver vazio.
+     * Vê se o texto ficou vazio.
      *
      * @param texto o que foi escrito
      * @param motivo frase se estiver vazio
@@ -41,12 +42,13 @@ public class Teclado {
     }
 
     /**
-     * Diz o erro do preço, ou null se servir.
+     * Vê se o preço está bem escrito e é maior que zero.
      *
      * @param texto preço, com ponto ou vírgula
      * @return a frase do erro, ou null se for maior que zero
      */
     public static String erroPreco(String texto) {
+        // exceções: se não for um número, o Java lança NumberFormatException
         try {
             if (numeroDecimal(texto) > 0) {
                 return null;
@@ -68,7 +70,7 @@ public class Teclado {
     }
 
     /**
-     * Diz o erro da quantidade, ou null se servir.
+     * Vê se a quantidade é um número inteiro maior que zero.
      *
      * @param texto um inteiro
      * @param motivo frase se não for maior que zero
@@ -88,7 +90,7 @@ public class Teclado {
     }
 
     /**
-     * Diz o erro da data, ou null se servir.
+     * Vê se a data está bem escrita e não é do passado.
      *
      * @param texto data em dia-mês-ano
      * @return a frase do erro, ou null se for hoje ou depois

@@ -5,12 +5,11 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 
-// herança aqui
+// herança: a nossa janela é um JFrame
 
 /**
- * Janela da oficina Repara Santos.
- * Junta os cinco separadores pela ordem do menu. Cada painel trata do seu grupo.
- * Fechar a janela não fecha o menu.
+ * A janela do programa, com um separador para cada parte do menu.
+ * Fechar a janela não fecha o menu da consola.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -63,6 +62,7 @@ public class Janela extends JFrame {
         estatisticas.atualizar();
     }
 
+    // classe anónima: o Runnable é criado aqui mesmo, com o run() lá dentro
     /** Abre a janela sem bloquear o menu da consola. */
     public static void abrir() {
         SwingUtilities.invokeLater(new Runnable() {

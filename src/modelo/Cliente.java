@@ -1,9 +1,9 @@
 package modelo;
 
-// herança aqui
+// herança: o Cliente é uma Pessoa
 /**
- * Cliente da oficina Repara Santos.
- * Herda nome e telemóvel de {@link Pessoa} e guarda NIF e morada.
+ * Um cliente da oficina. O nome e o telemóvel vêm da {@link Pessoa},
+ * aqui só juntamos o NIF e a morada.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -37,7 +37,7 @@ public class Cliente extends Pessoa {
         this.morada = morada;
     }
 
-    // sobrecarga aqui
+    // sobrecarga: construtor de cópia, cria um cliente novo igual a outro
     /**
      * Cria uma cópia de outro cliente.
      *
@@ -61,7 +61,7 @@ public class Cliente extends Pessoa {
     }
 
     /**
-     * Diz o erro do NIF, ou null se servir.
+     * Vê se o NIF é válido, com a regra oficial do dígito de controlo.
      *
      * @param texto o que foi escrito
      * @return a frase do erro, ou null se o NIF for válido
@@ -97,7 +97,6 @@ public class Cliente extends Pessoa {
         return morada;
     }
 
-    // sobreposição aqui
     /**
      * Devolve o tipo Cliente.
      *
@@ -108,7 +107,6 @@ public class Cliente extends Pessoa {
         return "Cliente";
     }
 
-    // sobreposição aqui
     /**
      * Devolve o cliente numa linha.
      *

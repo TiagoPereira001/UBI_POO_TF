@@ -4,7 +4,7 @@ import modelo.Tecnico;
 import persistencia.Ficheiros;
 
 /**
- * Opções de técnicos do menu (7 e 8).
+ * As opções 7 e 8 do menu, as dos técnicos.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -14,7 +14,7 @@ import persistencia.Ficheiros;
  * @see Tecnico
  */
 public class MenuTecnicos {
-    /** Esta classe só tem métodos estáticos. */
+    /** Privado, porque só usamos os métodos static. */
     private MenuTecnicos() {
     }
 
