@@ -13,9 +13,6 @@ import modelo.Pessoa;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
-// FICHEIRO: PainelTecnicos.java
-// MENU: separador Tecnicos
-
 /**
  * Separador dos técnicos: lista, com as reparações em curso, e novo técnico.
  *
@@ -26,7 +23,7 @@ import persistencia.Ficheiros;
  * @see Janela
  */
 public class PainelTecnicos extends JPanel {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
     /** Lista visível no separador. */

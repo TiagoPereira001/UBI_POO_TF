@@ -27,9 +27,6 @@ import modelo.Reparacao;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
-// FICHEIRO: PainelReparacoes.java
-// MENU: separador Reparacoes (receber, calendario, prazo e gerir)
-
 /**
  * Separador das reparações: receber aparelho, calendário e as ações de gerir.
  *
@@ -40,7 +37,7 @@ import persistencia.Ficheiros;
  * @see Janela
  */
 public class PainelReparacoes extends JPanel {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
     /** Nomes dos meses, para o topo do calendário. */
@@ -469,7 +466,7 @@ public class PainelReparacoes extends JPanel {
     }
 
     /**
-     * Obtém a reparação indicada no campo numérico.
+     * Vai buscar a reparação pelo número escrito no campo.
      *
      * @return reparação escolhida, ou null se o número não servir
      */
@@ -509,7 +506,7 @@ public class PainelReparacoes extends JPanel {
     }
 
     /**
-     * Valida uma quantidade com a mesma regra do menu.
+     * Lê a quantidade com a mesma regra da consola.
      *
      * @param texto texto introduzido
      * @param motivo mensagem se a quantidade não for positiva

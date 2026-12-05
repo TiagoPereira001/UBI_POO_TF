@@ -4,9 +4,6 @@ import modelo.Peca;
 import modelo.PedidoPeca;
 import persistencia.Ficheiros;
 
-// FICHEIRO: MenuPecas.java
-// MENU: opcoes 9 a 12 (pecas, stock, preco e pedidos a fornecedores)
-
 /**
  * Opções de peças, stock e pedidos do menu (9 a 12).
  *
@@ -54,7 +51,6 @@ public class MenuPecas {
         }
     }
 
-    // MENU: na mesma peca da para baixar stock, aumentar stock ou mudar o preco
     /** Na peça escolhida, baixa stock, aumenta stock ou muda o preço. Fica no submenu até 0. */
     static void stockEPreco() {
         listar();
@@ -152,7 +148,6 @@ public class MenuPecas {
         }
     }
 
-    // MENU: novo pedido, listar e receber
     /** Pedidos a fornecedores: criar, listar ou receber. Fica no submenu até 0. */
     static void pedidos() {
         while (true) {

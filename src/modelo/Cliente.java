@@ -1,8 +1,6 @@
 package modelo;
 
-// FICHEIRO: Cliente.java
-
-// POO: HERANCA (extends Pessoa)
+// herança aqui
 /**
  * Cliente da oficina Repara Santos.
  * Herda nome e telemóvel de {@link Pessoa} e guarda NIF e morada.
@@ -15,7 +13,7 @@ package modelo;
  * @see Tecnico
  */
 public class Cliente extends Pessoa {
-    /** Versão da classe gravada em ficheiro. */
+    /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 3L;
 
     /** NIF com 9 dígitos. */
@@ -39,7 +37,7 @@ public class Cliente extends Pessoa {
         this.morada = morada;
     }
 
-    // POO: SOBRECARGA (construtor de copia)
+    // sobrecarga aqui
     /**
      * Cria uma cópia de outro cliente.
      *
@@ -99,7 +97,7 @@ public class Cliente extends Pessoa {
         return morada;
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o tipo Cliente.
      *
@@ -110,7 +108,7 @@ public class Cliente extends Pessoa {
         return "Cliente";
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o cliente numa linha.
      *

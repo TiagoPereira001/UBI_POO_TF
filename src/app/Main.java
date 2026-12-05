@@ -9,9 +9,6 @@ import modelo.Reparacao;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
-// FICHEIRO: Main.java
-// MENU: clientes, reparacoes, tecnicos, pecas e fornecedores, estatisticas, janela (0 a 14).
-
 /**
  * Menu da oficina Repara Santos.
  * Lê as cinco listas ao arrancar e grava quando uma alteração é aceite.

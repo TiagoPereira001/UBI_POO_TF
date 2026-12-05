@@ -1,8 +1,6 @@
 package modelo;
 
-// FICHEIRO: Tecnico.java
-
-// POO: HERANCA (extends Pessoa)
+// herança aqui
 /**
  * Técnico de manutenção da oficina.
  * Herda nome e telemóvel de {@link Pessoa} e guarda especialidade e preço por hora.
@@ -15,7 +13,7 @@ package modelo;
  * @see Cliente
  */
 public class Tecnico extends Pessoa {
-    /** Versão da classe gravada em ficheiro. */
+    /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 1L;
 
     /** Especialidade do técnico. */
@@ -56,7 +54,7 @@ public class Tecnico extends Pessoa {
         return precoHora;
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o tipo Técnico.
      *
@@ -67,7 +65,7 @@ public class Tecnico extends Pessoa {
         return "Técnico";
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o técnico numa linha.
      *

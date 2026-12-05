@@ -8,12 +8,9 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
-// FICHEIRO: Teclado.java
-// MENU: leituras do teclado. 0 ou sair voltam atras, excepto no prazo.
-
 /**
  * Leituras do teclado e validações de números e datas.
- * O 0 ou sair cancelam a pergunta, excepto nos dias, horas e minutos do prazo.
+ * O 0 ou sair cancelam a pergunta, exceto nos dias, horas e minutos do prazo.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

@@ -3,9 +3,6 @@ package app;
 import modelo.Tecnico;
 import persistencia.Ficheiros;
 
-// FICHEIRO: MenuTecnicos.java
-// MENU: opcoes 7 e 8 (adicionar e listar tecnicos)
-
 /**
  * Opções de técnicos do menu (7 e 8).
  *

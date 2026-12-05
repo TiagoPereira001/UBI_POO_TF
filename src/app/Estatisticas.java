@@ -8,11 +8,9 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Locale;
 
-// FICHEIRO: Estatisticas.java
-// MENU: opcao 13 (pecas, volume de clientes, faturacao e estados)
-
 /**
- * Textos das estatísticas do enunciado (§1) aplicadas ao tema 8.
+ * As contas da opção 13: peças mais usadas, clientes que gastam mais,
+ * faturação e reparações por estado.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -27,12 +25,10 @@ public class Estatisticas {
     }
 
     /**
-     * Texto das estatísticas do enunciado (§1) aplicadas ao tema 8:
-     * peças mais/menos usadas, clientes com maior volume e faturação
-     * por dia, semana e mês (pela data limite da reparação), mais
-     * a contagem de reparações por estado.
+     * Junta as quatro estatísticas num só texto.
+     * A consola e a janela mostram este mesmo texto.
      *
-     * @return relatório pronto a mostrar na consola ou na janela
+     * @return o texto todo
      */
     public static String textoEstatisticas() {
         StringBuilder texto = new StringBuilder();
@@ -48,9 +44,9 @@ public class Estatisticas {
     }
 
     /**
-     * Peças mais e menos usadas nas reparações (produtos do §1).
+     * Peças da mais usada para a menos usada.
      *
-     * @return texto da secção
+     * @return o texto para mostrar
      */
     public static String textoPecasMaisMenosUsadas() {
         StringBuilder texto = new StringBuilder();
@@ -85,9 +81,9 @@ public class Estatisticas {
     }
 
     /**
-     * Clientes ordenados pelo custo total das reparações (volume do §1).
+     * Clientes do que gastou mais para o que gastou menos.
      *
-     * @return texto da secção
+     * @return o texto para mostrar
      */
     public static String textoClientesMaiorVolume() {
         StringBuilder texto = new StringBuilder();
@@ -124,11 +120,11 @@ public class Estatisticas {
     }
 
     /**
-     * Soma dos custos das reparações por dia, semana e mês,
-     * usando a data limite como referência (não há data de fatura no tema 8).
-     * A semana começa à segunda-feira e vai até hoje.
+     * Soma o custo das reparações de hoje, desta semana e deste mês.
+     * Contamos pela data limite, porque não guardamos a data da fatura.
+     * A semana começa à segunda-feira.
      *
-     * @return texto da secção
+     * @return o texto para mostrar
      */
     public static String textoFaturacaoPeriodos() {
         StringBuilder texto = new StringBuilder();
@@ -167,9 +163,9 @@ public class Estatisticas {
     }
 
     /**
-     * Contagem de reparações por estado (útil no tema 8).
+     * Conta as reparações de cada estado.
      *
-     * @return texto da secção
+     * @return o texto para mostrar
      */
     public static String textoReparacoesPorEstado() {
         StringBuilder texto = new StringBuilder();

@@ -6,7 +6,7 @@ import modelo.*;
 import org.junit.*;
 
 /**
- * Testes das estatísticas do enunciado (§1) aplicadas ao tema 8.
+ * Testes das estatísticas da opção 13.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira

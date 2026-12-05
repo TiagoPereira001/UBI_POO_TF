@@ -9,10 +9,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
-// FICHEIRO: Ficheiros.java
-// GRAVAR: dados/clientes.dat, dados/pecas.dat, dados/reparacoes.dat,
-//         dados/tecnicos.dat, dados/pedidos.dat
-
 /**
  * Grava e lê as cinco listas do {@link app.Main}.
  * Cada lista fica no seu ficheiro em dados/.
@@ -42,14 +38,19 @@ public class Ficheiros {
     /** Grava as cinco listas, cada uma no seu ficheiro. */
     public static void gravar() {
         new File("dados").mkdir();
+        // aqui gravam-se os dados dos clientes
         gravarUm(FICHEIRO_CLIENTES, Main.clientes);
+        // aqui gravam-se os dados das peças
         gravarUm(FICHEIRO_PECAS, Main.pecas);
+        // aqui gravam-se os dados das reparações
         gravarUm(FICHEIRO_REPARACOES, Main.reparacoes);
+        // aqui gravam-se os dados dos técnicos
         gravarUm(FICHEIRO_TECNICOS, Main.tecnicos);
+        // aqui gravam-se os dados dos pedidos
         gravarUm(FICHEIRO_PEDIDOS, Main.pedidos);
     }
 
-    // POO: SERIALIZACAO (grava objeto com ObjectOutputStream e try-with-resources)
+    // serialização aqui
     /**
      * Grava uma lista.
      *
@@ -73,7 +74,7 @@ public class Ficheiros {
         Main.pedidos = lerLista(FICHEIRO_PEDIDOS);
     }
 
-    // POO: SERIALIZACAO (le objeto com ObjectInputStream e try-with-resources)
+    // serialização aqui
     /**
      * Lê uma lista gravada.
      *

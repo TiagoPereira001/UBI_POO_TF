@@ -16,9 +16,6 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-// FICHEIRO: Componentes.java
-// MENU: botoes, linhas e seccoes iguais em todos os separadores
-
 /**
  * Pedaços de ecrã que os separadores usam todos.
  * Assim o botão, a linha e a secção não ficam copiados em cada painel.
@@ -65,7 +62,7 @@ public class Componentes {
      *
      * @param painel painel do formulário
      * @param texto texto do rótulo
-     * @param campo campo associado ao rótulo
+     * @param campo campo que fica ao lado do rótulo
      */
     static void adicionarCampo(JPanel painel, String texto, JComponent campo) {
         painel.add(new JLabel(texto));
@@ -101,7 +98,7 @@ public class Componentes {
     }
 
     /**
-     * Limpa os campos indicados depois de uma operação aceite.
+     * Apaga o texto dos campos.
      *
      * @param campos campos a limpar
      */
@@ -122,11 +119,11 @@ public class Componentes {
     }
 
     /**
-     * Mostra um erro de validação quando existir.
+     * Se houver erro, mostra-o.
      *
      * @param pai janela ou painel onde a mensagem aparece
      * @param erro erro devolvido por um método de validação
-     * @return true quando houve um erro
+     * @return true se havia erro
      */
     static boolean mostrarErro(Component pai, String erro) {
         if (erro == null) {

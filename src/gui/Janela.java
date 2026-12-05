@@ -5,9 +5,7 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 
-// FICHEIRO: Janela.java
-// MENU: os separadores seguem a ordem do menu principal.
-// POO: HERANCA (extends JFrame)
+// herança aqui
 
 /**
  * Janela da oficina Repara Santos.
@@ -26,7 +24,7 @@ import javax.swing.SwingUtilities;
  * @see PainelEstatisticas
  */
 public class Janela extends JFrame {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
     /** Separadores da janela. */
@@ -55,7 +53,7 @@ public class Janela extends JFrame {
         setContentPane(separadores);
         setPreferredSize(new Dimension(1240, 690));
         pack();
-        // mínimo mais baixo para caber em ecrãs pequenos; o layout redimensiona com a janela
+        // mínimo baixo para caber em ecrãs pequenos
         setMinimumSize(new Dimension(900, 560));
         setLocationRelativeTo(null);
         clientes.atualizar();

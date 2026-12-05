@@ -7,9 +7,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
-// FICHEIRO: PainelEstatisticas.java
-// MENU: separador Estatisticas
-
 /**
  * Separador das estatísticas. O texto vem de {@link Estatisticas}.
  *
@@ -20,10 +17,10 @@ import javax.swing.border.EmptyBorder;
  * @see Janela
  */
 public class PainelEstatisticas extends JPanel {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
-    /** Texto das estatísticas (§1 + tema 8). */
+    /** Texto das estatísticas. */
     private final JTextArea lista = Componentes.criarLista();
 
     /** Monta o texto e o botão de atualizar. */

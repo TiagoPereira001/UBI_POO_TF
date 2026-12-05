@@ -2,9 +2,7 @@ package modelo;
 
 import java.io.Serializable;
 
-// FICHEIRO: PedidoPeca.java
-
-// POO: INTERFACE (implements Custeavel)
+// interface aqui
 /**
  * Pedido de peças a um fornecedor.
  * Implementa {@link Custeavel} e aumenta o stock da {@link Peca} ao receber.
@@ -17,7 +15,7 @@ import java.io.Serializable;
  * @see Peca
  */
 public class PedidoPeca implements Serializable, Custeavel {
-    /** Versão da classe gravada em ficheiro. */
+    /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 1L;
 
     /** Nome da peça pedida. */
@@ -112,7 +110,7 @@ public class PedidoPeca implements Serializable, Custeavel {
         return true;
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o custo do pedido.
      *
@@ -124,7 +122,7 @@ public class PedidoPeca implements Serializable, Custeavel {
         return quantidade * precoUnitario;
     }
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve o pedido numa linha.
      *

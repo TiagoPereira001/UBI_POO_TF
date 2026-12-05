@@ -6,12 +6,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Locale;
 
-// FICHEIRO: Reparacao.java
-// POO: INTERFACE (implements Custeavel) e SERIALIZACAO (implements Serializable)
+// interface e serialização aqui
 
 /**
  * Reparação de um aparelho na oficina.
- * Implementa {@link Custeavel} (material mais horas vezes preço do técnico).
+ * O custo é o material mais as horas vezes o preço do técnico.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -22,7 +21,7 @@ import java.util.Locale;
  * @see Tecnico
  */
 public class Reparacao implements Serializable, Custeavel {
-    /** Versão da classe gravada em ficheiro. */
+    /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 2L;
 
     /** Estados possíveis, por ordem. */
@@ -67,10 +66,10 @@ public class Reparacao implements Serializable, Custeavel {
     private double horas;
     /** Custo das peças usadas. */
     private double custoMaterial;
-    /** Lista textual das peças usadas. */
+    /** Peças usadas, uma linha por peça. */
     private ArrayList<String> pecasUsadas;
 
-    // POO: SOBRECARGA (construtor com 3 argumentos chama o de 4 com this)
+    // sobrecarga aqui
     /**
      * Cria a reparação já recebida, sem tipo de aparelho indicado.
      *
@@ -83,7 +82,7 @@ public class Reparacao implements Serializable, Custeavel {
         this(aparelho, "não indicado", nomeCliente, dataLimite);
     }
 
-    // POO: SOBRECARGA (construtor com 4 argumentos)
+    // sobrecarga aqui
     /**
      * Cria a reparação já recebida, com o tipo de aparelho.
      *
@@ -209,7 +208,7 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve a lista textual das peças usadas nesta reparação.
+     * Devolve as peças usadas nesta reparação.
      *
      * @return linhas no formato {@code quantidade x nome}
      */
@@ -247,7 +246,7 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
-    // POO: SOBRECARGA (so os dias; o prazo a serio e o outro autorizar)
+    // sobrecarga aqui
     /**
      * Autoriza o conserto com o prazo só em dias.
      *
@@ -259,7 +258,7 @@ public class Reparacao implements Serializable, Custeavel {
         return autorizar(diasPrevistos, 0, 0);
     }
 
-    // POO: SOBRECARGA (dias, horas e minutos; cada um pode ser 0)
+    // sobrecarga aqui
     /**
      * Autoriza o conserto e marca a data prevista em dias, horas e minutos.
      * Cada valor pode ser zero, mas os três juntos não.
@@ -299,7 +298,7 @@ public class Reparacao implements Serializable, Custeavel {
         this.precoHora = t.getPrecoHora();
     }
 
-    // POO: SOBRECARGA (usa 1 unidade da peca)
+    // sobrecarga aqui
     /**
      * Usa uma unidade da peça.
      *
@@ -311,7 +310,7 @@ public class Reparacao implements Serializable, Custeavel {
         return usarPeca(p, 1);
     }
 
-    // POO: SOBRECARGA (usa N unidades da peca)
+    // sobrecarga aqui
     /**
      * Usa várias unidades da peça e soma ao custo do material.
      *
@@ -344,7 +343,7 @@ public class Reparacao implements Serializable, Custeavel {
         return true;
     }
 
-    // POO: SOBREPOSICAO (implementa Custeavel.custo)
+    // sobreposição aqui
     /**
      * Devolve o custo total (material mais mão de obra).
      *
@@ -389,7 +388,7 @@ public class Reparacao implements Serializable, Custeavel {
         return texto;
     }
 
-    // POO: SOBREPOSICAO (redefine Object.toString)
+    // sobreposição aqui
     /**
      * Devolve a reparação numa linha.
      *

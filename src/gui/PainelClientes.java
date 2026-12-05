@@ -15,9 +15,6 @@ import modelo.Pessoa;
 import modelo.Reparacao;
 import persistencia.Ficheiros;
 
-// FICHEIRO: PainelClientes.java
-// MENU: separador Clientes (adicionar e consultar por telemovel)
-
 /**
  * Separador dos clientes: lista, novo cliente e consulta pelo telemóvel.
  *
@@ -28,7 +25,7 @@ import persistencia.Ficheiros;
  * @see Janela
  */
 public class PainelClientes extends JPanel {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
     /** Lista visível no separador. */

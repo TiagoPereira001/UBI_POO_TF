@@ -15,9 +15,6 @@ import modelo.Peca;
 import modelo.PedidoPeca;
 import persistencia.Ficheiros;
 
-// FICHEIRO: PainelPecas.java
-// MENU: separador Pecas e fornecedores (stock, pecas e pedidos)
-
 /**
  * Separador das peças: stock, preço, nova peça e pedidos a fornecedores.
  *
@@ -28,14 +25,14 @@ import persistencia.Ficheiros;
  * @see Janela
  */
 public class PainelPecas extends JPanel {
-    /** Versão da classe gravada em ficheiro. */
+    /** As classes do Swing são Serializable e o Java pede este número. */
     private static final long serialVersionUID = 1L;
 
     /** Lista de peças em stock. */
     private final JTextArea listaPecas = Componentes.criarLista();
     /** Lista de pedidos a fornecedores. */
     private final JTextArea listaPedidos = Componentes.criarLista();
-    /** Peça cujo stock ou preço vai ser alterado. */
+    /** Peça a que vamos mudar o stock ou o preço. */
     private final JComboBox<Peca> pecaDeStock = new JComboBox<Peca>();
     /** Quantidade de stock a alterar. */
     private final JTextField quantidadeStock = new JTextField();
@@ -57,7 +54,7 @@ public class PainelPecas extends JPanel {
     private final JTextField precoUnitarioPedido = new JTextField();
     /** Número do pedido que vai ser recebido. */
     private final JComboBox<Integer> numeroPedido = new JComboBox<Integer>();
-    /** Peça cujo stock aumenta ao receber o pedido. */
+    /** Peça que recebe as unidades do pedido. */
     private final JComboBox<Peca> pecaDoPedido = new JComboBox<Peca>();
 
     /** Monta as listas e os quatro formulários. */
@@ -286,7 +283,7 @@ public class PainelPecas extends JPanel {
     }
 
     /**
-     * Valida uma quantidade com a mesma regra do menu.
+     * Lê a quantidade com a mesma regra da consola.
      *
      * @param texto texto introduzido
      * @param motivo mensagem se a quantidade não for positiva

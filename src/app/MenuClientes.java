@@ -4,9 +4,6 @@ import modelo.Cliente;
 import modelo.Pessoa;
 import persistencia.Ficheiros;
 
-// FICHEIRO: MenuClientes.java
-// MENU: opcoes 1 a 3 (adicionar, listar, consultar por telemovel)
-
 /**
  * Opções de clientes do menu (1 a 3).
  *
@@ -89,7 +86,7 @@ public class MenuClientes {
         }
     }
 
-    // POO: LIGACAO DINAMICA (chama o toString e getTipo reais de Cliente ou Tecnico)
+    // ligação dinâmica aqui
     /**
      * Escreve uma pessoa. A ligação dinâmica chama o toString real.
      *

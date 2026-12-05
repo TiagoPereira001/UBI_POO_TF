@@ -2,12 +2,10 @@ package modelo;
 
 import java.io.Serializable;
 
-// FICHEIRO: Pessoa.java
-
-// POO: CLASSE ABSTRATA
+// classe abstrata aqui
 /**
  * Pessoa da oficina, com nome e telemóvel.
- * {@link Cliente} e {@link Tecnico} estendem esta classe e definem {@link #getTipo()}.
+ * O {@link Cliente} e o {@link Tecnico} herdam daqui e cada um diz o seu {@link #getTipo()}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -17,7 +15,7 @@ import java.io.Serializable;
  * @see Tecnico
  */
 public abstract class Pessoa implements Serializable {
-    /** Versão da classe gravada em ficheiro. */
+    /** Versão da classe nos ficheiros .dat. */
     private static final long serialVersionUID = 1L;
 
     /** Nome da pessoa. */
@@ -98,7 +96,7 @@ public abstract class Pessoa implements Serializable {
 
     /**
      * Diz se o texto tem só dígitos e o tamanho certo.
-     * O {@link Cliente} usa este método por herdar de Pessoa.
+     * O {@link Cliente} usa-o no NIF.
      *
      * @param texto texto a ver
      * @param tamanho número de dígitos exigido
@@ -116,7 +114,7 @@ public abstract class Pessoa implements Serializable {
         return true;
     }
 
-    // POO: METODO ABSTRATO
+    // método abstrato aqui
     /**
      * Devolve o tipo da pessoa (Cliente ou Técnico).
      *
@@ -124,7 +122,7 @@ public abstract class Pessoa implements Serializable {
      */
     public abstract String getTipo();
 
-    // POO: SOBREPOSICAO
+    // sobreposição aqui
     /**
      * Devolve a pessoa numa linha.
      *

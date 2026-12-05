@@ -5,9 +5,6 @@ import modelo.Peca;
 import modelo.Reparacao;
 import persistencia.Ficheiros;
 
-// FICHEIRO: MenuReparacoes.java
-// MENU: opcoes 4 a 6 (receber, listar e gerir: orcamento, prazo, tecnico, peca, horas, estado, custo)
-
 /**
  * Opções de reparações do menu (4 a 6), incluindo as 8 ações de gerir.
  *
@@ -71,7 +68,6 @@ public class MenuReparacoes {
         }
     }
 
-    // MENU: orcamento, autorizar, recusar, tecnico, peca, horas, estado e custo
     /** Na reparação escolhida, trata orçamento, autorização, técnico, peças, horas e estado. Fica no submenu até 0. */
     static void gerir() {
         if (Main.reparacoes.isEmpty()) {

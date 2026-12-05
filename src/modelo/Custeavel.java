@@ -2,11 +2,9 @@ package modelo;
 
 import java.util.Locale;
 
-// FICHEIRO: Custeavel.java
-
-// POO: INTERFACE
+// interface aqui
 /**
- * Interface para objetos com custo em euros ({@link Reparacao} e {@link PedidoPeca}).
+ * Tudo o que tem um custo em euros: a {@link Reparacao} e o {@link PedidoPeca}.
  *
  * @author Tiago Bolota
  * @author Tiago Pereira
@@ -23,7 +21,7 @@ public interface Custeavel {
      */
     double custo();
 
-    // POO: METODO DEFAULT
+    // método default aqui
     /**
      * Devolve o custo formatado em euros.
      *
