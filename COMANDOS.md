@@ -60,9 +60,19 @@ java -jar ReparaSantos.jar
 
 O `MANIFEST.MF` na raiz tem `Main-Class: app.Main` e uma linha final em branco.
 
+O que quer dizer `jar cfm ReparaSantos.jar MANIFEST.MF -C out .`:
+- `c` cria um jar novo;
+- `f` dá o nome do ficheiro (`ReparaSantos.jar`);
+- `m` junta o manifesto (`MANIFEST.MF`), que diz qual é a classe com o `main`;
+- `-C out .` entra na pasta `out/` e mete lá dentro tudo o que lá está (as pastas `app/`, `modelo/`, `gui/` e `persistencia/` com os `.class`).
+
+O jar é uma cópia do código no momento em que é criado. Sempre que o código mudar, é preciso compilar outra vez e voltar a criar o jar.
+
 ## Testes unitários (JUnit 4)
 
 As bibliotecas estão em `lib/junit-4.13.1.jar` e `lib/hamcrest-core-1.3.jar`. Os testes ficam em `test/` no pacote por omissão, com `import` dos pacotes de `src/`.
+
+Antes dos testes é preciso compilar o `src/` para `out/` (secção "Compilar"). Se aparecer `package app does not exist`, a pasta `out/` tem classes antigas: apaga `out/` e `out_test/` (`rm -rf out out_test`) e compila tudo de novo.
 
 No Mac (separador de classpath `:`):
 
