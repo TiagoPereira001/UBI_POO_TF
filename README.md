@@ -93,7 +93,7 @@ Clientes:
 Reparações:
 4. Receber aparelho
 5. Listar reparações
-6. Gerir uma reparação (submenu aberto até 0: 1 orçamento, 2 autorizar em dias/horas/minutos, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver detalhe do custo, 0 voltar)
+6. Gerir uma reparação (submenu aberto até 0: 1 orçamento, 2 autorizar em dias/horas/minutos, 3 recusar, 4 técnico, 5 usar peça, 6 horas, 7 mudar estado, 8 ver detalhe do custo, 0 voltar). As peças e as horas só se registam depois de autorizar.
 
 Técnicos:
 7. Adicionar técnico
