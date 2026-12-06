@@ -206,7 +206,7 @@ public final class PainelReparacoes extends JPanel {
     /** Cria uma reparação depois de validar os dados recebidos. */
     private void receberAparelho() {
         if (Main.clientes.isEmpty()) {
-            Componentes.avisar(this, "Ainda não há clientes. Adiciona um na opção 1.");
+            Componentes.avisar(this, "Ainda não há clientes. Adiciona um no separador Clientes.");
             return;
         }
         String aparelhoTexto = aparelho.getText().trim();
@@ -218,7 +218,7 @@ public final class PainelReparacoes extends JPanel {
             erro = "O tipo não pode ficar vazio.";
         }
         if (erro == null && cliente == null) {
-            erro = "Ainda não há clientes. Adiciona um na opção 1.";
+            erro = "Ainda não há clientes. Adiciona um no separador Clientes.";
         }
         if (erro == null) {
             erro = Teclado.erroData(data);
@@ -397,6 +397,10 @@ public final class PainelReparacoes extends JPanel {
         if (reparacao == null) {
             return;
         }
+        if (!reparacao.isAutorizada()) {
+            Componentes.avisar(this, "Primeiro autoriza a reparação.");
+            return;
+        }
         Peca peca = (Peca) pecaDaReparacao.getSelectedItem();
         if (peca == null) {
             Componentes.avisar(this, "Ainda não há peças.");
@@ -413,7 +417,7 @@ public final class PainelReparacoes extends JPanel {
         }
         Ficheiros.gravar();
         atualizar();
-        JOptionPane.showMessageDialog(this, "Peça usada. Total: "
+        JOptionPane.showMessageDialog(this, "Peça usada. Material: "
             + String.format(Locale.US, "%.2f", reparacao.getCustoMaterial()) + " eur.",
             "Repara Santos", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -422,6 +426,10 @@ public final class PainelReparacoes extends JPanel {
     private void registarHoras() {
         Reparacao reparacao = reparacaoSelecionada();
         if (reparacao == null) {
+            return;
+        }
+        if (!reparacao.isAutorizada()) {
+            Componentes.avisar(this, "Primeiro autoriza a reparação.");
             return;
         }
         String texto = horas.getText().trim();

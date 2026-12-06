@@ -224,6 +224,10 @@ public class MenuReparacoes {
      * @param r reparação a alterar
      */
     private static void usarPeca(Reparacao r) {
+        if (!r.isAutorizada()) {
+            System.out.println("Primeiro autoriza a reparação (opção 2).");
+            return;
+        }
         if (Main.pecas.isEmpty()) {
             System.out.println("Ainda não há peças. Adiciona uma na opção 9.");
             return;
@@ -246,10 +250,10 @@ public class MenuReparacoes {
                 continue;
             }
             if (!r.usarPeca(peca, qtd)) {
-                Teclado.outraVez("Stock insuficiente. Pode fazer um pedido na opção 12 (Pedidos a fornecedores).");
+                Teclado.outraVez("Stock insuficiente. Podes fazer um pedido na opção 12 (Pedidos a fornecedores).");
                 continue;
             }
-            System.out.println("Peça usada. Total: "
+            System.out.println("Peça usada. Material: "
                 + String.format(Locale.US, "%.2f", r.getCustoMaterial()) + " eur.");
             feito = true;
         }
@@ -264,6 +268,10 @@ public class MenuReparacoes {
      * @param r reparação a alterar
      */
     private static void registarHoras(Reparacao r) {
+        if (!r.isAutorizada()) {
+            System.out.println("Primeiro autoriza a reparação (opção 2).");
+            return;
+        }
         boolean feito = false;
         while (!feito) {
             Double h = Teclado.lerDouble("Horas: ");

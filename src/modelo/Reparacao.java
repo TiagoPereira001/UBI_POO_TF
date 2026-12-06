@@ -144,9 +144,9 @@ public class Reparacao implements Serializable, Custeavel {
     }
 
     /**
-     * Devolve a data limite, ou {@code null} nas reparações antigas.
+     * Devolve a data limite.
      *
-     * @return a data limite, ou {@code null} nas reparações antigas
+     * @return a data limite em dia-mês-ano
      */
     public String getDataLimite() {
         return dataLimite;
@@ -392,13 +392,7 @@ public class Reparacao implements Serializable, Custeavel {
     @Override
     public String toString() {
         String texto = aparelho + " (" + tipoAparelho + ") de " + nomeCliente + " [" + estado + "]";
-        if (dataLimite != null) {
-            String data = dataLimite;
-            if (data.matches("\\d{4}-\\d{2}-\\d{2}")) {
-                data = data.substring(8) + "-" + data.substring(5, 7) + "-" + data.substring(0, 4);
-            }
-            texto = texto + ", data limite " + data;
-        }
+        texto = texto + ", data limite " + dataLimite;
         if (nomeTecnico != null) {
             texto = texto + ", técnico " + nomeTecnico;
         }

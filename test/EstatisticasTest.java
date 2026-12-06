@@ -81,10 +81,9 @@ public class EstatisticasTest {
         Main.reparacoes.add(fora);
 
         String texto = Estatisticas.textoFaturacaoPeriodos();
-        assertTrue(texto.contains("Hoje: 40,00 eur") || texto.contains("Hoje: 40.00 eur"));
-        assertTrue(texto.contains("Esta semana: 40,00 eur") || texto.contains("Esta semana: 40.00 eur"));
-        assertTrue(texto.contains("Total (todas as reparações): 60,00 eur")
-            || texto.contains("Total (todas as reparações): 60.00 eur"));
+        assertTrue(texto.contains("Hoje: 40.00 eur"));
+        assertTrue(texto.contains("Esta semana: 40.00 eur"));
+        assertTrue(texto.contains("Total (todas as reparações): 60.00 eur"));
     }
 
     /** Contagem por estado. */

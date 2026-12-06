@@ -24,7 +24,7 @@ public class Peca implements Serializable {
     private double preco;
     /** Quantidade em stock. */
     private int quantidade;
-    /** Unidades já usadas em reparações. Ficheiros antigos abrem a 0. */
+    /** Unidades já usadas em reparações. Começa a 0. */
     private int vezesUsada;
 
     /**

@@ -241,7 +241,7 @@ public final class PainelPecas extends JPanel {
         String preco = precoUnitarioPedido.getText().trim();
         String erro = Teclado.erroVazio(nome, "O nome não pode ficar vazio.");
         if (erro == null) {
-            erro = Teclado.erroQuantidade(quantidadeTexto, "O stock tem de ser maior que zero.");
+            erro = Teclado.erroQuantidade(quantidadeTexto, "A quantidade tem de ser maior que zero.");
         }
         if (erro == null) {
             erro = Teclado.erroVazio(fornecedor, "O fornecedor não pode ficar vazio.");

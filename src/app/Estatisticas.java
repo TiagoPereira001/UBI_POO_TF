@@ -52,7 +52,7 @@ public class Estatisticas {
         StringBuilder texto = new StringBuilder();
         texto.append("Peças mais e menos usadas\n");
         if (Main.pecas.isEmpty()) {
-            texto.append("Ainda não há peças usadas nas reparações.\n");
+            texto.append("Ainda não há peças.\n");
             return texto.toString();
         }
         Peca[] ordem = new Peca[Main.pecas.size()];

@@ -77,13 +77,14 @@ public class Teclado {
      * @return a frase do erro, ou null se for maior que zero
      */
     public static String erroQuantidade(String texto, String motivo) {
+        if (texto == null) {
+            return "Tem de ser um número inteiro.";
+        }
         try {
             if (Integer.parseInt(texto.trim()) > 0) {
                 return null;
             }
         } catch (NumberFormatException e) {
-            return "Tem de ser um número inteiro.";
-        } catch (NullPointerException e) {
             return "Tem de ser um número inteiro.";
         }
         return motivo;
@@ -200,10 +201,10 @@ public class Teclado {
     }
 
     /**
-     * Pede um stock maior que zero.
+     * Pede um stock ou uma quantidade maior que zero.
      *
      * @param prompt pergunta no ecrã
-     * @return o stock maior que zero, ou null se for 0
+     * @return o número maior que zero, ou null se for 0
      */
     static Integer lerStock(String prompt) {
         while (true) {
@@ -214,7 +215,7 @@ public class Teclado {
             if (qtd > 0) {
                 return qtd;
             }
-            outraVez("O stock tem de ser maior que zero.");
+            outraVez("Tem de ser maior que zero.");
         }
     }
 
@@ -306,7 +307,7 @@ public class Teclado {
         while (true) {
             String texto = lerTexto(prompt);
             if (texto.equalsIgnoreCase("s") || texto.equalsIgnoreCase("sair")) {
-                System.out.println("Voltaste ao menu.");
+                System.out.println("Voltaste atrás.");
                 return null;
             }
             try {
@@ -383,7 +384,7 @@ public class Teclado {
     private static String lerLinha(String prompt) {
         String texto = lerTexto(prompt);
         if (texto.equals("0") || texto.equalsIgnoreCase("sair")) {
-            System.out.println("Voltaste ao menu.");
+            System.out.println("Voltaste atrás.");
             return null;
         }
         return texto;
